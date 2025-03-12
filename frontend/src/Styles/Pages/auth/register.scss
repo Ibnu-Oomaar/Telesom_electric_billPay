@@ -1,0 +1,98 @@
+.register {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .frame {
+        width: 400px;
+        .generate_profile {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            border-radius: 30rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: auto auto 1rem auto;
+            user-select: none;
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 30rem;
+            }
+            button {
+                position: absolute;
+                bottom: -1rem;
+                left: 0;
+                right: 0;
+                margin: auto;
+                width: 2rem;
+                height: 2rem;
+                border-radius: 30rem;
+                border: none;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background: #55f4f7;
+            }
+        }
+        .head {
+            margin-bottom: 1rem;
+            h2 {
+                font-size: 4rem;
+                font-weight: bold;
+                text-align: center;
+                user-select: none;
+            }
+        }
+        .center {
+            display: grid;
+            .user_detail {
+                display: flex;
+                gap: 1rem;
+                .input-box {
+                    input {
+                        width: 85%;
+                    }
+                }
+            }
+            .input-box {
+                width: 100%;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                border: 1px solid #bbb;
+                border-radius: 8px;
+                margin: 1rem 0;
+                overflow: hidden;
+                input {
+                    width: 93%;
+                    height: 100%;
+                    border: none;
+                    outline: none;
+                    padding-left: 20px;
+                    &::placeholder {
+                        font-size: 1rem;
+                    }
+                }
+            }
+        }
+        button {
+            width: 100%;
+            height: 45px;
+            font-size: 1.1rem;
+            margin: 1rem 0;
+        }
+        .footer {
+            display: flex;
+            gap: 5px;
+            a {
+                color: blue;
+                text-decoration: underline;
+                font-weight: bold;
+            }
+        }
+    }
+}

@@ -1,9 +1,12 @@
-import { Link } from "react-router-dom";
-import "../../Styles/Components/Header.scss"
+import { Link, useNavigate } from "react-router-dom";
+import "../Styles/Components/Header.scss"
 import { GoSearch } from "react-icons/go";
 
 
 function Header() {
+
+    const navigate = useNavigate();
+
   return (
     <div className="header">
         <header>
@@ -23,8 +26,8 @@ function Header() {
             <Link to="/about_us">About us</Link>
             </nav>
             <div className="btn">
-                <button className="sign_in">Sign in</button>
-                <button>Sign up</button>
+                <button onClick={() => navigate("/auth/sign_in")} className="sign_in">Sign in</button>
+                <button onClick={() => navigate("/auth/sign_up")}>Sign up</button>
             </div>
         </header>
     </div>
