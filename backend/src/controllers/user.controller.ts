@@ -1,0 +1,135 @@
+import { PrismaClient } from "@prisma/client";
+import { Request, Response } from "express";
+import { ILogin_user_pyload, IRegister_user_pyload } from "../types/user.type";
+const prisma = new PrismaClient();
+import argon2 from "argon2"
+import { generate_token } from "../helpers/jwt";
+import { authrequest } from "../types/request";
+
+
+export const register_user = async (req: Request, res: Response) => {
+    try {
+        
+        const data: IRegister_user_pyload = req.body;
+        
+        if(data.password !== data.confirm_password) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Password and confirm_password must have be mutch"
+            });
+
+            return;
+        }
+
+        const find_user = await prisma.users.findFirst({
+            where: {
+                email: data.email
+            }
+        });
+
+        if(find_user) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "user already exist!"
+            });
+
+            return;
+        }
+
+        const hashed_password = await argon2.hash(data.password);
+
+        const user = await prisma.users.create({
+            data: {
+                first_name: data.first_name,
+                last_name: data.last_name,
+                state: data.state,
+                phone_number: data.phone_number,
+                email: data.email,
+                password: hashed_password
+            }
+        });
+
+        const {password, ...rest} = user
+
+        res.status(201).json({
+            isSuccess: true,
+            Message: "User register successfully",
+            user: rest
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+export const login_user = async (req: Request, res: Response) => {
+    try {
+
+        const data: ILogin_user_pyload = req.body;
+
+        const fing_user = await prisma.users.findFirst({
+            where: {
+                email: data.email
+            }
+        });
+
+        if(!fing_user) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Incorrect email or password"
+            });
+
+            return;
+        }
+
+        const check_password = await argon2.verify(fing_user.password, data.password);
+
+        if(!check_password) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Incorrect email or password"
+            });
+
+            return;
+        }
+
+        const {password, ...rest} = fing_user;
+        const token = generate_token(fing_user.id);
+
+        res.status(200).json({
+            isSuccess: false,
+            Message: "User login successfully",
+            user: rest,
+            token: token
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+export const whoami = async (req: authrequest, res: Response) => {
+    try {
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "Success",
+            user_id: req.user_id
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}

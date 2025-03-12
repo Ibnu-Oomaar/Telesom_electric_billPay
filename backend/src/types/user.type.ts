@@ -1,0 +1,14 @@
+export interface IRegister_user_pyload {
+    first_name: string;
+    last_name: string;
+    state: string;
+    phone_number: string;
+    email: string;
+    password: string;
+    confirm_password: string;
+} 
+
+export interface ILogin_user_pyload {
+    email: string;
+    password: string;
+}

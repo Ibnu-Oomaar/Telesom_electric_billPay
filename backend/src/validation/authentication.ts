@@ -1,0 +1,54 @@
+import { NextFunction, Request, Response } from "express";
+import { authrequest } from "../types/request";
+import jwt from "jsonwebtoken"
+const key = process.env.JWT_SECRET_KEY
+
+
+export const authentication = async (req: authrequest, res: Response, nex: NextFunction) => {
+    try {
+
+        const auth_header = req.headers.authorization
+
+        if(!auth_header) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "validation error (no auth_header)"
+            });
+
+            return;
+        }
+
+        const token = auth_header.split(" ")[1]
+
+        if(!token) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "validation error (no token)"
+            });
+
+            return;
+        }
+
+        const result: any = await jwt.verify(token, key as string)
+
+        if(!result) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "validation error (no result)"
+            });
+
+            return;
+        }
+
+        req.user_id = result.user_id
+
+        nex();
+        
+    } catch (error) {
+        console.log(error)
+        res.status(400).json({
+            isSuccess: false,
+            Message: "validation error"
+        });
+    }
+}

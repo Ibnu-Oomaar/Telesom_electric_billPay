@@ -1,0 +1,17 @@
+import { body } from "express-validator";
+
+
+export const register_schema = ([
+    body("first_name").isString().isLength({min: 4, max: 14}).withMessage("first_name is required and must be a string also must be between 4 and 14 characters."),
+    body("last_name").isString().isLength({min: 4, max: 14}).withMessage("last_name is required and must be a string also must be between 4 and 14 characters."),
+    body("state").isString().isLength({min: 4, max: 9}).withMessage("state is required and must me string and must be between 4 and 9 characters."),
+    body("phone_number").isString().isLength({min: 7, max: 14}).withMessage("phone_number is required and must be a string and must be between 7 and 14 characters"),
+    body("email").isEmail().withMessage("email is required!"),
+    body("password").isString().isLength({min: 8, max: 100}).withMessage("password is required and must be between 8  and 100 characters"),
+    body("confirm_password").isString().isLength({min: 8, max: 100}).withMessage("confirm_password is required and must be between 8  and 100 characters")
+]);
+
+export const login_schema = ([
+    body("email").isEmail().withMessage("email is required!"),
+    body("password").isString().isLength({min: 8, max: 100}).withMessage("password is required and must be between 8  and 100 characters"),
+]);
