@@ -18,7 +18,11 @@ import {
     SelectLabel,
     SelectTrigger,
     SelectValue,
-  } from "@/components/ui/select"
+} from "@/components/ui/select"
+import {useFormik} from "formik"
+import * as yup from "yup"
+
+
 
 function Register() {
 
@@ -48,9 +52,42 @@ function Register() {
         }
     }
 
+    const formik = useFormik({
+        initialValues: {
+            first_name: "",
+            last_name: "",
+            state: "",
+            phone_number: "",
+            email: "",
+            password: "",
+            confirm_password: "",
+            profile: img
+        },
+        onSubmit(values) {
+            const data = {
+                first_name: values.first_name,
+                last_name: values.last_name,
+                state: values.state,
+                phone_number: values.phone_number,
+                email: values.email,
+                password: values.password,
+                confirm_password: values.confirm_password,
+                profile: values.profile
+            }
+        },
+        validationSchema: yup.object({
+            first_name: yup.string().min(7, "First name must be at least 7 characters").required("First_name is required"),
+            last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last_name is required"),
+            phone_number: yup.number().required("phone number is required and must be a number"),
+            email: yup.string().email("Please enter a valid email").required("Email is required"),
+            password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
+            confirm_password: yup.string().oneOf([yup.ref("password")], "Passwords must match").min(8, "Confirm password must be at least 8 characters").required("Confirm password is required")
+        }),
+    });
+
   return (
     <div className="register">
-      <form className="frame">
+      <form className="frame" onSubmit={formik.handleSubmit}>
         <div className="generate_profile" style={{border: img ? "": "1px solid #bbb"}}>
             {loading ? <Spinner />: img ? <img src={img} />: <h2 className="text-[1.2rem] font-bold">profile</h2>}
             <input onChange={upload} ref={fileInput} type="file" style={{display: "none"}} />
@@ -61,48 +98,72 @@ function Register() {
         </div>
         <div className="center">
         <div className="user_detail">
+        <div className="catch">
         <div className="input-box">
-            <input type="text" placeholder="First name" />
+            <input value={formik.values.first_name} onBlur={formik.handleBlur} type="text" onChange={formik.handleChange} name="first_name" placeholder="First name" />
             <div className="icon"><IoPerson /></div>
         </div>
+        <p className="text-red-500 font-bold absolute">{formik.touched.first_name && formik.errors.first_name}</p>
+        </div>
+        <div className="catch">
         <div className="input-box">
-            <input type="text" placeholder="Last name" />
+            <input onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.last_name} name="last_name" type="text" placeholder="Last name" />
             <div className="icon"><IoPerson /></div>
         </div>
+        <p className="text-red-500 font-bold absolute">{formik.touched.last_name && formik.errors.last_name}</p>
         </div>
-    <Select>
-      <SelectTrigger>
-        <SelectValue placeholder="State" />
-            </SelectTrigger>
-                <SelectContent>
-                    <SelectGroup>
-                        <SelectLabel>Select on of these states</SelectLabel>
-                        <SelectItem value="marodijeh">Marodijeh</SelectItem>
-                        <SelectItem value="sool">Sool</SelectItem>
-                        <SelectItem value="sanaag">Sanaag</SelectItem>
-                    <SelectItem value="sahil">Sahil</SelectItem>
-                <SelectItem value="awdal">Awdal</SelectItem>
-                <SelectItem value="togdheer">Togdheer</SelectItem>
-            </SelectGroup>
-        </SelectContent>
-    </Select>
         <div className="input-box">
-            <input type="text" placeholder="phone number" />
+        <Select>
+          <SelectTrigger>
+            <SelectValue placeholder="State" />
+                </SelectTrigger>
+                    <SelectContent className="font-bold">
+                        <SelectGroup>
+                            <SelectLabel className="flex font-thin gap-4">Select on of these states <TbBuildingEstate /></SelectLabel>
+                            <SelectItem value="marodijeh">Marodijeh</SelectItem>
+                            <SelectItem value="sool">Sool</SelectItem>
+                            <SelectItem value="sanaag">Sanaag</SelectItem>
+                        <SelectItem value="sahil">Sahil</SelectItem>
+                    <SelectItem value="awdal">Awdal</SelectItem>
+                    <SelectItem value="togdheer">Togdheer</SelectItem>
+                </SelectGroup>
+            </SelectContent>
+        </Select>
+        </div>
+        <div className="catch">
+        <div className="input-box">
+            <input type="text" onChange={formik.handleChange} onBlur={formik.handleBlur} name="phone_number" value={formik.values.phone_number} placeholder="phone number" />
             <div className="icon"><MdLocalPhone /></div>
         </div>
+        <p className="text-red-500 font-bold absolute">{formik.touched.phone_number && formik.errors.phone_number}</p>
+        </div>
+        </div>
+        <div className="catch">
         <div className="input-box">
-            <input type="email" placeholder="Email" />
+            <input value={formik.values.email} onBlur={formik.handleBlur} type="email" onChange={formik.handleChange} name="email" placeholder="Email" />
             <div className="icon"><MdEmail /></div>
         </div>
+        <p className="text-red-500 font-bold absolute">{formik.touched.email && formik.errors.email}</p>
+        </div>
+        <div className="catch">
         <div className="input-box">
-            <input type="password" placeholder="Password" />
+            <input value={formik.values.password} onBlur={formik.handleBlur} type="password" onChange={formik.handleChange} name="password" placeholder="Password" />
             <div className="icon"><IoLockClosed /></div>
         </div>
+        <p className="text-red-500 font-bold absolute">{formik.touched.password && formik.errors.password}</p>
         </div>
-        <Button>Sign up</Button>
+        <div className="catch">
+        <div className="input-box">
+            <input value={formik.values.confirm_password} onBlur={formik.handleBlur} type="password" onChange={formik.handleChange} name="confirm_password" placeholder="confirm_password" />
+            <div className="icon"><IoLockClosed /></div>
+        </div>
+        <p className="text-red-500 font-bold absolute">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
+        </div>
+        <Button type="submit">Sign up</Button>
         <div className="footer">
           <p>Already have an account?</p>
           <Link to="/auth/sign_in">Sign in</Link>
+        </div>
         </div>
       </form>
     </div>
