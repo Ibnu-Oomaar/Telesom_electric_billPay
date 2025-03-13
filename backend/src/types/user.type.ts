@@ -6,6 +6,7 @@ export interface IRegister_user_pyload {
     email: string;
     password: string;
     confirm_password: string;
+    profile: string;
 } 
 
 export interface ILogin_user_pyload {

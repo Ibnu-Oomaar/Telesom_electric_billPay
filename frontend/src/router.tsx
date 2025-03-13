@@ -2,6 +2,7 @@ import {createBrowserRouter} from "react-router-dom"
 import Home from "./Pages/Home"
 import Login from "./Pages/auth/login";
 import Register from "./Pages/auth/register";
+import NotFound from "./Pages/notFound";
 
 const router = createBrowserRouter([
     {
@@ -37,7 +38,7 @@ const router = createBrowserRouter([
     },
     {
         path: "*",
-        element: <h2>Not Found!</h2>
+        element: <NotFound />
     }
 ]);
 

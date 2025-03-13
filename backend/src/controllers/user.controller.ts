@@ -45,7 +45,8 @@ export const register_user = async (req: Request, res: Response) => {
                 state: data.state,
                 phone_number: data.phone_number,
                 email: data.email.toLowerCase(),
-                password: hashed_password
+                password: hashed_password,
+                profile: data.profile
             }
         });
 

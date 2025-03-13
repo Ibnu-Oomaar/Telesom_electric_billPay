@@ -41,8 +41,7 @@ function Register() {
             phone_number: "",
             email: "",
             password: "",
-            confirm_password: "",
-            profile: ""
+            confirm_password: ""
         },
         onSubmit(values) {
             const data = {
@@ -53,7 +52,7 @@ function Register() {
                 email: values.email,
                 password: values.password,
                 confirm_password: values.confirm_password,
-                profile: values.profile
+                profile: img
             }
             dispatch(registerFn(data));
         },
