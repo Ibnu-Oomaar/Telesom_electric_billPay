@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import "../../Styles/Pages/auth/register.scss"
 import { Link } from "react-router-dom"
 import { FaPlus } from "react-icons/fa6";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import axios from "axios"
 import Spinner from "@/components/Spinner";
 import { IoPerson } from "react-icons/io5";
@@ -21,10 +21,16 @@ import {
 } from "@/components/ui/select"
 import {useFormik} from "formik"
 import * as yup from "yup"
-
+import {useDispatch, useSelector} from "react-redux"
+import { AppDispatch, RootState } from "@/redux/store";
+import { registerFn } from "@/redux/slice/auth/register.slice";
+import { toast } from "sonner";
 
 
 function Register() {
+
+    const dispatch = useDispatch<AppDispatch>();
+    const registerState = useSelector((state: RootState) => state.registerSlice);
 
     const [img, setImg] = useState("");
     const [loading, setLoading] = useState(false);
@@ -74,9 +80,10 @@ function Register() {
                 confirm_password: values.confirm_password,
                 profile: values.profile
             }
+            dispatch(registerFn(data));
         },
         validationSchema: yup.object({
-            first_name: yup.string().min(7, "First name must be at least 7 characters").required("First name is required"),
+            first_name: yup.string().min(4, "First name must be at least 4 characters").required("First name is required"),
             last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last name is required"),
             state: yup.string().required("State is required"),
             phone_number: yup.number().required("phone number is required and must be a number"),
@@ -86,11 +93,20 @@ function Register() {
         }),
     });
 
+    useEffect(() => {
+        if(registerState.data.isSuccess) {
+            toast.success(registerState.data.Message);
+        }
+        if(registerState.error) {
+            toast.error(registerState.error);
+        }
+    }, [registerState, registerState.error]);
+
   return (
     <div className="register">
       <form className="frame" onSubmit={formik.handleSubmit}>
         <div className="generate_profile" style={{border: img ? "": "1px solid #bbb"}}>
-            {loading ? <Spinner />: img ? <img src={img} />: <h2 className="text-[1.2rem] font-bold">profile</h2>}
+            {loading ? <Spinner />: img ? <img src={img} />: <h2 className="text-[4rem] font-bold">{formik.values?.first_name[0]?.toUpperCase()}</h2>}
             <input onChange={upload} ref={fileInput} type="file" style={{display: "none"}} />
             <button onClick={() => fileInput.current?.click()} type="button"><FaPlus /></button>
         </div>
@@ -115,7 +131,7 @@ function Register() {
         </div>
         <div className="catch">
         <div className="input-box">
-        <Select>
+        <Select onValueChange={(value) => formik.setFieldValue("state", value)}>
           <SelectTrigger>
             <SelectValue placeholder="State" />
                 </SelectTrigger>
@@ -163,7 +179,7 @@ function Register() {
         </div>
         <p className="text-red-500 font-bold absolute">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
         </div>
-        <Button type="submit">Sign up</Button>
+        <Button type="submit" style={{background: registerState.loading ? "#fff": "#000"}}>{registerState.loading ? <Spinner />: "Sign up"}</Button>
         <div className="footer">
           <p>Already have an account?</p>
           <Link to="/auth/sign_in">Sign in</Link>

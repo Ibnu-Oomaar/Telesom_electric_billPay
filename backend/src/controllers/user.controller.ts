@@ -44,7 +44,7 @@ export const register_user = async (req: Request, res: Response) => {
                 last_name: data.last_name,
                 state: data.state,
                 phone_number: data.phone_number,
-                email: data.email,
+                email: data.email.toLowerCase(),
                 password: hashed_password
             }
         });
@@ -73,7 +73,7 @@ export const login_user = async (req: Request, res: Response) => {
 
         const fing_user = await prisma.users.findFirst({
             where: {
-                email: data.email
+                email: data.email.toLowerCase()
             }
         });
 
@@ -101,7 +101,7 @@ export const login_user = async (req: Request, res: Response) => {
         const token = generate_token(fing_user.id);
 
         res.status(200).json({
-            isSuccess: false,
+            isSuccess: true,
             Message: "User login successfully",
             user: rest,
             token: token
