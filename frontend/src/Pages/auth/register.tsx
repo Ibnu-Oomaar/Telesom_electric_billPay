@@ -76,8 +76,9 @@ function Register() {
             }
         },
         validationSchema: yup.object({
-            first_name: yup.string().min(7, "First name must be at least 7 characters").required("First_name is required"),
-            last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last_name is required"),
+            first_name: yup.string().min(7, "First name must be at least 7 characters").required("First name is required"),
+            last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last name is required"),
+            state: yup.string().required("State is required"),
             phone_number: yup.number().required("phone number is required and must be a number"),
             email: yup.string().email("Please enter a valid email").required("Email is required"),
             password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
@@ -112,6 +113,7 @@ function Register() {
         </div>
         <p className="text-red-500 font-bold absolute">{formik.touched.last_name && formik.errors.last_name}</p>
         </div>
+        <div className="catch">
         <div className="input-box">
         <Select>
           <SelectTrigger>
@@ -129,6 +131,8 @@ function Register() {
                 </SelectGroup>
             </SelectContent>
         </Select>
+        </div>
+        <p className="text-red-500 font-bold absolute">{formik.touched.state && formik.errors.state}</p>
         </div>
         <div className="catch">
         <div className="input-box">
