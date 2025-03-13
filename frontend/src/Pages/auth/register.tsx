@@ -32,6 +32,42 @@ function Register() {
     const dispatch = useDispatch<AppDispatch>();
     const registerState = useSelector((state: RootState) => state.registerSlice);
 
+    
+    const formik = useFormik({
+        initialValues: {
+            first_name: "",
+            last_name: "",
+            state: "",
+            phone_number: "",
+            email: "",
+            password: "",
+            confirm_password: "",
+            profile: ""
+        },
+        onSubmit(values) {
+            const data = {
+                first_name: values.first_name,
+                last_name: values.last_name,
+                state: values.state,
+                phone_number: values.phone_number,
+                email: values.email,
+                password: values.password,
+                confirm_password: values.confirm_password,
+                profile: values.profile
+            }
+            dispatch(registerFn(data));
+        },
+        validationSchema: yup.object({
+            first_name: yup.string().min(4, "First name must be at least 4 characters").required("First name is required"),
+            last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last name is required"),
+            state: yup.string().required("State is required"),
+            phone_number: yup.string().required("phone number is required and must be a number"),
+            email: yup.string().email("Please enter a valid email").required("Email is required"),
+            password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
+            confirm_password: yup.string().oneOf([yup.ref("password")], "Passwords must match").min(8, "Confirm password must be at least 8 characters").required("Confirm password is required")
+        }),
+    });
+ 
     const [img, setImg] = useState("");
     const [loading, setLoading] = useState(false);
     const fileInput = useRef<HTMLInputElement>(null);
@@ -51,48 +87,13 @@ function Register() {
                     setLoading(false);
                 }
             }
-
+            
         } catch (error) {
             console.log(error);
             setLoading(false);
         }
     }
-
-    const formik = useFormik({
-        initialValues: {
-            first_name: "",
-            last_name: "",
-            state: "",
-            phone_number: "",
-            email: "",
-            password: "",
-            confirm_password: "",
-            profile: img
-        },
-        onSubmit(values) {
-            const data = {
-                first_name: values.first_name,
-                last_name: values.last_name,
-                state: values.state,
-                phone_number: values.phone_number,
-                email: values.email,
-                password: values.password,
-                confirm_password: values.confirm_password,
-                profile: values.profile
-            }
-            dispatch(registerFn(data));
-        },
-        validationSchema: yup.object({
-            first_name: yup.string().min(4, "First name must be at least 4 characters").required("First name is required"),
-            last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last name is required"),
-            state: yup.string().required("State is required"),
-            phone_number: yup.number().required("phone number is required and must be a number"),
-            email: yup.string().email("Please enter a valid email").required("Email is required"),
-            password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
-            confirm_password: yup.string().oneOf([yup.ref("password")], "Passwords must match").min(8, "Confirm password must be at least 8 characters").required("Confirm password is required")
-        }),
-    });
-
+    
     useEffect(() => {
         if(registerState.data.isSuccess) {
             toast.success(registerState.data.Message);
@@ -102,8 +103,9 @@ function Register() {
         }
     }, [registerState, registerState.error]);
 
-  return (
-    <div className="register">
+
+    return (
+        <div className="register">
       <form className="frame" onSubmit={formik.handleSubmit}>
         <div className="generate_profile" style={{border: img ? "": "1px solid #bbb"}}>
             {loading ? <Spinner />: img ? <img src={img} />: <h2 className="text-[4rem] font-bold">{formik.values?.first_name[0]?.toUpperCase()}</h2>}

@@ -12,8 +12,6 @@ function Home() {
   useEffect(() => {
     if(loginState.data.isSuccess) {
       navigate("/");
-    }else {
-      navigate("/auth/sign_in");
     }
   }, [loginState]);
 

@@ -49,6 +49,7 @@ export const loginSlice = createSlice({
             state.loading = false;
             state.data = action.payload as ILogin_user_response;
             state.error = "";
+            localStorage.setItem("loginData", JSON.stringify(action.payload))
         });
         builder.addCase(loginFn.rejected, (state, action) => {
             state.loading = false;

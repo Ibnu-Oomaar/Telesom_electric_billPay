@@ -29,7 +29,6 @@ function Login() {
         password: value.password
       }
       dispatch(loginFn(data));
-      localStorage.setItem("loginData", JSON.stringify(loginState.data));
     },
     validationSchema: yup.object({
       email: yup.string().email().required("Email is required"),
