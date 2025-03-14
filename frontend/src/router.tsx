@@ -3,12 +3,17 @@ import Home from "./Pages/Home"
 import Login from "./Pages/auth/login";
 import Register from "./Pages/auth/register";
 import NotFound from "./Pages/notFound";
+import Intro from "./Pages/Intro";
 
 const router = createBrowserRouter([
     {
         path: "/",
         element: <Home />,
         children: [
+            {
+                index: true,
+                element: <Intro />
+            },
             {
                 path: "/contact",
                 element: <h2>Contact</h2>

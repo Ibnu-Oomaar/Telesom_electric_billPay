@@ -10,6 +10,7 @@ import {
     PopoverContent,
     PopoverTrigger,
   } from "@/components/ui/popover"
+import { Theme } from "./theme";
   
 
 function Header() {
@@ -34,6 +35,7 @@ function Header() {
             <Link to="/services">Services</Link>
             <Link to="/about_us">About us</Link>
             </nav>
+            <Theme />
             {loginState.data.isSuccess ? <Popover>
             <PopoverTrigger><div className="logo" style={{border: user?.profile ? "none": "1px solid #bbb"}}>
                 {user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
