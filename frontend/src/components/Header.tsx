@@ -40,7 +40,9 @@ function Header() {
             <PopoverTrigger><div className="logo" style={{border: user?.profile ? "none": "1px solid #bbb"}}>
                 {user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
             </div></PopoverTrigger>
-                <PopoverContent><Button onClick={() => dispatch(logout())}>Logout</Button></PopoverContent>
+                <PopoverContent>
+                    <Button onClick={() => dispatch(logout())}>Logout</Button>
+                    </PopoverContent>
             </Popover>: <div className="btn">
                 <button onClick={() => navigate("/auth/sign_in")} className="sign_in">Sign in</button>
                 <button onClick={() => navigate("/auth/sign_up")}>Sign up</button>
