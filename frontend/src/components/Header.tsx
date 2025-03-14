@@ -5,6 +5,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Button } from "./ui/button";
 import { logout } from "@/redux/slice/auth/login.slice";
+import { MdEdit } from "react-icons/md";
+import { HiLogout } from "react-icons/hi";
 import {
     Popover,
     PopoverContent,
@@ -35,18 +37,31 @@ function Header() {
             <Link to="/services">Services</Link>
             <Link to="/about_us">About us</Link>
             </nav>
-            <Theme />
+            <div className="user_details">
             {loginState.data.isSuccess ? <Popover>
             <PopoverTrigger><div className="logo" style={{border: user?.profile ? "none": "1px solid #bbb"}}>
                 {user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
-            </div></PopoverTrigger>
-                <PopoverContent>
-                    <Button onClick={() => dispatch(logout())}>Logout</Button>
-                    </PopoverContent>
+            </div>
+            </PopoverTrigger>
+                <PopoverContent className="grid gap-4">
+                    <div className="grid gap-8">
+                    <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: user?.profile ? "none": "1px solid #bbb"}}>
+                    {user?.profile ? <img className="w-full h-full object-cover rounded-full" src={user.profile} />: <h2 className="text-[4rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
+                    <div className="w-7 h-7 rounded-full flex justify-center items-center text-white bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><MdEdit /></div>
+                    </div>
+                    <div className="name text-center">
+                        <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{user.first_name}</h2>
+                        <p>{user.email}</p>
+                    </div>
+                    </div>
+                <Theme />
+                <Button onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
+                </PopoverContent>
             </Popover>: <div className="btn">
                 <button onClick={() => navigate("/auth/sign_in")} className="sign_in">Sign in</button>
                 <button onClick={() => navigate("/auth/sign_up")}>Sign up</button>
             </div>}
+            </div>
             
         </header>
     </div>

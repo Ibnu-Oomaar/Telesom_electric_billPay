@@ -1,7 +1,8 @@
 .intro {
     width: 100%;
     .background {
-        position: relative;
+        position: absolute;
+        z-index: -1;
         width: 100%;
         height: 100vh;
         overflow: hidden;
@@ -12,12 +13,43 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.8);
         }
         img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+    }
+    .introduction {
+        width: 50%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        .detail {
+            display: grid;
+            gap: 1rem;
+            h2 {
+                font-size: 4rem;
+                font-family: "Roboto", sans-serif;
+                font-weight: bold;
+                line-height: 5rem;
+            }
+            p {
+                font-size: 1.3rem;
+                font-family: "Roboto", sans-serif;
+            }
+            button {
+                font-size: 1.2rem;
+                background: #fefefe;
+                color: #000;
+                height: 45px;
+                &:hover {
+                    background: #f4f4f4;
+                }
+            }
         }
     }
 }
