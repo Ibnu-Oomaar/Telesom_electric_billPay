@@ -1,3 +1,4 @@
+import { COMPANY_NAME } from "@/constant";
 import "../Styles/Pages/footer.scss";
 import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
 
@@ -7,12 +8,12 @@ const Footer = () => {
       <div className="footer-container">
         
         <div className="footer-section about">
-          <h2>TelesomePay</h2>
+          <h2>{COMPANY_NAME}</h2>
           <p>
             The fastest and most secure way to pay your electric bills. We ensure
             seamless transactions with 24/7 customer support.
           </p>
-          <p className="email">support@TelesomePay.com</p>
+          <p className="email">support@{COMPANY_NAME}.com</p>
         </div>
 
         <div className="footer-section links">
@@ -56,7 +57,7 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom">
-        <p>&copy; {new Date().getFullYear()} TelesomePay. All Rights Reserved.</p>
+        <p>&copy; {new Date().getFullYear()} {COMPANY_NAME}. All Rights Reserved.</p>
       </div>
     </footer>
   );

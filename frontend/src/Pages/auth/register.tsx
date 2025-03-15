@@ -175,7 +175,7 @@ function Register() {
         </div>
         <div className="catch">
         <div className="input-box">
-            <input value={formik.values.confirm_password} onBlur={formik.handleBlur} type="password" onChange={formik.handleChange} name="confirm_password" placeholder="confirm_password" />
+            <input value={formik.values.confirm_password} onBlur={formik.handleBlur} type="password" onChange={formik.handleChange} name="confirm_password" placeholder="confirm password" />
             <div className="icon"><IoLockClosed /></div>
         </div>
         <p className="text-red-500 font-bold absolute">{formik.touched.confirm_password && formik.errors.confirm_password}</p>

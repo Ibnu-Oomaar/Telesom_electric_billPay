@@ -2,7 +2,6 @@
     header {
         position: fixed;
         top: 0;
-        backdrop-filter: blur(5px);
         background: #fefefe;
         color: #000;
         width: 100%;
@@ -52,7 +51,6 @@
             a {
                 position: relative;
                 font-weight: bold;
-                font-family: "Roboto", sans-serif;
                 &::before {
                     content: '';
                     position: absolute;

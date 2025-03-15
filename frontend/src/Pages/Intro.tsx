@@ -1,5 +1,7 @@
 import { Button } from "@/components/ui/button"
 import "../Styles/Pages/intro.scss"
+import Question from "./Question"
+import { COMPANY_NAME } from "@/constant"
 
 function Intro() {
   return (
@@ -8,10 +10,11 @@ function Intro() {
           <img src="/master_card.jpeg" />
         </div>
 
+        <div className="flex">
         <div className="introduction">
           <div className="detail">
           <h2>Welcome to
-            <br /> TelesomPay</h2>
+            <br /> {COMPANY_NAME}</h2>
             <p>Your trusted platform for easy and secure electricity
             <br /> bill payments. pay your bills online anytime, anywhere,
             <br /> with just a few clicks. say goodbye to long queues and late
@@ -25,6 +28,9 @@ function Intro() {
             <img src="/intro.png" />
           </div>
         </div>
+        </div>
+
+        <Question />
 
     </div>
   )
