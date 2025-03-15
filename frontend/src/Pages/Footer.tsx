@@ -1,0 +1,65 @@
+import "../Styles/Pages/footer.scss";
+import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+
+const Footer = () => {
+  return (
+    <footer className="footer">
+      <div className="footer-container">
+        
+        <div className="footer-section about">
+          <h2>TelesomePay</h2>
+          <p>
+            The fastest and most secure way to pay your electric bills. We ensure
+            seamless transactions with 24/7 customer support.
+          </p>
+          <p className="email">support@TelesomePay.com</p>
+        </div>
+
+        <div className="footer-section links">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Services</a></li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+
+        <div className="footer-section support">
+          <h3>Customer Support</h3>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Report an Issue</a></li>
+            <li><a href="#">Payment Methods</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+        <div className="footer-section newsletter">
+          <h3>Subscribe to our Newsletter</h3>
+          <p>Get the latest updates and offers directly in your inbox.</p>
+          <form>
+            <input type="email" placeholder="Enter your email" required />
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div className="footer-social">
+        <a href="#"><FaFacebookF /></a>
+        <a href="#"><FaTwitter /></a>
+        <a href="#"><FaInstagram /></a>
+        <a href="#"><FaLinkedin /></a>
+        <a href="#"><FaYoutube /></a>
+      </div>
+
+      <div className="footer-bottom">
+        <p>&copy; {new Date().getFullYear()} TelesomePay. All Rights Reserved.</p>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

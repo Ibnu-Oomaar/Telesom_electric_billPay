@@ -1,9 +1,10 @@
 import Header from "@/components/Header"
-import "../Styles/Pages/Home.scss"
+import "../Styles/Pages/home.scss"
 import { Outlet, useNavigate } from "react-router-dom"
 import { useEffect } from "react"
 import { useSelector } from "react-redux"
 import { RootState } from "@/redux/store"
+import Footer from "./Footer"
 function Home() {
 
   const navigate = useNavigate();
@@ -16,9 +17,12 @@ function Home() {
   }, [loginState]);
 
   return (
-    <div>
+    <div className="home">
         <Header />
+        <div className="outlet">
         <Outlet />
+        </div>
+        <Footer />
     </div>
   )
 }
