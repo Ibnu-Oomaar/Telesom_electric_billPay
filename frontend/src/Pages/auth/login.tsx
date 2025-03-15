@@ -69,7 +69,7 @@ function Login() {
           </div>
         </div>
         <Button type="submit" style={{background: loginState.loading ? "#fff": "#000"}}>{loginState.loading ? <Spinner />: "Sign in"}</Button>
-        <div className="footer">
+        <div className="form_footer">
           <p>Don't have an account?</p>
           <Link to="/auth/sign_up">Sign up</Link>
         </div>
