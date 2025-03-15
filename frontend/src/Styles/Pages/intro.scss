@@ -22,47 +22,51 @@
             object-fit: cover;
         }
     }
-    .introduction {
-        width: 50%;
-        height: 100vh;
+    .flex {
+        width: 100%;
         display: flex;
-        justify-content: center;
-        align-items: center;
-        color: #fff;
-        .detail {
-            display: grid;
-            gap: 1rem;
-            h2 {
-                font-size: 4rem;
-                font-weight: bold;
-                line-height: 5rem;
-            }
-            p {
-                font-size: 1.3rem;
-            }
-            button {
-                font-size: 1.2rem;
-                background: #fefefe;
-                color: #000;
-                height: 45px;
-                &:hover {
-                    background: #f4f4f4;
+        .introduction {
+            width: 50%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            .detail {
+                display: grid;
+                gap: 1rem;
+                h2 {
+                    font-size: 4rem;
+                    font-weight: bold;
+                    line-height: 5rem;
+                }
+                p {
+                    font-size: 1.3rem;
+                }
+                button {
+                    font-size: 1.2rem;
+                    background: #fefefe;
+                    color: #000;
+                    height: 45px;
+                    &:hover {
+                        background: #f4f4f4;
+                    }
                 }
             }
         }
-    }
-    .intro_image {
-        width: 50%;
-        height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        .image {
-            width: 80%;
-            user-select: none;
-            img {
-                width: 100%;
-                height: 100%;
+        .intro_image {
+            width: 50%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            .image {
+                width: 80%;
+                user-select: none;
+                img {
+                    width: 100%;
+                    height: 100%;
+                }
             }
         }
     }
@@ -70,21 +74,23 @@
 
 @media (max-width: 768px) {
     .intro {
-        display: grid;
-        .introduction {
-            padding: 20px;
-            width: 100%;
-            align-items: flex-end;
-            height: 60vh;
-            .detail {
-                p {
-                    font-size: 14px;
+        .flex {
+            display: grid;
+            .introduction {
+                padding: 20px;
+                width: 100%;
+                align-items: flex-end;
+                height: 60vh;
+                .detail {
+                    p {
+                        font-size: 14px;
+                    }
                 }
             }
-        }
-        .intro_image {
-            width: 100%;
-            height: 40vh;
+            .intro_image {
+                width: 100%;
+                height: 40vh;
+            }
         }
     }
 }
