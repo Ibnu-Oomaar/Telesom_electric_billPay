@@ -20,6 +20,12 @@ function Intro() {
           </div>
         </div>
 
+        <div className="intro_image">
+          <div className="image">
+            <img src="/intro.png" />
+          </div>
+        </div>
+
     </div>
   )
 }

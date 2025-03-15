@@ -13,6 +13,15 @@ import {
     PopoverTrigger,
   } from "@/components/ui/popover"
 import { Theme } from "./theme";
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+  } from "@/components/ui/sheet"
+  import { IoMenu } from "react-icons/io5";
   
 
 function Header() {
@@ -25,13 +34,25 @@ function Header() {
   return (
     <div className="header">
         <header>
+        <div className="sheet">
+        <Sheet>
+            <SheetTrigger><IoMenu className="text-[2.5rem]" /></SheetTrigger>
+            <SheetContent>
+              <SheetHeader>
+                <SheetTitle>Are you absolutely sure?</SheetTitle>
+                <SheetDescription>
+                  This action cannot be undone. This will permanently delete your account
+                  and remove your data from our servers.
+                </SheetDescription>
+              </SheetHeader>
+            </SheetContent>
+        </Sheet>
+        </div>
             <nav>
-            <div className="search">
-                <form>
-                    <input type="search" placeholder="What are you looking for?" />
-                    <button className="search_icon"><GoSearch /></button>
-                </form>
-            </div>
+            <form>
+                <input type="search" placeholder="What are you looking for?" />
+                <button className="search_icon"><GoSearch /></button>
+            </form>
             <Link to="/">Home</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/services">Services</Link>
