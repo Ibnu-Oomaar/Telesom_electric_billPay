@@ -11,7 +11,7 @@ import {
 function Question() {
   return (
     <div className="question" id="FAQs">
-        <Accordion type="single" collapsible className="w-[80%]">
+        <Accordion type="single" collapsible className="my-24 w-[80%]">
 
         General Questions:
 
@@ -55,9 +55,54 @@ function Question() {
       </AccordionItem>
 
       <AccordionItem value="item-6">
-        <AccordionTrigger>Can I pay bills for any electricity company?</AccordionTrigger>
+        <AccordionTrigger>How long does it take for my payment to be processed?</AccordionTrigger>
         <AccordionContent>
-        Yes, we support payments for multiple electricity providers. Check our supported companies list.
+        Payments are confirmed instantly, but some transactions may take up to 24 hours to process.
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="item-7">
+        <AccordionTrigger>How can I check my bill status after payment?</AccordionTrigger>
+        <AccordionContent>
+        You can track your payment status through your dashboard or email notifications.
+        </AccordionContent>
+      </AccordionItem>
+
+      <div className="dash mt-8 text-lg">
+      Security & Privacy:
+      </div>
+
+      <AccordionItem value="item-8">
+        <AccordionTrigger>Is my payment information secure?</AccordionTrigger>
+        <AccordionContent>
+        Yes, we use advanced encryption technology to protect your data.
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="item-9">
+        <AccordionTrigger>Can I get a refund if I paid the wrong bill?</AccordionTrigger>
+        <AccordionContent>
+        You can track your payment status through your dashboard or email notifications.
+        </AccordionContent>
+      </AccordionItem>
+
+      <div className="dash mt-8 text-lg">
+      User Accounts & Support:
+      </div>
+
+      <AccordionItem value="item-10">
+        <AccordionTrigger>Do I need to create an account to use the website?</AccordionTrigger>
+        <AccordionContent>
+        Yes, you need to create an account to use our services. Without an account,
+        <br /> you won’t be able to view your payment history, track your transactions,
+        <br /> or save your billing details for faster payments.
+        </AccordionContent>
+      </AccordionItem>
+
+      <AccordionItem value="item-11">
+        <AccordionTrigger>I forgot my password. How can I reset it?</AccordionTrigger>
+        <AccordionContent>
+        Click on "Forgot Password" on the login page and follow the instructions to reset it via your registered email
         </AccordionContent>
       </AccordionItem>
 
