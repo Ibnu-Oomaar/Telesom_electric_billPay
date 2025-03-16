@@ -49,11 +49,11 @@ const Footer = () => {
       </div>
 
       <div className="footer-social">
-        <a href="#"><FaFacebookF /></a>
-        <a href="#"><FaTwitter /></a>
-        <a href="#"><FaInstagram /></a>
-        <a href="#"><FaLinkedin /></a>
-        <a href="#"><FaYoutube /></a>
+        <a href="#"><FaFacebookF className="text-[1.5rem]" /></a>
+        <a href="#"><FaTwitter className="text-[1.5rem]" /></a>
+        <a href="#"><FaInstagram className="text-[1.5rem]" /></a>
+        <a href="#"><FaLinkedin className="text-[1.5rem]" /></a>
+        <a href="#"><FaYoutube className="text-[1.5rem]" /></a>
       </div>
 
       <div className="footer-bottom">
