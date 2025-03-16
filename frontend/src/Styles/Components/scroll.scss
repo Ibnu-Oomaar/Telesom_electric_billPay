@@ -43,6 +43,7 @@
     }
     .item5{
         animation-delay: calc(30s / 8 * (8 - 5) * -1);
+        background: #fff;
         img {
             object-fit: contain;
         }
