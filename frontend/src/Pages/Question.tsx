@@ -10,7 +10,7 @@ import {
 
 function Question() {
   return (
-    <div className="question">
+    <div className="question" id="FAQs">
         <Accordion type="single" collapsible className="w-[80%]">
 
         General Questions:

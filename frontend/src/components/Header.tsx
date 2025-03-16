@@ -33,7 +33,7 @@ function Header() {
 
   return (
     <div className="header">
-        <header>
+        <header className="bg-white dark:bg-black">
         <div className="sheet">
         <Sheet>
             <SheetTrigger><IoMenu className="text-[2.5rem]" /></SheetTrigger>
@@ -49,14 +49,15 @@ function Header() {
         </Sheet>
         </div>
             <nav>
-            <form>
-                <input type="search" placeholder="What are you looking for?" />
-                <button className="search_icon"><GoSearch /></button>
+            <form className="bg-black dark:bg-white">
+                <input className="text-white dark:text-black" type="search" placeholder="What are you looking for?" />
+                <button className="search_icon bg-white dark:bg-black"><GoSearch className="text-black dark:text-white" /></button>
             </form>
             <Link to="/">Home</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/services">Services</Link>
             <Link to="/about_us">About us</Link>
+            <a href="#FAQs">FAQs</a>
             </nav>
             <div className="user_details">
             {loginState.data.isSuccess ? <Popover>
@@ -79,8 +80,9 @@ function Header() {
                 <Button onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
                 </PopoverContent>
             </Popover>: <div className="btn">
-                <button onClick={() => navigate("/auth/sign_in")} className="sign_in">Sign in</button>
-                <button onClick={() => navigate("/auth/sign_up")}>Sign up</button>
+              <Button onClick={() => navigate("/auth/sign_in")} className="sign_in" variant="ghost">Sign in</Button>
+              <Button onClick={() => navigate("/auth/sign_up")} className="sign_up">Sign up</Button>
+              <button className="theme"><Theme /></button>
             </div>}
             </div>
             

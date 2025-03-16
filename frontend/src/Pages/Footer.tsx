@@ -22,8 +22,8 @@ const Footer = () => {
             <li><a href="#">Home</a></li>
             <li><a href="#">About Us</a></li>
             <li><a href="#">Services</a></li>
-            <li><a href="#">FAQs</a></li>
             <li><a href="#">Contact</a></li>
+            <li><a href="#FAQs">FAQs</a></li>
           </ul>
         </div>
 
