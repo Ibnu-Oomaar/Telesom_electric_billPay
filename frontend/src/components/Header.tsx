@@ -51,7 +51,7 @@ function Header() {
             <nav>
             <form className="bg-black dark:bg-white">
                 <input className="text-white dark:text-black" type="search" placeholder="What are you looking for?" />
-                <button className="search_icon bg-white dark:bg-black"><GoSearch className="text-black dark:text-white" /></button>
+                <button className="search_icon bg-white dark:bg-black"><GoSearch className="text-black dark:text-white text-[1.5rem]" /></button>
             </form>
             <Link to="/">Home</Link>
             <Link to="/contact">Contact</Link>
