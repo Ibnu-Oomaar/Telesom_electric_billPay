@@ -18,8 +18,8 @@ function Intro() {
             <br /> {COMPANY_NAME}</h2>
             <p>Your trusted platform for easy and secure electricity
             <br /> bill payments. pay your bills online anytime, anywhere,
-            <br /> with just a few clicks. say goodbye to long queues and late
-            <br /> payments experience hassle free transactions today</p>
+            <br /> with just a few clicks. say goodbye to long queues and
+            <br /> late payments experience hassle free transactions today</p>
             <Button>Get Pay</Button>
           </div>
         </div>

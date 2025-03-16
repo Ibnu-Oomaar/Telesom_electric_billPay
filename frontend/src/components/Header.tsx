@@ -76,14 +76,13 @@ function Header() {
                         <p>{user.email}</p>
                     </div>
                     </div>
-                <Theme />
                 <Button onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
                 </PopoverContent>
             </Popover>: <div className="btn">
               <Button onClick={() => navigate("/auth/sign_in")} className="sign_in" variant="ghost">Sign in</Button>
               <Button onClick={() => navigate("/auth/sign_up")} className="sign_up">Sign up</Button>
-              <button className="theme"><Theme /></button>
             </div>}
+            <Theme />
             </div>
             
         </header>

@@ -22,6 +22,8 @@
                 border-radius: 30rem;
                 display: flex;
                 align-items: center;
+                justify-content: space-between;
+                padding-right: 2px;
                 overflow: hidden;
                 input {
                     width: 91%;
@@ -39,7 +41,7 @@
                     display: flex;
                     justify-content: center;
                     align-items: center;
-                    font-size: 1.3rem;
+                    font-size: 1.5em;
                 }
             }
             a {
@@ -60,42 +62,44 @@
                 }
             }
         }
-        .logo {
-            width: 2.8rem;
-            height: 2.8rem;
-            border-radius: 30rem;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-            cursor: pointer;
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
-                transition: 0.3s;
-                &:hover {
-                    scale: 1.1;
-                }
-            }
-        }
-        .btn {
+        .user_details {
             display: flex;
             align-items: center;
-            .sign_up {
-                width: 90px;
+            gap: 1rem;
+            .logo {
+                width: 2.8rem;
                 height: 2.8rem;
-                font-weight: bold;
                 border-radius: 30rem;
-            }
-            .sign_in {
-                &:hover {
-                    background: transparent;
-                    text-decoration: underline;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                overflow: hidden;
+                cursor: pointer;
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    transition: 0.3s;
+                    &:hover {
+                        scale: 1.1;
+                    }
                 }
             }
-            .theme {
-                margin-left: 1rem;
+            .btn {
+                display: flex;
+                align-items: center;
+                .sign_up {
+                    width: 90px;
+                    height: 2.8rem;
+                    font-weight: bold;
+                    border-radius: 30rem;
+                }
+                .sign_in {
+                    &:hover {
+                        background: transparent;
+                        text-decoration: underline;
+                    }
+                }
             }
         }
     }
