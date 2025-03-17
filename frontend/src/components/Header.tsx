@@ -50,13 +50,7 @@ function Header() {
                 data.append("file", file[0]);
                 data.append("upload_preset", "store for test")
                 data.append("cloud_name", "dux4c1p8b")
-                const res = await axios.post("https://api.cloudinary.com/v1_1/dux4c1p8b/image/upload", data, 
-                {
-                  headers: {
-                    "Content-Type": "multipart/form-data",
-                  },
-                }
-              );
+                const res = await axios.post("https://api.cloudinary.com/v1_1/dux4c1p8b/image/upload", data);
     
                 if(res.data.secure_url) {
                     setLoading(false);
