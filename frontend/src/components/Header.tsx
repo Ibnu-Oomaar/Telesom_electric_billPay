@@ -53,11 +53,11 @@ function Header() {
                 <input className="text-white dark:text-black" type="search" placeholder="What are you looking for?" />
                 <button className="search_icon bg-white dark:bg-black"><GoSearch className="text-black dark:text-white text-[1.5rem]" /></button>
             </form>
-            <Link to="/">Home</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/services">Services</Link>
-            <Link to="/about_us">About us</Link>
-            <a href="#FAQs">FAQs</a>
+            <Link className="dark:before:bg-white before:bg-black" to="/">Home</Link>
+            <Link className="dark:before:bg-white before:bg-black" to="/contact">Contact</Link>
+            <Link className="dark:before:bg-white before:bg-black" to="/services">Services</Link>
+            <Link className="dark:before:bg-white before:bg-black" to="/about_us">About us</Link>
+            <a className="dark:before:bg-white before:bg-black" href="#FAQs">FAQs</a>
             </nav>
             <div className="user_details">
             {loginState.data.isSuccess ? <Popover>
