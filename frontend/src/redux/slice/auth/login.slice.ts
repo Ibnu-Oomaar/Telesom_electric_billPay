@@ -37,6 +37,7 @@ export const loginSlice = createSlice({
           state.error = ""; 
           
           localStorage.removeItem("loginData");
+          localStorage.removeItem("profileImg");
         }
     },
     extraReducers(builder) {
