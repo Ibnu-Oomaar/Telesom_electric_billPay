@@ -48,6 +48,7 @@ import { Input } from "./ui/input";
 import { useFormik } from "formik";
 import * as yup from "yup"
 import { update_role_Fn } from "@/redux/slice/update_role.slice";
+import { get_all_users_Fn } from "@/redux/slice/list_all_users.slice";
   
 
 function Header() {
@@ -57,6 +58,7 @@ function Header() {
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
     const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
+    const getAllUsersState = useSelector((state: RootState) => state.get_all_users_Slice);
     const profile = updateProfileState.data?.profile
     const user = loginState.data?.user
     
@@ -93,13 +95,14 @@ function Header() {
     const formik = useFormik({
       initialValues: {
         email: "",
-        role: ""
+        role: "",
+        token: loginState.data.token
       },
       onSubmit(value) {
         const data = {
           email: value.email,
           role: value.role,
-          token: loginState.data.token
+          token: value.token
         }
         dispatch(update_role_Fn(data));
       },
@@ -118,7 +121,10 @@ function Header() {
         toast.success(updateRoleState.data.Message);
         window.location.reload();
       }
-    }, [updateProfileState.data.isSuccess, updateRoleState.data.isSuccess])
+      if(getAllUsersState.data.isSuccess) {
+        toast.success(getAllUsersState.data.Message);
+      }
+    }, [updateProfileState.data.isSuccess, updateRoleState.data.isSuccess, getAllUsersState.data.isSuccess]);
 
 
   return (
@@ -177,7 +183,7 @@ function Header() {
                         <form className="grid gap-2" onSubmit={formik.handleSubmit}>
                         <div className="flex w-full max-w-sm items-center space-x-2">
                           <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
-                          <Button className="bg-green-600 hover:bg-green-700 text-white" type="submit">Invite</Button>
+                          <Button onClick={() => dispatch(get_all_users_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">Invite</Button>
                         </div>
                         <p className="text-red-500">{formik.touched.email && formik.errors.email}</p>
                         <Select onValueChange={(value) => formik.setFieldValue("role", value)}>
@@ -193,6 +199,19 @@ function Header() {
                             </SelectContent>
                           </Select>
                           <p className="text-red-500">{formik.touched.role && formik.errors.role}</p>
+                          <div className="flex justify-center items-center">
+                          {getAllUsersState.data.user ? getAllUsersState.loading ? <Spinner />: 
+                    <div className="grid gap-8">
+                    <div className="w-[100px] h-[100px] m-auto rounded-full overflow-hidden flex justify-center items-center select-none relative" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
+                    {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2>No user found!</h2>}
+                    </div>
+                    <div className="name text-center">
+                        <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name}</h2>
+                        <p>{getAllUsersState.data?.user?.email}</p>
+                    </div>
+                    <Button className="bg-green-600 hover:bg-green-700 text-white" type="submit">are you sure</Button>
+                    </div>: <img className="w-[70%] " src="404.png" />}
+                          </div>
                         </form>
                         </DialogDescription>
                       </DialogHeader>

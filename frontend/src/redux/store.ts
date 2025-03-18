@@ -4,6 +4,7 @@ import { loginSlice } from './slice/auth/login.slice'
 import { updateProfileSlice } from './slice/profile.slice'
 import { adminsSlice } from './slice/list_all_admins.slice'
 import { update_role_Slice } from './slice/update_role.slice'
+import { get_all_users_Slice } from './slice/list_all_users.slice'
 
 export const store = configureStore({
   reducer: {
@@ -12,6 +13,7 @@ export const store = configureStore({
     updateProfileSlice: updateProfileSlice.reducer,
     adminsSlice: adminsSlice.reducer,
     update_role_Slice: update_role_Slice.reducer,
+    get_all_users_Slice: get_all_users_Slice.reducer,
   },
 })
 

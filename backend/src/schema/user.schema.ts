@@ -15,3 +15,8 @@ export const login_schema = ([
     body("email").isEmail().withMessage("email is required!"),
     body("password").isString().isLength({min: 8, max: 100}).withMessage("password is required and must be between 8  and 100 characters"),
 ]);
+
+export const role_schema = ([
+    body("email").isEmail().withMessage("email is required!"),
+    body("role").isString().withMessage("role is required!"),
+]);

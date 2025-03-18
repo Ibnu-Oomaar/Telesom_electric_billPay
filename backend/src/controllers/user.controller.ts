@@ -21,7 +21,7 @@ export const register_user = async (req: Request, res: Response) => {
             return;
         }
 
-        const find_user = await prisma.users.findFirst({
+        const find_user = await prisma.users.findUnique({
             where: {
                 email: data.email
             }
@@ -72,7 +72,7 @@ export const login_user = async (req: Request, res: Response) => {
 
         const data: ILogin_user_pyload = req.body;
 
-        const fing_user = await prisma.users.findFirst({
+        const fing_user = await prisma.users.findUnique({
             where: {
                 email: data.email.toLowerCase()
             }
@@ -117,6 +117,52 @@ export const login_user = async (req: Request, res: Response) => {
     }
 }
 
+export const get_all_users = async (req: authrequest, res: Response) => {
+    try {
+
+        const email = req.params.email;
+
+        if(!email) {
+            res.status(400).json({
+                isSuceess: false,
+                Message: "email is required!"
+            });
+
+            return;
+        }
+
+        const user = await prisma.users.findUnique({
+            where: {
+                email: email.toLowerCase()
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        const {password, ...rest} = user;
+        
+        res.status(200).json({
+            isSuccess: true,
+            Message: "User recieved successfully",
+            user: rest
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
 export const whoami = async (req: authrequest, res: Response) => {
     try {
 
@@ -139,15 +185,6 @@ export const update_role = async (req: authrequest, res: Response) => {
     try {
 
         const data: Role = req.body
-
-        if(!data.email || !data.role) {
-            res.status(400).json({
-                isSuccess: false,
-                Message: "email or role is requierd"
-            });
-
-            return;
-        }
 
         const user = await prisma.users.findUnique({
             where: {

@@ -28,7 +28,7 @@ export interface User {
     state:        string;
     phone_number: string;
     email:        string;
-    profile:      null;
+    profile:      string | null;
     last_login:   Date;
     role: string;
 }
@@ -66,3 +66,10 @@ export interface IUpdate_role_body {
     role: string;
     token: string;
 }
+
+export interface IList_all_users_response {
+    isSuccess: boolean;
+    Message:   string;
+    user:      User;
+}
+
