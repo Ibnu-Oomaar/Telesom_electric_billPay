@@ -21,12 +21,33 @@ import {
     SheetTitle,
     SheetTrigger,
   } from "@/components/ui/sheet"
+  import {
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger,
+  } from "@/components/ui/dialog"
+  import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectLabel,
+    SelectTrigger,
+    SelectValue,
+  } from "@/components/ui/select"
   import { IoMenu } from "react-icons/io5";
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import Spinner from "./Spinner";
 import { toast } from "sonner";
 import { updateProfileFn } from "@/redux/slice/profile.slice";
+import { Input } from "./ui/input";
+import { useFormik } from "formik";
+import * as yup from "yup"
+import { update_role_Fn } from "@/redux/slice/update_role.slice";
   
 
 function Header() {
@@ -35,6 +56,7 @@ function Header() {
     const dispatch = useDispatch<AppDispatch>();
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
+    const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
     const profile = updateProfileState.data?.profile
     const user = loginState.data?.user
     
@@ -68,12 +90,35 @@ function Header() {
         }
     }
 
+    const formik = useFormik({
+      initialValues: {
+        email: "",
+        role: ""
+      },
+      onSubmit(value) {
+        const data = {
+          email: value.email,
+          role: value.role,
+          token: loginState.data.token
+        }
+        dispatch(update_role_Fn(data));
+      },
+      validationSchema: yup.object({
+        email: yup.string().email().required("email is required"),
+        role: yup.string().required("role is required")
+      })
+    });
+
     useEffect(() => {
       if(updateProfileState.data.isSuccess) {
         toast.success(updateProfileState.data.Message);
         window.location.reload();
       }
-    }, [updateProfileState.data.isSuccess])
+      if(updateRoleState.data.isSuccess) {
+        toast.success(updateRoleState.data.Message);
+        window.location.reload();
+      }
+    }, [updateProfileState.data.isSuccess, updateRoleState.data.isSuccess])
 
 
   return (
@@ -123,7 +168,37 @@ function Header() {
                         <p>{user.email}</p>
                     </div>
                     </div>
-                <Button onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
+                  {loginState.data?.user?.role === "ADMIN" ? <Dialog>
+                  <DialogTrigger><Button className="w-full">Invite member</Button></DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>Search by email address</DialogTitle>
+                        <DialogDescription>
+                        <form className="grid gap-2" onSubmit={formik.handleSubmit}>
+                        <div className="flex w-full max-w-sm items-center space-x-2">
+                          <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
+                          <Button className="bg-green-600 hover:bg-green-700 text-white" type="submit">Invite</Button>
+                        </div>
+                        <p className="text-red-500">{formik.touched.email && formik.errors.email}</p>
+                        <Select onValueChange={(value) => formik.setFieldValue("role", value)}>
+                          <SelectTrigger className="w-[30%] border">
+                            <SelectValue placeholder="Select a role" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              <SelectGroup>
+                                <SelectLabel>Roles</SelectLabel>
+                                <SelectItem value="USER">User</SelectItem>
+                                <SelectItem value="ADMIN">Admin</SelectItem>
+                              </SelectGroup>
+                            </SelectContent>
+                          </Select>
+                          <p className="text-red-500">{formik.touched.role && formik.errors.role}</p>
+                        </form>
+                        </DialogDescription>
+                      </DialogHeader>
+                    </DialogContent>
+                  </Dialog>: []}
+                <Button className="bg-red-600 text-white hover:bg-red-700" onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
                 </PopoverContent>
             </Popover>: <div className="btn">
               <Button onClick={() => navigate("/auth/sign_in")} className="sign_in" variant="ghost">Sign in</Button>

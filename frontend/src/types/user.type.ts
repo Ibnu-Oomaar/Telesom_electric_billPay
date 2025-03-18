@@ -30,6 +30,7 @@ export interface User {
     email:        string;
     profile:      null;
     last_login:   Date;
+    role: string;
 }
 
 export interface ILogin_user_body {
@@ -37,7 +38,7 @@ export interface ILogin_user_body {
     password: string;
 }
 
-export interface IList_admins {
+export interface IList_admins_response {
     isSuccess: boolean;
     Message:   string;
     ADMINS:    Admin[];
@@ -55,3 +56,13 @@ export interface Admin {
     role:         string;
 }
 
+export interface IUpdate_role_response {
+    isSuccess: boolean;
+    Message:   string;
+}
+
+export interface IUpdate_role_body {
+    email: string;
+    role: string;
+    token: string;
+}

@@ -1,12 +1,12 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
-import { IList_admins } from "@/types/user.type";
+import { IList_admins_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import axios, { AxiosError } from "axios";
 
 
 const initialState = {
     loading: false,
-    data: {} as IList_admins,
+    data: {} as IList_admins_response,
     error: ""
 }
 
@@ -32,17 +32,17 @@ export const adminsSlice = createSlice({
     extraReducers(builder) {
         builder.addCase(adminsFn.pending, (state) => {
             state.loading = true;
-            state.data = {} as IList_admins;
+            state.data = {} as IList_admins_response;
             state.error = "";
         });
         builder.addCase(adminsFn.fulfilled, (state, action) => {
             state.loading = false;
-            state.data = action.payload! as IList_admins;
+            state.data = action.payload! as IList_admins_response;
             state.error = "";
         });
         builder.addCase(adminsFn.rejected, (state, action) => {
             state.loading = false;
-            state.data = {} as IList_admins;
+            state.data = {} as IList_admins_response;
             state.error = action.payload as string;
         });
     }
