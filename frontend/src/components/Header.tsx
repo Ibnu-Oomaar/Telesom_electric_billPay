@@ -71,6 +71,7 @@ function Header() {
     useEffect(() => {
       if(updateProfileState.data.isSuccess) {
         toast.success(updateProfileState.data.Message);
+        window.location.reload();
       }
     }, [updateProfileState.data.isSuccess])
 
@@ -107,13 +108,13 @@ function Header() {
 
             <div className="user_details">
             {loginState.data.isSuccess ? <Popover>
-            <PopoverTrigger><div className="logo" style={{border: user?.profile ? "none": "1px solid #bbb"}}>
+            <PopoverTrigger><div className="logo" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
                 {loading ? <Spinner />: imgLocal ? <img src={imgLocal} />: profile?.profile ? <img src={profile.profile} />: user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
             </div>
             </PopoverTrigger>
                 <PopoverContent className="grid gap-4">
                     <div className="grid gap-8">
-                    <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: user?.profile ? "none": "1px solid #bbb"}}>
+                    <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
                     {loading ? <Spinner />: imgLocal ? <img className="w-full h-full object-cover rounded-full" src={imgLocal} />: profile?.profile ? <img className="w-full h-full object-cover rounded-full" src={profile.profile} />: user?.profile ? <img className="w-full h-full object-cover rounded-full" src={user.profile} />: <h2 className="text-[4rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
                     <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center text-white bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><MdEdit /></div>
                     </div>

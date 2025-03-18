@@ -186,3 +186,29 @@ export const update_role = async (req: authrequest, res: Response) => {
         });
     }
 }
+
+export const get_all_users_with_admin_role = async (req: Request, res: Response) => {
+    try {
+
+        const ADMINS = await prisma.users.findMany({
+            where: {
+                role: "ADMIN"
+            }
+        });
+
+        const rest = ADMINS.map(({password, ...rest}) => rest);
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "ADMINS",
+            ADMINS: rest
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}

@@ -41,14 +41,14 @@ export const updateProfileSlice = createSlice({
             state.error = "";
         });
         builder.addCase(updateProfileFn.fulfilled, (state, action) => {
-            state.loading = true;
+            state.loading = false;
             state.data = action.payload as IUpdateProfileResponce;
             state.error = "";
 
             localStorage.setItem("profileImg", action.payload.profile.profile);
         });
         builder.addCase(updateProfileFn.rejected, (state, action) => {
-            state.loading = true;
+            state.loading = false;
             state.data = {} as IUpdateProfileResponce;
             state.error = action.payload as string;
         });

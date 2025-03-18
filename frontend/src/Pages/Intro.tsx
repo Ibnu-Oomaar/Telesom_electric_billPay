@@ -3,6 +3,7 @@ import "../Styles/Pages/intro.scss"
 import Question from "./Question"
 import { COMPANY_NAME } from "@/constant"
 import Scroll_animation from "@/components/Scroll_animation"
+import Admins from "./Admins"
 
 function Intro() {
   return (
@@ -32,6 +33,7 @@ function Intro() {
         </div>
 
         <Scroll_animation />
+        <Admins />
         <Question />
 
     </div>

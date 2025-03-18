@@ -1,0 +1,36 @@
+import { useDispatch, useSelector } from "react-redux"
+import "../Styles/Pages/admins.scss"
+import { AppDispatch, RootState } from "@/redux/store"
+import { useEffect } from "react";
+import { adminsFn } from "@/redux/slice/list_all_admins.slice";
+
+function Admins() {
+
+    const dispatch = useDispatch<AppDispatch>();
+    const adminsState = useSelector((state: RootState) => state.adminsSlice);
+
+    useEffect(() => {
+        dispatch(adminsFn());
+    }, [])
+
+  return (
+    <div className="admins_page">
+        <div className="system">
+        {adminsState.data?.ADMINS?.map((e) => 
+            <div className="admins_user bg-black text-white dark:bg-white dark:text-black" key={e.id}>
+            <div className="role"></div>
+            <div className="profile" style={{border: e.profile ? "none": "1px solid #bbb"}}>
+                {e.profile ? <img src={e.profile} />: <h2>{e.first_name[0].toUpperCase()}</h2>}
+            </div>
+            <div className="admin_details">
+                <h2>{e.first_name}</h2>
+                <p>{e.email}</p>
+            </div>
+        </div>
+        )}
+        </div>
+    </div>
+  )
+}
+
+export default Admins
