@@ -13,7 +13,7 @@ const initialState = {
 export const updateProfileFn = createAsyncThunk("update profile", async (data: IUpdateProfileBody, {rejectWithValue}) => {
     try {
 
-        const res = await axios.put(`${BASE_API_URL}/profile/update`, data, {
+        const res = await axios.put(`${BASE_API_URL}/users/update-profile`, data, {
             headers: {
                 Authorization: `Barear ${data.token}`
             }

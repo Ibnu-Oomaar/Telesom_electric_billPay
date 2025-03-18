@@ -7,6 +7,11 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum ROLE {
+  USER
+  ADMIN
+}
+
 model Users {
   id String @id @default(uuid())
   first_name String
@@ -17,4 +22,5 @@ model Users {
   password String
   profile String?
   last_login DateTime @default(now())
+  role ROLE @default(USER)
 }

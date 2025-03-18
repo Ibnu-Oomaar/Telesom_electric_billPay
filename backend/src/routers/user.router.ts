@@ -1,12 +1,18 @@
 import { Router } from "express";
-import { login_user, register_user, whoami } from "../controllers/user.controller";
+import { login_user, register_user, update_role, whoami } from "../controllers/user.controller";
 import { login_schema, register_schema } from "../schema/user.schema";
 import { validation_middle_ware } from "../validation/validation.middleware";
 import { authentication } from "../validation/authentication";
+import { updateProfileSchema } from "../schema/profile.schema";
+import { update_profile } from "../controllers/profile.controller";
+import { autherize } from "../validation/autherize";
+import { ROLE } from "@prisma/client";
 const user_router = Router();
 
 user_router.post("/register", register_schema, validation_middle_ware, register_user);
 user_router.post("/login", login_schema, validation_middle_ware, login_user);
 user_router.get("/whoami", authentication, whoami);
+user_router.put("/update-role", authentication, autherize([ROLE.ADMIN]), update_role);
+user_router.put("/update-profile", authentication, updateProfileSchema, validation_middle_ware, update_profile);
 
 export default user_router

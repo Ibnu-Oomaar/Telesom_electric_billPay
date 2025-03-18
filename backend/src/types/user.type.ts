@@ -1,3 +1,5 @@
+import { ROLE } from "@prisma/client";
+
 export interface IRegister_user_pyload {
     first_name: string;
     last_name: string;
@@ -12,4 +14,9 @@ export interface IRegister_user_pyload {
 export interface ILogin_user_pyload {
     email: string;
     password: string;
+}
+
+export interface Role {
+    email: string;
+    role: ROLE;
 }

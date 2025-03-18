@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
-import { ILogin_user_pyload, IRegister_user_pyload } from "../types/user.type";
+import { ILogin_user_pyload, IRegister_user_pyload, Role } from "../types/user.type";
 const prisma = new PrismaClient();
 import argon2 from "argon2"
 import { generate_token } from "../helpers/jwt";
@@ -124,6 +124,58 @@ export const whoami = async (req: authrequest, res: Response) => {
             isSuccess: true,
             Message: "Success",
             user_id: req.user_id
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+export const update_role = async (req: authrequest, res: Response) => {
+    try {
+
+        const data: Role = req.body
+
+        if(!data.email || !data.role) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "email or role is requierd"
+            });
+
+            return;
+        }
+
+        const user = await prisma.users.findUnique({
+            where: {
+                email: data.email.toLowerCase()
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        await prisma.users.update({
+            where: {
+                email: data.email
+            },
+            data: {
+                role: data.role
+            }
+        });
+
+        res.status(201).json({
+            isSuccess: true,
+            Message: "Role updated successfully"
         });
         
     } catch (error) {
