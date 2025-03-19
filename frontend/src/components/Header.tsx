@@ -163,7 +163,7 @@ function Header() {
             </div></SheetTrigger>
                 <SheetContent side={side}>
                   <SheetHeader>
-                  <SheetDescription className="grid gap-4">
+                  <div className="grid gap-4">
                   <div className="grid gap-8">
                     <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
                     {loading ? <Spinner />: imgLocal ? <img className="w-full h-full object-cover rounded-full" src={imgLocal} />: profile?.profile ? <img className="w-full h-full object-cover rounded-full" src={profile.profile} />: user?.profile ? <img className="w-full h-full object-cover rounded-full" src={user.profile} />: <h2 className="text-[4rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
@@ -175,17 +175,20 @@ function Header() {
                     </div>
                     </div>
                   {loginState.data?.user?.role === "ADMIN" ? <Dialog>
-                  <DialogTrigger><Button className="w-full">Invite member</Button></DialogTrigger>
+                  <DialogTrigger asChild><Button className="w-full">Invite member</Button></DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Search by email address</DialogTitle>
-                        <DialogDescription>
+                        <DialogTitle>
+                          <DialogTitle>Search by email address</DialogTitle>
+                          <DialogDescription>Enter an email to invite a new member.</DialogDescription>
+                        </DialogTitle>
+                        <div>
                         <form className="grid gap-2" onSubmit={formik.handleSubmit}>
                         <div className="flex w-full max-w-sm items-center space-x-2">
                           <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
                           <Button disabled={getAllUsersState.loading} onClick={() => dispatch(get_all_users_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">Invite</Button>
                         </div>
-                        <p className="text-red-500">{formik.touched.email && formik.errors.email}</p>
+                        <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
                         <Select onValueChange={(value) => formik.setFieldValue("role", value)}>
                           <SelectTrigger className="w-[30%] border">
                             <SelectValue placeholder="Select a role" />
@@ -198,7 +201,7 @@ function Header() {
                               </SelectGroup>
                             </SelectContent>
                           </Select>
-                          <p className="text-red-500">{formik.touched.role && formik.errors.role}</p>
+                          <p className="text-red-500 font-bold">{formik.touched.role && formik.errors.role}</p>
                           <div className="flex justify-center items-center">
                           {getAllUsersState.data.user ? getAllUsersState.loading ? <Spinner />: 
                     <div className="grid gap-8">
@@ -213,12 +216,12 @@ function Header() {
                     </div>: <img className="w-[70%] " src="404.png" />}
                           </div>
                         </form>
-                        </DialogDescription>
+                        </div>
                       </DialogHeader>
                     </DialogContent>
                   </Dialog>: []}
                 <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
-                </SheetDescription>
+                </div>
               </SheetHeader>
             </SheetContent>
           </Sheet>)}</div>: <div className="btn">

@@ -7,8 +7,37 @@ import { MdOutlineEmail } from "react-icons/md";
 import { Link } from "react-router-dom";
 import { IoCallOutline } from "react-icons/io5";
 import { FaFacebookF, FaGithub, FaInstagram, FaTwitter, FaYoutube } from "react-icons/fa";
+import { useState } from "react";
+import { toast } from "sonner";
+import Spinner from "@/components/Spinner";
 
 function Contact() {
+
+    const [loading, setLoading] = useState(false);
+  const onSubmit = async (event: any) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
+    setLoading(true);
+    formData.append("access_key", "858dae0d-b53c-49f4-b773-4d7aad2c5150");
+
+    const response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      body: formData
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      event.target.reset();
+      setLoading(false);
+      toast.success(data.success)
+    } else {
+      setLoading(false);
+      toast.error(data.message)
+    }
+  };
+
+  
   return (
     <div className="contact_page">
         <div className="contact">
@@ -16,14 +45,14 @@ function Contact() {
             <div className="your_question">
             <h2>Get In Touch</h2>
             <p>Feel free to drop us a message below!</p>
-            <form>
+            <form onSubmit={onSubmit}>
             <div className="input_box">
                 <div className="input">
-                <Input type="text" placeholder="Your name" required />
-                <Input type="email" placeholder="Your email" required />
+                <Input className="text-black" type="text" name="name" placeholder="Full name" required />
+                <Input className="text-black" type="email" name="email" placeholder="Email address" required />
                 </div>
-                <Textarea className="h-[100px] bg-[#f4f4f4]" placeholder="Type your message here" required />
-                <Button type="submit">SEND</Button>
+                <Textarea className="h-[100px] bg-[#f4f4f4] text-black" name="message" placeholder="Type your message here" required />
+                <Button disabled={loading} type="submit">{loading ? <Spinner />: "SEND"}</Button>
             </div>
             </form>
             </div>
