@@ -1,11 +1,18 @@
 .admins_page {
     width: 100%;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    h2 {
+        font-size: 5rem;
+        font-weight: bold;
+    }
     .system {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 2rem;
-        margin: 8rem auto;
+        margin: 5rem 0;
         .admins_user {
             width: 300px;
             height: 10vh;
@@ -53,6 +60,28 @@
                     }
                 }
             }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .admins_page {
+        h2 {
+            font-size: 3rem;
+        }
+        .system {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+}
+
+@media (max-width: 431px) {
+    .admins_page {
+        h2 {
+            font-size: 2rem;
+        }
+        .system {
+            grid-template-columns: 1fr;
         }
     }
 }

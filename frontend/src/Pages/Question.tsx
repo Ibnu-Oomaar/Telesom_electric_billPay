@@ -11,6 +11,9 @@ import {
 function Question() {
   return (
     <div className="question" id="FAQs">
+
+      <h2>Everything You Need to Know!</h2>
+
         <Accordion type="single" collapsible className="my-24 w-[80%]">
 
         General Questions:

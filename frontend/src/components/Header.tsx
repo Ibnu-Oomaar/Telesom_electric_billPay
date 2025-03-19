@@ -223,7 +223,9 @@ function Header() {
               <Button onClick={() => navigate("/auth/sign_in")} className="sign_in" variant="ghost">Sign in</Button>
               <Button onClick={() => navigate("/auth/sign_up")} className="sign_up">Sign up</Button>
             </div>}
+            <div className="theme">
             <Theme />
+            </div>
             </div>
             
         </header>

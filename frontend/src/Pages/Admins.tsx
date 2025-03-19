@@ -16,6 +16,9 @@ function Admins() {
 
   return (
     <div className="admins_page">
+
+        <h2>Meet Our Administrators</h2>
+
         <div className="system">
         {adminsState.data?.ADMINS?.map((e) => 
             <div className="admins_user bg-black text-white dark:bg-white dark:text-black" key={e.id}>
