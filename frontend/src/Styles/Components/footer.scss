@@ -57,19 +57,16 @@
             border: none;
             border-radius: 5px;
             outline: none;
-            color: #000;
           }
   
           button {
-            background: #ffcc00;
+            background: #dbaf01;
             border: none;
             padding: 8px 15px;
             border-radius: 5px;
             cursor: pointer;
-            transition: 0.3s;
-  
             &:hover {
-              background: #ff9900;
+              background: rgb(198, 159, 0);
             }
           }
         }

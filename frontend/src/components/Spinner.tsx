@@ -1,4 +1,4 @@
-import "../Styles/Components/Spinner.scss"
+import "../Styles/Components/spinner.scss"
 
 function Spinner() {
   return (

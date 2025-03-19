@@ -1,0 +1,116 @@
+.contact_page {
+    width: 100%;
+    .contact {
+        width: 80%;
+        display: flex;
+        margin: 5rem auto;
+        .tell {
+            width: 50%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            .your_question {
+                width: 100%;
+                display: grid;
+                justify-content: center;
+                gap: 2rem;
+                h2 {
+                    font-size: 5rem;
+                    font-weight: bold;
+                    line-height: 3rem;
+                    color: #0e428a;
+                }
+                p {
+                    font-size: 1.3rem;
+                    font-weight: bold;
+                }
+                .input_box {
+                    width: 100%;
+                    display: grid;
+                    gap: 2rem;
+                    .input {
+                        display: grid;
+                        gap: 1rem;
+                        input {
+                            height: 50px;
+                            background: #f4f4f4;
+                        }
+                    }
+                    button {
+                        width: 200px;
+                        height: 45px;
+                        border-radius: 30rem;
+                        font-size: 1.3rem;
+                        background: #0e428a;
+                        color: #fff;
+                        &:hover {
+                            background: #0b3570;
+                        }
+                    }
+                }
+            }
+        }
+        .us {
+            width: 50%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            .center {
+                width: 70%;
+                height: 80%;
+                border-radius: 20px;
+                background: #0e428a;
+                color: #fff;
+                display: flex;
+                flex-direction: column;
+                padding: 50px 0 0 2rem;
+                gap: 3rem;
+                h2 {
+                    font-size: 3rem;
+                    font-weight: bold;
+                }
+                .location {
+                    display: flex;
+                    gap: 1rem;
+                    .where {
+                        display: grid;
+                        h2 {
+                            font-size: 1rem;
+                        }
+                    }
+                }
+                .email {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    a {
+                        font-size: 1.5rem;
+                        text-decoration: underline;
+                    }
+                }
+                .call {
+                    display: flex;
+                    align-items: center;
+                    gap: 1rem;
+                    h2 {
+                        font-size: 1.5rem;
+                        text-decoration: underline;
+                    }
+                }
+                .footer_social {
+                    display: flex;
+                    gap: 1rem;
+                    margin-top: 30px;
+                    a {
+                      transition: transform 0.3s;
+                      &:hover {
+                        color: #ffcc00;
+                        transform: scale(1.2);
+                      }
+                    }
+                  }
+            }
+        }
+    }
+}

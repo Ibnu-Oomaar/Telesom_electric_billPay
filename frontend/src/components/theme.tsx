@@ -1,6 +1,9 @@
 "use client"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
+import { IoSunnyOutline } from "react-icons/io5";
+import { IoMoonOutline } from "react-icons/io5";
+import { VscSettings } from "react-icons/vsc";
 
 import { Button } from "@/components/ui/button"
 import {
@@ -24,13 +27,13 @@ export function Theme() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
+          <IoSunnyOutline className="text-yellow-500" /> Light
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
+        <IoMoonOutline />  Dark
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
+        <VscSettings />  System
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

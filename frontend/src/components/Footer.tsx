@@ -1,6 +1,6 @@
 import { COMPANY_NAME } from "@/constant";
-import "../Styles/Pages/footer.scss";
-import { FaFacebookF, FaTwitter, FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
+import "../Styles/Components/footer.scss";
+import { FaFacebookF, FaTwitter, FaInstagram, FaGithub, FaYoutube } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
@@ -43,7 +43,7 @@ const Footer = () => {
           <h3>Subscribe to our Newsletter</h3>
           <p>Get the latest updates and offers directly in your inbox.</p>
           <form>
-            <input type="email" placeholder="Enter your email" required />
+            <input className="text-black dark:text-white" type="email" placeholder="Enter your email" required />
             <button type="submit">Subscribe</button>
           </form>
         </div>
@@ -53,7 +53,7 @@ const Footer = () => {
         <a href="#"><FaFacebookF className="text-[1.5rem]" /></a>
         <a href="#"><FaTwitter className="text-[1.5rem]" /></a>
         <a href="#"><FaInstagram className="text-[1.5rem]" /></a>
-        <a href="#"><FaLinkedin className="text-[1.5rem]" /></a>
+        <Link to="https://github.com/1st-developer"><FaGithub className="text-[1.5rem]" /></Link>
         <a href="#"><FaYoutube className="text-[1.5rem]" /></a>
       </div>
 

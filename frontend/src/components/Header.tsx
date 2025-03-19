@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import "../Styles/Components/Header.scss"
+import "../Styles/Components/header.scss"
 import { GoSearch } from "react-icons/go";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -7,11 +7,6 @@ import { Button } from "./ui/button";
 import { logout } from "@/redux/slice/auth/login.slice";
 import { MdEdit } from "react-icons/md";
 import { HiLogout } from "react-icons/hi";
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-  } from "@/components/ui/popover"
 import { Theme } from "./theme";
 import {
     Sheet,
@@ -127,13 +122,16 @@ function Header() {
     }, [updateProfileState.data.isSuccess, updateRoleState.data.isSuccess, getAllUsersState.data.isSuccess]);
 
 
+    const SHEET_SIDES = ["left"] as const
+
   return (
     <div className="header">
         <header className="bg-white dark:bg-black">
         <div className="sheet">
-        <Sheet>
+        {SHEET_SIDES.map((side) => 
+        <Sheet key={side}>
             <SheetTrigger><IoMenu className="text-[2.5rem]" /></SheetTrigger>
-            <SheetContent>
+            <SheetContent side={side}>
               <SheetHeader>
                 <SheetTitle>Are you absolutely sure?</SheetTitle>
                 <SheetDescription>
@@ -142,7 +140,7 @@ function Header() {
                 </SheetDescription>
               </SheetHeader>
             </SheetContent>
-        </Sheet>
+        </Sheet>)}
         </div>
 
             <nav>
@@ -158,13 +156,15 @@ function Header() {
             </nav>
 
             <div className="user_details">
-            {loginState.data.isSuccess ? <Popover>
-            <PopoverTrigger><div className="logo" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
+            {loginState.data.isSuccess ? <div>{SHEET_SIDES.map((side) => 
+              <Sheet key={side}>
+              <SheetTrigger><div className="logo" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
                 {loading ? <Spinner />: imgLocal ? <img src={imgLocal} />: profile?.profile ? <img src={profile.profile} />: user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
-            </div>
-            </PopoverTrigger>
-                <PopoverContent className="grid gap-4">
-                    <div className="grid gap-8">
+            </div></SheetTrigger>
+                <SheetContent side={side}>
+                  <SheetHeader>
+                  <SheetDescription className="grid gap-4">
+                  <div className="grid gap-8">
                     <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
                     {loading ? <Spinner />: imgLocal ? <img className="w-full h-full object-cover rounded-full" src={imgLocal} />: profile?.profile ? <img className="w-full h-full object-cover rounded-full" src={profile.profile} />: user?.profile ? <img className="w-full h-full object-cover rounded-full" src={user.profile} />: <h2 className="text-[4rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
                     <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center text-white bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><MdEdit /></div>
@@ -183,7 +183,7 @@ function Header() {
                         <form className="grid gap-2" onSubmit={formik.handleSubmit}>
                         <div className="flex w-full max-w-sm items-center space-x-2">
                           <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
-                          <Button onClick={() => dispatch(get_all_users_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">Invite</Button>
+                          <Button disabled={getAllUsersState.loading} onClick={() => dispatch(get_all_users_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">Invite</Button>
                         </div>
                         <p className="text-red-500">{formik.touched.email && formik.errors.email}</p>
                         <Select onValueChange={(value) => formik.setFieldValue("role", value)}>
@@ -217,9 +217,11 @@ function Header() {
                       </DialogHeader>
                     </DialogContent>
                   </Dialog>: []}
-                <Button className="bg-red-600 text-white hover:bg-red-700" onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
-                </PopoverContent>
-            </Popover>: <div className="btn">
+                <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
+                </SheetDescription>
+              </SheetHeader>
+            </SheetContent>
+          </Sheet>)}</div>: <div className="btn">
               <Button onClick={() => navigate("/auth/sign_in")} className="sign_in" variant="ghost">Sign in</Button>
               <Button onClick={() => navigate("/auth/sign_up")} className="sign_up">Sign up</Button>
             </div>}
