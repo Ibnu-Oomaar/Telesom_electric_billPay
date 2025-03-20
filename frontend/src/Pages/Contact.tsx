@@ -18,7 +18,7 @@ function Contact() {
     event.preventDefault();
     const formData = new FormData(event.target);
     setLoading(true);
-    formData.append("access_key", "858dae0d-b53c-49f4-b773-4d7aad2c5150");
+    formData.append("access_key", "3a790ea3-f586-4f36-a5c7-d4c21e945ac6");
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -30,10 +30,10 @@ function Contact() {
     if (data.success) {
       event.target.reset();
       setLoading(false);
-      toast.success(data.success)
+      toast.success(data.success.message)
     } else {
       setLoading(false);
-      toast.error(data.message)
+      toast.error(data.message);
     }
   };
 

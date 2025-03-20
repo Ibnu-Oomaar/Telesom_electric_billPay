@@ -112,14 +112,29 @@ function Header() {
         toast.success(updateProfileState.data.Message);
         window.location.reload();
       }
+      if(updateProfileState.error) {
+        toast.error(updateProfileState.error)
+      }
       if(updateRoleState.data.isSuccess) {
         toast.success(updateRoleState.data.Message);
         window.location.reload();
       }
+      if(updateRoleState.error) {
+        toast.error(updateRoleState.error)
+      }
       if(getAllUsersState.data.isSuccess) {
         toast.success(getAllUsersState.data.Message);
       }
-    }, [updateProfileState.data.isSuccess, updateRoleState.data.isSuccess, getAllUsersState.data.isSuccess]);
+      if(getAllUsersState.error) {
+        toast.error(getAllUsersState.error)
+      }
+    }, [updateProfileState.data.isSuccess,
+      updateRoleState.data.isSuccess,
+      getAllUsersState.data.isSuccess,
+      updateProfileState.error,
+      updateRoleState.error,
+      getAllUsersState.error
+    ]);
 
 
     const SHEET_SIDES = ["left"] as const
