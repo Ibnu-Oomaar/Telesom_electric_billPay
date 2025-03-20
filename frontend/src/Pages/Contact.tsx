@@ -14,7 +14,7 @@ import Spinner from "@/components/Spinner";
 function Contact() {
 
     const [loading, setLoading] = useState(false);
-  const onSubmit = async (event: any) => {
+    const onSubmit = async (event: any) => {
     event.preventDefault();
     const formData = new FormData(event.target);
     setLoading(true);
@@ -39,7 +39,8 @@ function Contact() {
 
   
   return (
-    <div className="contact_page">
+    <div className="contact_page" id="contact">
+      <h2 className="h2">Contact Us</h2>
         <div className="contact">
             <div className="tell">
             <div className="your_question">

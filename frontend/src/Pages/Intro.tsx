@@ -4,6 +4,7 @@ import Question from "./Question"
 import { COMPANY_NAME } from "@/constant"
 import Scroll_animation from "@/components/Scroll_animation"
 import Admins from "./Admins"
+import Contact from "./Contact"
 
 function Intro() {
   return (
@@ -32,9 +33,12 @@ function Intro() {
         </div>
         </div>
 
+        <div className="under dark:bg-[#040D12]">
         <Scroll_animation />
         <Admins />
+        <Contact />
         <Question />
+        </div>
 
     </div>
   )

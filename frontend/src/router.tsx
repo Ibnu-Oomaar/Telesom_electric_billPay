@@ -4,7 +4,6 @@ import Login from "./Pages/auth/login";
 import Register from "./Pages/auth/register";
 import NotFound from "./Pages/notFound";
 import Intro from "./Pages/Intro";
-import Contact from "./Pages/contact";
 
 const router = createBrowserRouter([
     {
@@ -14,10 +13,6 @@ const router = createBrowserRouter([
             {
                 index: true,
                 element: <Intro />
-            },
-            {
-                path: "/contact",
-                element: <Contact />
             },
             {
                 path: "/services",

@@ -1,6 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
 import "../Styles/Components/header.scss"
-import { GoSearch } from "react-icons/go";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Button } from "./ui/button";
@@ -11,9 +10,7 @@ import { Theme } from "./theme";
 import {
     Sheet,
     SheetContent,
-    SheetDescription,
     SheetHeader,
-    SheetTitle,
     SheetTrigger,
   } from "@/components/ui/sheet"
   import {
@@ -33,7 +30,6 @@ import {
     SelectTrigger,
     SelectValue,
   } from "@/components/ui/select"
-  import { IoMenu } from "react-icons/io5";
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import Spinner from "./Spinner";
@@ -44,6 +40,7 @@ import { useFormik } from "formik";
 import * as yup from "yup"
 import { update_role_Fn } from "@/redux/slice/update_role.slice";
 import { get_all_users_Fn } from "@/redux/slice/list_all_users.slice";
+import { COMPANY_NAME } from "@/constant";
   
 
 function Header() {
@@ -141,33 +138,13 @@ function Header() {
 
   return (
     <div className="header">
-        <header className="bg-white dark:bg-black">
-        <div className="sheet">
-        {SHEET_SIDES.map((side) => 
-        <Sheet key={side}>
-            <SheetTrigger><IoMenu className="text-[2.5rem]" /></SheetTrigger>
-            <SheetContent side={side}>
-              <SheetHeader>
-                <SheetTitle>Are you absolutely sure?</SheetTitle>
-                <SheetDescription>
-                  This action cannot be undone. This will permanently delete your account
-                  and remove your data from our servers.
-                </SheetDescription>
-              </SheetHeader>
-            </SheetContent>
-        </Sheet>)}
-        </div>
-
+        <header className="bg-white dark:bg-[#040D12]">
+          <Link to="/">{COMPANY_NAME}</Link>
             <nav>
-            <form className="bg-black dark:bg-white">
-                <input className="text-white dark:text-black" type="search" placeholder="What are you looking for?" />
-                <button className="search_icon bg-white dark:bg-black"><GoSearch className="text-black dark:text-white text-[1.5rem]" /></button>
-            </form>
-            <Link className="dark:before:bg-white before:bg-black" to="/">Home</Link>
-            <Link className="dark:before:bg-white before:bg-black" to="/contact">Contact</Link>
+            <a className="dark:before:bg-white before:bg-black" href="#contact">Contact</a>
+            <a className="dark:before:bg-white before:bg-black" href="#FAQs">FAQs</a>
             <Link className="dark:before:bg-white before:bg-black" to="/services">Services</Link>
             <Link className="dark:before:bg-white before:bg-black" to="/about_us">About us</Link>
-            <a className="dark:before:bg-white before:bg-black" href="#FAQs">FAQs</a>
             </nav>
 
             <div className="user_details">
