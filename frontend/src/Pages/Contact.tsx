@@ -30,7 +30,7 @@ function Contact() {
     if (data.success) {
       event.target.reset();
       setLoading(false);
-      toast.success(data.success.message)
+      toast.success("Successfully sent your message.")
     } else {
       setLoading(false);
       toast.error(data.message);
