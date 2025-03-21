@@ -21,7 +21,7 @@ function Admins() {
 
         <div className="system">
         {adminsState.data?.ADMINS?.map((e) => 
-            <div className="admins_user bg-black text-white dark:bg-white dark:text-black" key={e.id}>
+            <div className="admins_user" key={e.id}>
             <div className="profile" style={{border: e.profile ? "none": "1px solid #bbb"}}>
                 {e.profile ? <img src={e.profile} />: <h2>{e.first_name[0].toUpperCase()}</h2>}
             </div>
