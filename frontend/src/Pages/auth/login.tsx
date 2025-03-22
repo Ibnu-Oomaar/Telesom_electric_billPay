@@ -47,7 +47,7 @@ function Login() {
   }, [loginState, loginState.error]);
 
   return (
-    <div className="login">
+    <div className="login bg-white dark:bg-[#040D12]">
       <form className="frame" onSubmit={formik.handleSubmit}>
         <div className="head">
           <h2>Sign in</h2>

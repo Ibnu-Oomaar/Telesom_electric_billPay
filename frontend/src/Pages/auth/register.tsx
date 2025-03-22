@@ -104,10 +104,10 @@ function Register() {
 
 
     return (
-        <div className="register">
+        <div className="register bg-white dark:bg-[#040D12]">
       <form className="frame" onSubmit={formik.handleSubmit}>
         <div className="generate_profile" style={{border: img ? "": "1px solid #bbb"}}>
-            {loading ? <Spinner />: img ? <img src={img} />: <h2 className="text-[4rem] font-bold">{formik.values?.first_name[0]?.toUpperCase()}</h2>}
+            {loading ? <Spinner />: img ? <img src={img} />: formik.values?.first_name ? <h2 className="text-[4rem] font-bold">{formik.values.first_name[0].toUpperCase()}</h2>: <h2 className="text-center text-md">Upload your <br /> Profile</h2>}
             <input onChange={upload} ref={fileInput} type="file" style={{display: "none"}} />
             <button onClick={() => fileInput.current?.click()} type="button"><FaPlus /></button>
         </div>
