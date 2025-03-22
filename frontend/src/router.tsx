@@ -2,8 +2,9 @@ import {createBrowserRouter} from "react-router-dom"
 import Home from "./Pages/Home"
 import Login from "./Pages/auth/login";
 import Register from "./Pages/auth/register";
-import NotFound from "./Pages/notFound";
+import NotFound from "./Pages/not_found";
 import Intro from "./Pages/Intro";
+import Dashboard from "./Pages/Dashboard";
 
 const router = createBrowserRouter([
     {
@@ -21,6 +22,10 @@ const router = createBrowserRouter([
             {
                 path: "/about_us",
                 element: <h2>About_us</h2>
+            },
+            {
+                path: "/dash-board",
+                element: <Dashboard />
             }
         ]
     },

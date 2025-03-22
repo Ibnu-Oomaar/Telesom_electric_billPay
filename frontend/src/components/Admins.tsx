@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux"
-import "../Styles/Pages/admins.scss"
+import "../Styles/Components/admins.scss"
 import { AppDispatch, RootState } from "@/redux/store"
 import { useEffect } from "react";
 import { adminsFn } from "@/redux/slice/list_all_admins.slice";

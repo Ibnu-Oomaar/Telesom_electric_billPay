@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button"
-import "../Styles/Pages/notFound.scss"
+import "../Styles/Pages/not_found.scss"
 import { useNavigate } from "react-router-dom"
 
 function NotFound() {

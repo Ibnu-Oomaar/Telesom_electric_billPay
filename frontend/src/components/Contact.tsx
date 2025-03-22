@@ -1,5 +1,5 @@
 import { Input } from "@/components/ui/input"
-import "../Styles/Pages/contact.scss"
+import "../Styles/components/contact.scss"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
 import { IoLocationOutline } from "react-icons/io5";

@@ -212,7 +212,7 @@ function Header() {
                       </DialogHeader>
                     </DialogContent>
                   </Dialog>: []}
-                <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() => dispatch(logout())}><HiLogout />Logout</Button>
+                <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
                 </div>
               </SheetHeader>
             </SheetContent>

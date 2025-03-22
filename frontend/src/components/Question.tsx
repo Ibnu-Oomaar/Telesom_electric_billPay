@@ -1,5 +1,5 @@
 import { COMPANY_NAME } from "@/constant"
-import "../Styles/Pages/question.scss"
+import "../Styles/components/question.scss"
 import {
     Accordion,
     AccordionContent,

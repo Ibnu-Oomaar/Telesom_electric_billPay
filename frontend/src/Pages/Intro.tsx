@@ -1,12 +1,21 @@
 import { Button } from "@/components/ui/button"
 import "../Styles/Pages/intro.scss"
-import Question from "./Question"
+import Question from "../components/Question"
 import { COMPANY_NAME } from "@/constant"
 import Scroll_animation from "@/components/Scroll_animation"
-import Admins from "./Admins"
-import Contact from "./Contact"
+import Admins from "../components/Admins"
+import Contact from "../components/Contact"
+import { useNavigate } from "react-router-dom"
+import { useSelector } from "react-redux"
+import { RootState } from "@/redux/store"
+import { toast } from "sonner"
+import Goals from "@/components/Goals"
 
 function Intro() {
+
+  const navigate = useNavigate();
+  const loginState = useSelector((state: RootState) => state.loginSlice);
+
   return (
     <div className="intro">
         <div className="background">
@@ -22,7 +31,7 @@ function Intro() {
             <br /> bill payments. pay your bills online anytime, anywhere,
             <br /> with just a few clicks. say goodbye to long queues and
             <br /> late payments experience hassle free transactions today</p>
-            <Button>Get Pay</Button>
+            <Button onClick={() => {loginState.data.isSuccess ? navigate("/dash-board"): toast.error("Please make sure that you have an account!")}}>Get Pay</Button>
           </div>
         </div>
 
@@ -35,6 +44,7 @@ function Intro() {
 
         <div className="under dark:bg-[#040D12]">
         <Scroll_animation />
+        <Goals />
         <Admins />
         <Contact />
         <Question />
