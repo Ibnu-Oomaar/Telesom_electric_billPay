@@ -20,6 +20,7 @@
                 position: relative;
                 width: 600px;
                 height: 500px;
+                user-select: none;
                 &::before {
                     content: '';
                     position: absolute;
@@ -51,6 +52,7 @@
                 position: relative;
                 width: 480px;
                 height: 420px;
+                user-select: none;
                 &::before {
                     content: '';
                     position: absolute;
