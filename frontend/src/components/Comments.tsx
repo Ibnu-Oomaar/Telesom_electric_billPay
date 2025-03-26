@@ -1,0 +1,114 @@
+import { useNavigate } from "react-router-dom"
+import "../Styles/Components/comments.scss"
+import { Button } from "./ui/button"
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
+import { Textarea } from "./ui/textarea";
+import { useFormik } from "formik";
+import * as yup from "yup";
+import { create_comment_Fn } from "@/redux/slice/create_comment.slice";
+import { useEffect } from "react";
+import { toast } from "sonner";
+import { list_comment_Fn } from "@/redux/slice/list_comment.slice";
+
+
+function Comments() {
+
+    const navigate = useNavigate();
+    const dispatch = useDispatch<AppDispatch>();
+    const create_comment_state = useSelector((state: RootState) => state.create_comment_Slice);
+    const list_comment_state = useSelector((state: RootState) => state.list_comment_Slice);
+    const loginState = useSelector((state: RootState) => state.loginSlice);
+    const localImg = localStorage.getItem("profileImg");
+
+    const formik = useFormik({
+        initialValues: {
+            text: "",
+            token: loginState.data.token
+        },
+        onSubmit(value) {
+            const data = {
+                text: value.text,
+                token: value.token
+            }
+            dispatch(create_comment_Fn({
+                text: data.text,
+                token: data.token
+            }))
+        },
+        validationSchema: yup.object({
+            text: yup.string().required("comment is required!")
+        })
+    });
+
+    useEffect(() => {
+        if(create_comment_state.data.isSuccess) {
+            toast.success(create_comment_state.data.Message)
+        }
+    }, [create_comment_state]);
+
+    useEffect(() => {
+        dispatch(list_comment_Fn())
+    }, []);
+    
+    
+  return (
+    <div className="comments_page">
+        <div className="comments">
+        <div className="left_side">
+            <header>
+            {loginState.data.isSuccess ? 
+            <div className="create">
+                <div className="profile">
+                    <div className="image" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": "1px solid #bbb"}}>
+                    {localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: <h2>{loginState.data?.user?.first_name[0]?.toUpperCase()}</h2>}
+                    </div>
+                </div>
+
+                <form onSubmit={formik.handleSubmit}>
+                <div className="text">
+                    <Textarea onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.text} name="text" className="h-[100px]" placeholder="Comment" />
+                    <div className="btn_send">
+                    <p className="text-red-600 font-bold">{formik.touched.text && formik.errors.text}</p>
+                    <Button type="submit" className="w-[150px] h-[40px] rounded-full text-[1.3rem]">Send</Button>
+                    </div>
+                </div>
+                </form>
+
+            </div>: <div className="header">
+                <h2>Sign up to join the conversation</h2>
+                <p>Take your time and tell as you reaction</p>
+                <div className="choose">
+                <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => navigate("/auth/sign_in")}>Sign in</Button>
+                 or
+                 <Button onClick={() => navigate("/auth/sign_up")}>Sign up</Button>
+                </div>
+            </div>}
+            </header>
+            {list_comment_state.data?.comment?.length ? 
+            <div className="direction">
+                {list_comment_state.data?.comment?.map((text) => (
+                    <div className="users" key={text.id}>
+                        <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": "1px solid #bbb"}}>
+                    { text.user.profile ? <img src={text.user.profile} /> :<h2>{loginState.data?.user?.first_name[0]?.toUpperCase()}</h2>}
+                    </div>
+                        <div className="details">
+                            <div className="name">
+                            <h1>{text.user.first_name}</h1>
+                            <h1>{text.user.last_name}</h1>
+                            </div>
+                            <h2>{text.text}</h2>
+                        </div>
+                    </div>
+                ))}
+            </div>: <h2>Be the first 😍</h2>}
+        </div>
+        <div className="right_side">
+            
+        </div>
+        </div>
+    </div>
+  )
+}
+
+export default Comments

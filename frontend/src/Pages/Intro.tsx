@@ -10,6 +10,7 @@ import { useSelector } from "react-redux"
 import { RootState } from "@/redux/store"
 import { toast } from "sonner"
 import Goals from "@/components/Goals"
+import Comments from "@/components/comments"
 
 function Intro() {
 
@@ -48,6 +49,7 @@ function Intro() {
         <Admins />
         <Contact />
         <Question />
+        <Comments />
         </div>
 
     </div>

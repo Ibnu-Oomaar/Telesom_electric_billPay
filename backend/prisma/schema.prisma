@@ -23,4 +23,13 @@ model Users {
   profile String?
   last_login DateTime @default(now())
   role ROLE @default(USER)
+  comment Comments[]
+}
+
+model Comments {
+  id String @id @default(uuid())
+  text String
+  user_id String
+  created_At DateTime @default(now())
+  user Users @relation(fields: [user_id], references: [id])
 }

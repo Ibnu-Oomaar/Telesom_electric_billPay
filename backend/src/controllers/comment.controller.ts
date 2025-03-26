@@ -1,0 +1,83 @@
+import { Request, Response } from "express";
+import { PrismaClient } from "@prisma/client";
+import { authrequest } from "../types/request";
+const prisma = new PrismaClient();
+
+export const create_comment  = async (req: authrequest, res: Response) => {
+    try {
+
+        const text: string = req.body.text
+
+        if(!text) {
+            res.status(404).json({
+                isSuucess: false,
+                Message: "text is required!"
+            });
+
+            return;
+        }
+        
+        const comment = await prisma.comments.create({
+            data: {
+                text: text,
+                user_id: req.user_id!
+            },
+            include: {
+                user: {
+                    select: {
+                        first_name: true,
+                        last_name: true,
+                        role: true,
+                        profile: true
+                    }
+                }
+            }
+        });
+
+        res.status(201).json({
+            isSuccess: true,
+            Message: "Comment created successfully",
+            comment: comment
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+
+export const get_all_comments  = async (req: Request, res: Response) => {
+    try {
+
+        const comments = await prisma.comments.findMany({
+            include: {
+                user: {
+                    select: {
+                        first_name: true,
+                        last_name: true,
+                        role: true,
+                        profile: true
+                    }
+                }
+            }
+        });
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "Comments recieved successfully",
+            comment: comments
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
