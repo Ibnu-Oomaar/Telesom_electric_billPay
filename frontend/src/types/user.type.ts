@@ -73,3 +73,21 @@ export interface IList_all_users_response {
     user:      User;
 }
 
+export interface Owner_response {
+    isSuccess: boolean;
+    Message:   string;
+    Owner:     Owner;
+}
+
+export interface Owner {
+    id:           string;
+    first_name:   string;
+    last_name:    string;
+    state:        string;
+    phone_number: string;
+    email:        string;
+    profile:      string;
+    last_login:   Date;
+    role:         string;
+}
+

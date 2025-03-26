@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { get_all_users, get_all_users_with_admin_role, login_user, register_user, update_role, whoami } from "../controllers/user.controller";
+import { get_all_users, get_all_users_with_admin_role, login_user, owner, register_user, update_role, whoami } from "../controllers/user.controller";
 import { login_schema, register_schema, role_schema } from "../schema/user.schema";
 import { validation_middle_ware } from "../validation/validation.middleware";
 import { authentication } from "../validation/authentication";
@@ -16,5 +16,6 @@ user_router.get("/whoami", authentication, whoami);
 user_router.put("/update-role", authentication, autherize([ROLE.ADMIN]), role_schema, validation_middle_ware, update_role);
 user_router.put("/update-profile", authentication, updateProfileSchema, validation_middle_ware, update_profile);
 user_router.get("/list-admins", get_all_users_with_admin_role);
+user_router.get("/owner", owner);
 
 export default user_router

@@ -13,6 +13,10 @@ import dayjs from 'dayjs'
 import relativeTime from "dayjs/plugin/relativeTime"
 import { create_comment_Fn } from "@/redux/slice/create_comment.slice";
 import { TiTick } from "react-icons/ti";
+import { owner_Fn } from "@/redux/slice/owner.slice";
+import { FaArrowDownLong } from "react-icons/fa6";
+import { FaCirclePlus } from "react-icons/fa6";
+import { BsChatLeftDots } from "react-icons/bs";
 
 dayjs.extend(relativeTime);
 
@@ -24,6 +28,7 @@ function Comments() {
     const create_comment_state = useSelector((state: RootState) => state.create_comment_Slice);
     const list_comment_state = useSelector((state: RootState) => state.list_comment_Slice);
     const loginState = useSelector((state: RootState) => state.loginSlice);
+    const owner = useSelector((state: RootState) => state.owner_Slice);
     const localImg = localStorage.getItem("profileImg");
 
     const formik = useFormik({
@@ -55,11 +60,12 @@ function Comments() {
 
     useEffect(() => {
     dispatch(list_comment_Fn());
+    dispatch(owner_Fn());
     }, []);
     
     
   return (
-    <div className="comments_page">
+    <div className="comments_page" id="comments">
         <div className="comments">
         <div className="left_side">
             <header>
@@ -93,8 +99,9 @@ function Comments() {
             </header>
             {list_comment_state.data?.comment?.length ? 
             <div className="direction">
+                <div className="up_down">
                 {list_comment_state.data?.comment?.map((text) => (
-                    <div className="users" key={text.id}>
+                        <div className="users" key={text.id}>
                         <div className="profile" style={{border: text.user.profile ? "none":"1px solid #bbb"}}>
                     { text.user.profile ? <img src={text.user.profile} /> :<h2>{loginState.data?.user?.first_name[0]?.toUpperCase()}</h2>}
                     </div>
@@ -109,10 +116,23 @@ function Comments() {
                         </div>
                     </div>
                 ))}
+                </div>
+                <Button className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button>
             </div>: <h2>Be the first 😍</h2>}
         </div>
         <div className="right_side">
-            
+            <div className="owner">
+                <h2>Owner</h2>
+                <div className="profile">
+                    {owner.data?.Owner?.profile ? <img src={owner.data.Owner.profile} />: null}
+                </div>
+                <div className="detail">
+                    <h2>{owner.data?.Owner?.first_name}</h2>
+                    <h2>{owner.data?.Owner?.last_name}</h2>
+                </div>
+                <Button className="bg-blue-600 hover:bg-blue-700 shadow-none text-white"><FaCirclePlus /> Follow</Button>
+                <Button className="bg-blue-100 text-blue-600 hover:bg-blue-200 shadow-none"><BsChatLeftDots /> Chat</Button>
+            </div>
         </div>
         </div>
     </div>

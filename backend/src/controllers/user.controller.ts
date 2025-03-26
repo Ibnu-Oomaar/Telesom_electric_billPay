@@ -249,3 +249,38 @@ export const get_all_users_with_admin_role = async (req: Request, res: Response)
         });
     }
 }
+
+export const owner = async(req: Request, res: Response) => {
+    try {
+
+        const owner = await prisma.users.findFirst({
+            where: {
+                email: "mustafa@gmail.com"
+            }
+        });
+
+        if(!owner) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found"
+            });
+
+            return;
+        }
+
+        const {password, ...rest} = owner;
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "Owner",
+            Owner: rest
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}

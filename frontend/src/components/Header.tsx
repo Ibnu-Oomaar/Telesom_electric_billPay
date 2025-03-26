@@ -51,7 +51,7 @@ function Header() {
     const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
     const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
     const getAllUsersState = useSelector((state: RootState) => state.get_all_users_Slice);
-    const profile = updateProfileState.data?.profile
+    const localImg = localStorage.getItem("profileImg");
     const user = loginState.data?.user
     
     const imgLocal = localStorage.getItem("profileImg");
@@ -144,22 +144,22 @@ function Header() {
               <Link to="/">Home</Link>
             <a className="dark:before:bg-white before:bg-black" href="#contact">Contact</a>
             <a className="dark:before:bg-white before:bg-black" href="#FAQs">FAQs</a>
-            <Link className="dark:before:bg-white before:bg-black" to="/services">Services</Link>
+            <a className="dark:before:bg-white before:bg-black" href="#comments">Comments</a>
             <Link className="dark:before:bg-white before:bg-black" to="/about_us">About us</Link>
             </nav>
 
             <div className="user_details">
             {loginState.data.isSuccess ? <div>{SHEET_SIDES.map((side) => 
               <Sheet key={side}>
-              <SheetTrigger><div className="logo" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
-                {loading ? <Spinner />: imgLocal ? <img src={imgLocal} />: profile?.profile ? <img src={profile.profile} />: user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
+              <SheetTrigger><div className="logo" style={{border: localImg ? "none": user?.profile ? "none": "1px solid #bbb"}}>
+                {loading ? <Spinner />: imgLocal ? <img src={imgLocal} />: user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
             </div></SheetTrigger>
                 <SheetContent side={side}>
                   <SheetHeader>
                   <div className="grid gap-4">
                   <div className="grid gap-8">
-                    <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
-                    {loading ? <Spinner />: imgLocal ? <img className="w-full h-full object-cover rounded-full" src={imgLocal} />: profile?.profile ? <img className="w-full h-full object-cover rounded-full" src={profile.profile} />: user?.profile ? <img className="w-full h-full object-cover rounded-full" src={user.profile} />: <h2 className="text-[4rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
+                    <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": user?.profile ? "none": "1px solid #bbb"}}>
+                    {loading ? <Spinner />: imgLocal ? <img className="w-full h-full object-cover rounded-full" src={imgLocal} />: user?.profile ? <img className="w-full h-full object-cover rounded-full" src={user.profile} />: <h2 className="text-[4rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
                     <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center text-white bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><MdEdit /></div>
                     </div>
                     <div className="name text-center">
@@ -198,7 +198,7 @@ function Header() {
                           <div className="flex justify-center items-center">
                           {getAllUsersState.data.user ? getAllUsersState.loading ? <Spinner />: 
                     <div className="grid gap-8">
-                    <div className="w-[100px] h-[100px] m-auto rounded-full overflow-hidden flex justify-center items-center select-none relative" style={{border: profile?.profile ? "none": user?.profile ? "none": "1px solid #bbb"}}>
+                    <div className="w-[100px] h-[100px] m-auto rounded-full overflow-hidden flex justify-center items-center select-none relative">
                     {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2>No user found!</h2>}
                     </div>
                     <div className="name text-center">

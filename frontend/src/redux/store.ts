@@ -7,6 +7,7 @@ import { update_role_Slice } from './slice/update_role.slice'
 import { get_all_users_Slice } from './slice/list_all_users.slice'
 import { create_comment_Slice } from './slice/create_comment.slice'
 import { list_comment_Slice } from './slice/list_comment.slice'
+import { owner_Slice } from './slice/owner.slice'
 
 export const store = configureStore({
   reducer: {
@@ -18,6 +19,7 @@ export const store = configureStore({
     get_all_users_Slice: get_all_users_Slice.reducer,
     create_comment_Slice: create_comment_Slice.reducer,
     list_comment_Slice: list_comment_Slice.reducer,
+    owner_Slice: owner_Slice.reducer,
   },
 })
 
