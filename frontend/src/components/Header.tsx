@@ -179,7 +179,7 @@ function Header() {
                         <form className="grid gap-2" onSubmit={formik.handleSubmit}>
                         <div className="flex w-full max-w-sm items-center space-x-2">
                           <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
-                          <Button disabled={getAllUsersState.loading} onClick={() => dispatch(get_all_users_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">{getAllUsersState.loading ? "Loading": "Invite"}</Button>
+                          <Button disabled={getAllUsersState.loading} onClick={() => dispatch(get_all_users_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">{getAllUsersState.loading ? "Loading...": "Invite"}</Button>
                         </div>
                         <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
                         <Select onValueChange={(value) => formik.setFieldValue("role", value)}>

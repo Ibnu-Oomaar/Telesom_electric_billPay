@@ -10,7 +10,7 @@ const initialState = {
     error: ""
 }
 
-export const create_comment_Fn = createAsyncThunk("create comments", async(data: ICreate_comments_body, {rejectWithValue}) => {
+export const create_comment_Fn = createAsyncThunk("create comment", async(data: ICreate_comments_body, {rejectWithValue}) => {
     try {
         
         const res = await axios.post(`${BASE_API_URL}/comment/create`, data, {

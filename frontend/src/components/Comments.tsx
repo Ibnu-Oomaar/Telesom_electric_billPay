@@ -6,10 +6,15 @@ import { AppDispatch, RootState } from "@/redux/store";
 import { Textarea } from "./ui/textarea";
 import { useFormik } from "formik";
 import * as yup from "yup";
-import { create_comment_Fn } from "@/redux/slice/create_comment.slice";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { list_comment_Fn } from "@/redux/slice/list_comment.slice";
+import dayjs from 'dayjs'
+import relativeTime from "dayjs/plugin/relativeTime"
+import { create_comment_Fn } from "@/redux/slice/create_comment.slice";
+import { TiTick } from "react-icons/ti";
+
+dayjs.extend(relativeTime);
 
 
 function Comments() {
@@ -43,12 +48,13 @@ function Comments() {
 
     useEffect(() => {
         if(create_comment_state.data.isSuccess) {
-            toast.success(create_comment_state.data.Message)
+            toast.success(create_comment_state.data.Message);
+            dispatch(list_comment_Fn());
         }
     }, [create_comment_state]);
 
     useEffect(() => {
-        dispatch(list_comment_Fn())
+    dispatch(list_comment_Fn());
     }, []);
     
     
@@ -70,7 +76,7 @@ function Comments() {
                     <Textarea onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.text} name="text" className="h-[100px]" placeholder="Comment" />
                     <div className="btn_send">
                     <p className="text-red-600 font-bold">{formik.touched.text && formik.errors.text}</p>
-                    <Button type="submit" className="w-[150px] h-[40px] rounded-full text-[1.3rem]">Send</Button>
+                    <Button type="submit" className="w-[150px] h-[40px] rounded-full text-[1.3rem]">{create_comment_state.loading ?"Loading...": "Send"}</Button>
                     </div>
                 </div>
                 </form>
@@ -89,13 +95,15 @@ function Comments() {
             <div className="direction">
                 {list_comment_state.data?.comment?.map((text) => (
                     <div className="users" key={text.id}>
-                        <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": "1px solid #bbb"}}>
+                        <div className="profile" style={{border: text.user.profile ? "none":"1px solid #bbb"}}>
                     { text.user.profile ? <img src={text.user.profile} /> :<h2>{loginState.data?.user?.first_name[0]?.toUpperCase()}</h2>}
                     </div>
                         <div className="details">
-                            <div className="name">
+                            <div className="name" style={{gap: text.user.role === "ADMIN" ? "0.3rem": "0.5rem"}}>
                             <h1>{text.user.first_name}</h1>
                             <h1>{text.user.last_name}</h1>
+                            {text.user?.role === "ADMIN" ? <div className="role"><TiTick /></div>: null}
+                            <h3>{dayjs(text.created_At).fromNow(true)} ago</h3>
                             </div>
                             <h2>{text.text}</h2>
                         </div>
