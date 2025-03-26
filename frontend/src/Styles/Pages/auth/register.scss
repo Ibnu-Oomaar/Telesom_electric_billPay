@@ -57,7 +57,7 @@
                 .input-box {
                     margin: 0;
                     input {
-                        width: 85%;
+                        width: 80%;
                     }
                 }
             }
@@ -70,7 +70,7 @@
                 border-radius: 8px;
                 overflow: hidden;
                 input {
-                    width: 93%;
+                    width: 90%;
                     height: 100%;
                     border: none;
                     outline: none;
@@ -78,6 +78,9 @@
                     &::placeholder {
                         font-size: 1rem;
                     }
+                }
+                .icon {
+                    margin: auto;
                 }
             }
         }

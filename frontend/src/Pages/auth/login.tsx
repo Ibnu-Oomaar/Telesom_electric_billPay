@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button"
 import "../../Styles/Pages/auth/login.scss"
 import { Link, useNavigate } from "react-router-dom"
-import { IoLockClosed } from "react-icons/io5";
 import { MdEmail } from "react-icons/md";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -9,14 +8,21 @@ import Spinner from "@/components/Spinner";
 import { useFormik } from "formik";
 import * as yup from "yup"
 import { loginFn } from "@/redux/slice/auth/login.slice";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { FaEye } from "react-icons/fa";
+import { IoMdEyeOff } from "react-icons/io";
 
 function Login() {
 
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
+
+  const [eye, setEye] = useState(false);
+  const visibleEye = () => {
+    setEye((prev) => !prev)
+  }
 
   const formik = useFormik({
     initialValues: {
@@ -56,14 +62,14 @@ function Login() {
           <div className="catch relative">
           <div className="input-box">
             <input onChange={formik.handleChange} onBlur={formik.handleBlur} name="email" value={formik.values.email} type="email" placeholder="Email" />
-            <div className="icon"><MdEmail /></div>
+            <div className="icon"><MdEmail className="text-[1.1rem]" /></div>
           </div>
           <p className="text-red-500 font-bold absolute top-14">{formik.touched.email && formik.errors.email}</p>
           </div>
           <div className="catch relative">
           <div className="input-box">
-          <input value={formik.values.password} onBlur={formik.handleBlur} type="password" onChange={formik.handleChange} name="password" placeholder="Password" />
-            <div className="icon"><IoLockClosed /></div>
+          <input value={formik.values.password} onBlur={formik.handleBlur} type={eye ? "text": "password"} onChange={formik.handleChange} name="password" placeholder="Password" />
+            <div className="icon cursor-pointer" onClick={visibleEye}>{eye ? <FaEye className="text-[1.3rem]" />: <IoMdEyeOff className="text-[1.3rem]" />}</div>
           </div>
           <p className="text-red-500 font-bold absolute top-14">{formik.touched.password && formik.errors.password}</p>
           </div>
