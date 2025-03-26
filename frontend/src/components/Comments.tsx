@@ -127,8 +127,11 @@ function Comments() {
                     {owner.data?.Owner?.profile ? <img src={owner.data.Owner.profile} />: null}
                 </div>
                 <div className="detail">
+                    <div className="name">
                     <h2>{owner.data?.Owner?.first_name}</h2>
                     <h2>{owner.data?.Owner?.last_name}</h2>
+                    </div>
+                    <h2>{owner.data?.Owner?.email}</h2>
                 </div>
                 <Button className="bg-blue-600 hover:bg-blue-700 shadow-none text-white"><FaCirclePlus /> Follow</Button>
                 <Button className="bg-blue-100 text-blue-600 hover:bg-blue-200 shadow-none"><BsChatLeftDots /> Chat</Button>

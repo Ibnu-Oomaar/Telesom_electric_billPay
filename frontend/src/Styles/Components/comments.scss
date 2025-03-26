@@ -157,11 +157,13 @@
                 h2 {
                     font-weight: bold;
                     color: gray;
+                    text-align: center;
                 }
                 .profile {
                     width: 70px;
                     height: 70px;
                     border-radius: 30rem;
+                    margin: auto;
                     overflow: hidden;
                     img {
                         width: 100%;
@@ -170,8 +172,13 @@
                     }
                 }
                 .detail {
-                    display: flex;
-                    gap: 0.3rem;
+                    display: grid;
+                    margin: auto;
+                    .name {
+                        display: flex;
+                        margin: auto;
+                        gap: 0.3rem;
+                    }
                 }
                 button {
                     width: 100%;

@@ -198,8 +198,8 @@ function Header() {
                           <div className="flex justify-center items-center">
                           {getAllUsersState.data.user ? getAllUsersState.loading ? <Spinner />: 
                     <div className="grid gap-8">
-                    <div className="w-[100px] h-[100px] m-auto rounded-full overflow-hidden flex justify-center items-center select-none relative">
-                    {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2>No user found!</h2>}
+                    <div className="w-[100px] h-[100px] m-auto rounded-full overflow-hidden flex justify-center items-center select-none relative" style={{border: getAllUsersState.data?.user?.profile ? "none": "1px solid #bbb"}}>
+                    {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2 className="text-[5rem] font-bold">{getAllUsersState.data?.user.first_name[0].toUpperCase()}</h2>}
                     </div>
                     <div className="name text-center">
                         <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name}</h2>

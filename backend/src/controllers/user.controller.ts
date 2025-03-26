@@ -253,7 +253,7 @@ export const get_all_users_with_admin_role = async (req: Request, res: Response)
 export const owner = async(req: Request, res: Response) => {
     try {
 
-        const owner = await prisma.users.findFirst({
+        const owner = await prisma.users.findUnique({
             where: {
                 email: "mustafa@gmail.com"
             }
