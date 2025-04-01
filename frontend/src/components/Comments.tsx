@@ -44,7 +44,7 @@ function Comments() {
             dispatch(create_comment_Fn({
                 text: data.text,
                 token: data.token
-            }))
+            }));
         },
         validationSchema: yup.object({
             text: yup.string().required("comment is required!")
