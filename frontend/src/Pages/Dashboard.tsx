@@ -2,7 +2,9 @@ import "../Styles/Pages/dash_board.scss"
 
 function Dashboard() {
   return (
-    <div>Dashboard</div>
+    <div className="dashboard">
+      dashboard
+    </div>
   )
 }
 
