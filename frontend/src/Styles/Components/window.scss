@@ -1,4 +1,44 @@
 .window {
     width: 300px;
     height: 100vh;
+    padding-top: 5rem;
+    .options {
+        display: grid;
+        gap: 1rem;
+        padding: 1rem;
+        .word_flex {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            border-radius: 30rem;
+            transition: 0.1s;
+            .component {
+                width: 60px;
+                height: 60px;
+                border-radius: 30rem;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                button {
+                    width: 35px;
+                    height: 35px;
+                    border-radius: 30rem;
+                }
+            }
+            .last_message {
+                display: grid;
+                .title {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                }
+                p {
+                    line-height: 1rem;
+                }
+            }
+            h2 {
+                font-weight: bold;
+            }
+        }
+    }
 }
