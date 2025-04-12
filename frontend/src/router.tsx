@@ -5,6 +5,7 @@ import Register from "./Pages/auth/register";
 import NotFound from "./Pages/not_found";
 import Intro from "./Pages/Intro";
 import Dashboard from "./Pages/Dashboard";
+import Notifications from "./components/Notifications";
 
 const router = createBrowserRouter([
     {
@@ -22,10 +23,16 @@ const router = createBrowserRouter([
             {
                 path: "/about_us",
                 element: <h2>About_us</h2>
-            },
+            }
+        ]
+    },
+    {
+        path: "/dash-board",
+        element: <Dashboard />,
+        children: [
             {
-                path: "/dash-board",
-                element: <Dashboard />
+                path: "notifications",
+                element: <Notifications />
             }
         ]
     },

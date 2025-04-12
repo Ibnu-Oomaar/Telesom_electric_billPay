@@ -1,15 +1,17 @@
 import "../Styles/Components/window.scss"
 import { IoIosSend } from "react-icons/io";
-import { MdChat } from "react-icons/md";
-import { Button } from "./ui/button"
+import { MdNotificationsActive } from "react-icons/md";
+import { Button } from "./ui/button";
+import { useNavigate } from "react-router-dom";
 
 function Window() {
+  const navigate = useNavigate();
   return (
     <div className="window bg-[#fefefe] dark:bg-black">
         <div className="options">
-         <div className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
+         <div onClick={() => navigate("/dash-board/notifications")} className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
          <div className="component bg-[#f1f1fd] dark:bg-slate-800">
-            <Button><MdChat /></Button>
+            <Button><MdNotificationsActive /></Button>
           </div>
           <div className="last_message">
           <div className="title">

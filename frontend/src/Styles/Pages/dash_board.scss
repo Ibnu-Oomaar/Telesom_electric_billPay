@@ -1,0 +1,11 @@
+.dashboard {
+    width: 100%;
+    display: grid;
+    .match {
+        display: flex;
+        .show {
+            width: 80%;
+            height: 100vh;
+        }
+    }
+}
