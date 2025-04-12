@@ -53,6 +53,10 @@ export const create_comment  = async (req: authrequest, res: Response) => {
 export const get_all_comments  = async (req: Request, res: Response) => {
     try {
 
+        const page = req.query.page as string;
+        const size = req.query.size as string;
+        const skip = (+page - 1) * +size
+
         const comments = await prisma.comments.findMany({
             include: {
                 user: {
@@ -63,13 +67,17 @@ export const get_all_comments  = async (req: Request, res: Response) => {
                         profile: true
                     }
                 }
-            }
+            },
+            skip: skip,
+            take: +size
         });
 
         res.status(200).json({
             isSuccess: true,
             Message: "Comments recieved successfully",
-            comment: comments
+            comment: comments,
+            page,
+            size
         });
         
     } catch (error) {

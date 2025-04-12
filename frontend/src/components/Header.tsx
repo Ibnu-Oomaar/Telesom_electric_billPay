@@ -141,7 +141,7 @@ function Header() {
         <header className="bg-white dark:bg-[#040D12]">
           <Link to="/">{COMPANY_NAME}</Link>
             <nav>
-              <Link to="/">Home</Link>
+            <Link to="/" className="dark:before:bg-white before:bg-black">Home</Link>
             <a className="dark:before:bg-white before:bg-black" href="#contact">Contact</a>
             <a className="dark:before:bg-white before:bg-black" href="#FAQs">FAQs</a>
             <a className="dark:before:bg-white before:bg-black" href="#comments">Comments</a>

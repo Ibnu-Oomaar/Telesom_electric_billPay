@@ -1,9 +1,10 @@
+import Window from "@/components/Window"
 import "../Styles/Pages/dash_board.scss"
 
 function Dashboard() {
   return (
     <div className="dashboard">
-      dashboard
+      <Window />
     </div>
   )
 }

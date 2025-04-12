@@ -10,10 +10,10 @@ const initialState = {
     error: ""
 }
 
-export const list_comment_Fn = createAsyncThunk("list comments", async(_, {rejectWithValue}) => {
+export const list_comment_Fn = createAsyncThunk("list comments", async(size: number, {rejectWithValue}) => {
     try {
         
-        const res = await axios.get(`${BASE_API_URL}/comment/list`);
+        const res = await axios.get(`${BASE_API_URL}/comment/list?page=1&size=${size}`);
 
         return res.data;
         

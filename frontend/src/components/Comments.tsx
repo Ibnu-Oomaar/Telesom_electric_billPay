@@ -6,7 +6,7 @@ import { AppDispatch, RootState } from "@/redux/store";
 import { Textarea } from "./ui/textarea";
 import { useFormik } from "formik";
 import * as yup from "yup";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { list_comment_Fn } from "@/redux/slice/list_comment.slice";
 import dayjs from 'dayjs'
@@ -30,6 +30,12 @@ function Comments() {
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const owner = useSelector((state: RootState) => state.owner_Slice);
     const localImg = localStorage.getItem("profileImg");
+    const [more, setMore] = useState(5);
+    const handleMoreComment = () => {
+        const newComment = more + 5;
+        setMore(newComment);
+        dispatch(list_comment_Fn(newComment))
+    }
 
     const formik = useFormik({
         initialValues: {
@@ -54,12 +60,12 @@ function Comments() {
     useEffect(() => {
         if(create_comment_state.data.isSuccess) {
             toast.success(create_comment_state.data.Message);
-            dispatch(list_comment_Fn());
+            dispatch(list_comment_Fn(more));
         }
     }, [create_comment_state]);
 
     useEffect(() => {
-    dispatch(list_comment_Fn());
+    dispatch(list_comment_Fn(more));
     dispatch(owner_Fn());
     }, []);
     
@@ -91,7 +97,7 @@ function Comments() {
                 <h2>Sign up to join the conversation</h2>
                 <p>Take your time and tell as you reaction</p>
                 <div className="choose">
-                <Button className="bg-blue-600 hover:bg-blue-700" onClick={() => navigate("/auth/sign_in")}>Sign in</Button>
+                <Button className="bg-blue-600 hover:bg-blue-700 text-white" onClick={() => navigate("/auth/sign_in")}>Sign in</Button>
                  or
                  <Button onClick={() => navigate("/auth/sign_up")}>Sign up</Button>
                 </div>
@@ -117,7 +123,7 @@ function Comments() {
                     </div>
                 ))}
                 </div>
-                <Button className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button>
+                {more > list_comment_state.data?.comment?.length ? <Button onClick={() => window.location.reload()} className="text-red-500 dark:text-red-500">less more</Button>: <Button onClick={handleMoreComment} className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button>}
             </div>: <h2>Be the first 😍</h2>}
         </div>
         <div className="right_side">
