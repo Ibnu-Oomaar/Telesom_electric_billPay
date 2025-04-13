@@ -8,6 +8,7 @@ import { get_all_users_Slice } from './slice/list_all_users.slice'
 import { create_comment_Slice } from './slice/create_comment.slice'
 import { list_comment_Slice } from './slice/list_comment.slice'
 import { owner_Slice } from './slice/owner.slice'
+import { get_all_awakening_slice } from './slice/list_all_awakening_message.slice'
 
 export const store = configureStore({
   reducer: {
@@ -20,6 +21,7 @@ export const store = configureStore({
     create_comment_Slice: create_comment_Slice.reducer,
     list_comment_Slice: list_comment_Slice.reducer,
     owner_Slice: owner_Slice.reducer,
+    get_all_awakening_slice: get_all_awakening_slice.reducer
   },
 })
 

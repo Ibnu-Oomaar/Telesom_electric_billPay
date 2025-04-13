@@ -24,6 +24,7 @@ model Users {
   last_login DateTime @default(now())
   role ROLE @default(USER)
   comment Comments[]
+  awakening Awakening[]
 }
 
 model Comments {
@@ -31,5 +32,14 @@ model Comments {
   text String
   user_id String
   created_At DateTime @default(now())
+  user Users @relation(fields: [user_id], references: [id])
+}
+
+model Awakening {
+  id String @id @default(uuid())
+  message String
+  link String?
+  user_id String
+  created_at DateTime @default(now())
   user Users @relation(fields: [user_id], references: [id])
 }

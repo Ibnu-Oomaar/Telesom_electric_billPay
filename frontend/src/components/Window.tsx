@@ -1,5 +1,6 @@
 import "../Styles/Components/window.scss"
-import { IoIosSend } from "react-icons/io";
+import { MdOutlineShoppingCart } from "react-icons/md";
+import { IoPerson } from "react-icons/io5";
 import { MdNotificationsActive } from "react-icons/md";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
@@ -23,9 +24,15 @@ function Window() {
          </div>
           <div className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
           <div className="component bg-[#f1f1fd] dark:bg-slate-800">
-            <Button><IoIosSend /></Button>
+            <Button><MdOutlineShoppingCart /></Button>
           </div>
           <h2>Pay Bill</h2>
+          </div>
+          <div className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
+          <div className="component bg-[#f1f1fd] dark:bg-slate-800">
+            <Button><IoPerson /></Button>
+          </div>
+          <h2>My Bills</h2>
           </div>
         </div>
     </div>

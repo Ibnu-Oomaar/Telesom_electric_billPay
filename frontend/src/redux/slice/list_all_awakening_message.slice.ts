@@ -1,0 +1,53 @@
+import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { IReceivedAwakeningResponse } from "@/types/awakening.type";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
+import axios, { AxiosError } from "axios";
+
+
+const initialState = {
+    loading: false,
+    data: {} as IReceivedAwakeningResponse,
+    error: ""
+}
+
+export const get_all_awakeningFn = createAsyncThunk("list Awakening", async(token: string,{rejectWithValue}) => {
+    try {
+
+        const res = await axios.get(`${BASE_API_URL}/message/list`, {
+            headers: {
+                Authorization: `Barear ${token}`
+            }
+        });
+        
+        return res.data;
+        
+    } catch (error) {
+        if(error instanceof AxiosError) {
+            return rejectWithValue(error.response?.data.Message || DEFAULT_ERROR_MESSAGE)
+        }
+        return rejectWithValue(DEFAULT_ERROR_MESSAGE)
+    }
+});
+
+export const get_all_awakening_slice = createSlice({
+    name: "list Awakening",
+    initialState,
+    reducers: {},
+    extraReducers(builder) {
+        builder.addCase(get_all_awakeningFn.pending, (state) => {
+            state.loading = true;
+            state.data = {} as IReceivedAwakeningResponse;
+            state.error = "";
+        });
+        builder.addCase(get_all_awakeningFn.fulfilled, (state, action) => {
+            state.loading = false;
+            state.data = action.payload! as IReceivedAwakeningResponse;
+            state.error = "";
+        });
+        builder.addCase(get_all_awakeningFn.rejected, (state, action) => {
+            state.loading = false;
+            state.data = {} as IReceivedAwakeningResponse;
+            state.error = action.payload as string;
+        });
+    }
+});
