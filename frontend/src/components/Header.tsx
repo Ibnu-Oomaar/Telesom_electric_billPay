@@ -41,6 +41,8 @@ import * as yup from "yup"
 import { update_role_Fn } from "@/redux/slice/update_role.slice";
 import { get_all_users_Fn } from "@/redux/slice/list_all_users.slice";
 import { COMPANY_NAME } from "@/constant";
+import { MdNotificationsActive } from "react-icons/md";
+import { FcInvite } from "react-icons/fc";
   
 
 function Header() {
@@ -168,7 +170,7 @@ function Header() {
                     </div>
                     </div>
                   {loginState.data?.user?.role === "ADMIN" ? <Dialog>
-                  <DialogTrigger asChild><Button className="w-full">Invite member</Button></DialogTrigger>
+                  <DialogTrigger asChild><Button className="w-full"><FcInvite />Invite member</Button></DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
                         <DialogTitle>
@@ -206,13 +208,14 @@ function Header() {
                         <p>{getAllUsersState.data?.user?.email}</p>
                     </div>
                     <Button className="bg-green-600 hover:bg-green-700 text-white" type="submit">are you sure</Button>
-                    </div>: <img className="w-[70%] " src="404.png" />}
+                    </div>: <img className="w-[70%] " src="/404.png" />}
                           </div>
                         </form>
                         </div>
                       </DialogHeader>
                     </DialogContent>
                   </Dialog>: []}
+                  <Button><MdNotificationsActive />Awakening</Button>
                 <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
                 </div>
               </SheetHeader>
