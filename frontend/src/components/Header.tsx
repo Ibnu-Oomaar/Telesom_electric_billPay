@@ -30,6 +30,17 @@ import {
     SelectTrigger,
     SelectValue,
   } from "@/components/ui/select"
+  import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/components/ui/alert-dialog"  
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import Spinner from "./Spinner";
@@ -43,6 +54,7 @@ import { get_all_users_Fn } from "@/redux/slice/list_all_users.slice";
 import { COMPANY_NAME } from "@/constant";
 import { MdNotificationsActive } from "react-icons/md";
 import { FcInvite } from "react-icons/fc";
+import { Textarea } from "./ui/textarea";
   
 
 function Header() {
@@ -215,7 +227,22 @@ function Header() {
                       </DialogHeader>
                     </DialogContent>
                   </Dialog>: []}
-                  <Button><MdNotificationsActive />Awakening</Button>
+                  <AlertDialog>
+                    <AlertDialogTrigger><Button className="w-full"><MdNotificationsActive />Awakening</Button></AlertDialogTrigger>
+                      <AlertDialogContent>
+                        <AlertDialogHeader>
+                          <AlertDialogTitle>Message regarding payment due</AlertDialogTitle>
+                          <AlertDialogDescription className="grid gap-4">
+                            <Textarea placeholder="text" />
+                            <Input placeholder="add link (optional)" />
+                          </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                          <AlertDialogAction>Send</AlertDialogAction>
+                        </AlertDialogFooter>
+                      </AlertDialogContent>
+                    </AlertDialog>
                 <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
                 </div>
               </SheetHeader>

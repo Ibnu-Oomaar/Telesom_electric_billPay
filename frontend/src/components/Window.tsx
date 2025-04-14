@@ -4,9 +4,18 @@ import { IoPerson } from "react-icons/io5";
 import { MdNotificationsActive } from "react-icons/md";
 import { Button } from "./ui/button";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
 
 function Window() {
+
   const navigate = useNavigate();
+  const get_all_awakening_state = useSelector((state: RootState) => state.get_all_awakening_slice);
+  const messages = get_all_awakening_state.data?.content;
+  const lastMessageFull = messages?.[messages.length - 1]?.message || "No notifications";
+  const firstLineOfLastMessage = lastMessageFull.split(/[.\n]/)[0];
+
+
   return (
     <div className="window bg-[#fefefe] dark:bg-black">
         <div className="options">
@@ -19,7 +28,7 @@ function Window() {
           <h2>Notifications</h2>
           <p className="text-gray-400"><small>01 jan</small></p>
           </div>
-          <p><small>Soo booqo xarunta kuugu dhow...</small></p>
+          <p><small>{firstLineOfLastMessage}...</small></p>
           </div>
          </div>
           <div className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
@@ -28,7 +37,7 @@ function Window() {
           </div>
           <h2>Pay Bill</h2>
           </div>
-          <div className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
+          <div onClick={() => navigate("/dash-board/my_bills")} className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
           <div className="component bg-[#f1f1fd] dark:bg-slate-800">
             <Button><IoPerson /></Button>
           </div>
