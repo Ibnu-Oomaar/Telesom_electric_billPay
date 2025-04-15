@@ -1,12 +1,12 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
-import { IReceivedAwakeningResponse } from "@/types/awakening.type";
+import { IReceived_Awakening_Response } from "@/types/awakening.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import axios, { AxiosError } from "axios";
 
 
 const initialState = {
     loading: false,
-    data: {} as IReceivedAwakeningResponse,
+    data: {} as IReceived_Awakening_Response,
     error: ""
 }
 
@@ -36,17 +36,17 @@ export const get_all_awakening_slice = createSlice({
     extraReducers(builder) {
         builder.addCase(get_all_awakeningFn.pending, (state) => {
             state.loading = true;
-            state.data = {} as IReceivedAwakeningResponse;
+            state.data = {} as IReceived_Awakening_Response;
             state.error = "";
         });
         builder.addCase(get_all_awakeningFn.fulfilled, (state, action) => {
             state.loading = false;
-            state.data = action.payload! as IReceivedAwakeningResponse;
+            state.data = action.payload! as IReceived_Awakening_Response;
             state.error = "";
         });
         builder.addCase(get_all_awakeningFn.rejected, (state, action) => {
             state.loading = false;
-            state.data = {} as IReceivedAwakeningResponse;
+            state.data = {} as IReceived_Awakening_Response;
             state.error = action.payload as string;
         });
     }

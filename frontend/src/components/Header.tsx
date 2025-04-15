@@ -29,18 +29,7 @@ import {
     SelectLabel,
     SelectTrigger,
     SelectValue,
-  } from "@/components/ui/select"
-  import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-    AlertDialogTrigger,
-  } from "@/components/ui/alert-dialog"  
+  } from "@/components/ui/select" 
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import Spinner from "./Spinner";
@@ -55,6 +44,7 @@ import { COMPANY_NAME } from "@/constant";
 import { MdNotificationsActive } from "react-icons/md";
 import { FcInvite } from "react-icons/fc";
 import { Textarea } from "./ui/textarea";
+import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
   
 
 function Header() {
@@ -65,6 +55,7 @@ function Header() {
     const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
     const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
     const getAllUsersState = useSelector((state: RootState) => state.get_all_users_Slice);
+    const createAwakeningState = useSelector((state: RootState) => state.create_awakening_slice);
     const localImg = localStorage.getItem("profileImg");
     const user = loginState.data?.user
     
@@ -115,6 +106,26 @@ function Header() {
       validationSchema: yup.object({
         email: yup.string().email().required("email is required"),
         role: yup.string().required("role is required")
+      })
+    });
+
+    const Awakening = useFormik({
+      initialValues: {
+        text: "",
+        link: "",
+        token: loginState.data.token
+      },
+      onSubmit(value) {
+        const data = {
+          text: value.text,
+          link: value.link,
+          token: value.token
+        }
+        dispatch(create_awakeningFn(data));
+      },
+      validationSchema: yup.object({
+        text: yup.string().required("text is required"),
+        link: yup.string().optional().required("link is required")
       })
     });
 
@@ -227,22 +238,23 @@ function Header() {
                       </DialogHeader>
                     </DialogContent>
                   </Dialog>: []}
-                  <AlertDialog>
-                    <AlertDialogTrigger><Button className="w-full"><MdNotificationsActive />Awakening</Button></AlertDialogTrigger>
-                      <AlertDialogContent>
-                        <AlertDialogHeader>
-                          <AlertDialogTitle>Message regarding payment due</AlertDialogTitle>
-                          <AlertDialogDescription className="grid gap-4">
-                            <Textarea placeholder="text" />
-                            <Input placeholder="add link (optional)" />
-                          </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                          <AlertDialogAction>Send</AlertDialogAction>
-                        </AlertDialogFooter>
-                      </AlertDialogContent>
-                    </AlertDialog>
+                  <Dialog>
+                    <DialogTrigger><Button className="w-full"><MdNotificationsActive />Awakening</Button></DialogTrigger>
+                    <DialogContent>
+                      <DialogHeader>
+                        <DialogTitle>Message regarding payment due</DialogTitle>
+                        <DialogDescription>
+                        <form onSubmit={Awakening.handleSubmit} className="grid gap-4">
+                        <Textarea onBlur={Awakening.handleBlur} onChange={Awakening.handleChange} name="text" value={Awakening.values.text}  placeholder="text" />
+                        <p className="text-red-600 font-bold">{Awakening.touched.text && Awakening.errors.text}</p>
+                        <Input onBlur={Awakening.handleBlur} onChange={Awakening.handleChange} name="link" value={Awakening.values.link} placeholder="add link (optional)" />
+                        <p className="text-red-600 font-bold">{Awakening.touched.link && Awakening.errors.link}</p>
+                        <Button onClick={() => toast.success(createAwakeningState.data.Message)} disabled={createAwakeningState.loading} type="submit">{createAwakeningState.loading ? "Loading...": "Save"}</Button>
+                        </form>
+                        </DialogDescription>
+                      </DialogHeader>
+                    </DialogContent>
+                  </Dialog>
                 <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
                 </div>
               </SheetHeader>

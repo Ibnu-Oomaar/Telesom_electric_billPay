@@ -14,12 +14,16 @@ dayjs.extend(relativeTime);
 function Notifications() {
 
   const dispatch = useDispatch<AppDispatch>();
-  const get_all_awakening_state = useSelector((state: RootState) => state.get_all_awakening_slice);
   const loginState = useSelector((state: RootState) => state.loginSlice);
+  const get_all_awakening_state = useSelector((state: RootState) => state.get_all_awakening_slice);
+  const createAwakeningState = useSelector((state: RootState) => state.create_awakening_slice);
 
   useEffect(() => {
+    if(createAwakeningState.data.isSuccess) {
+      dispatch(get_all_awakeningFn(loginState.data.token));
+    }
     dispatch(get_all_awakeningFn(loginState.data.token));
-  }, [dispatch])
+  }, [dispatch, createAwakeningState.data])
 
   return (
     <div className="notifications">
