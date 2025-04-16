@@ -13,9 +13,10 @@ const initialState = {
 export const create_awakeningFn = createAsyncThunk("create Awakening", async(data: ICreate_Awakening_Body,{rejectWithValue}) => {
     try {
 
-        const res = await axios.post(`${BASE_API_URL}/message/create`, {
+        const res = await axios.post(`${BASE_API_URL}/message/create`, data, {
             headers: {
                 Authorization: `Barear ${data.token}`
+                
             }
         });
         

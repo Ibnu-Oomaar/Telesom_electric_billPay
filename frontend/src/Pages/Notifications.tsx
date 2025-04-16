@@ -1,5 +1,5 @@
 import { FaEye } from "react-icons/fa";
-import "../Styles/Components/notifications.scss"
+import "../Styles/Pages/notifications.scss"
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";

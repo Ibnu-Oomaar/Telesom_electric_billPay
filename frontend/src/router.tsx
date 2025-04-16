@@ -7,6 +7,7 @@ import Intro from "./Pages/Intro";
 import Dashboard from "./Pages/Dashboard";
 import Notifications from "./Pages/Notifications";
 import MyBills from "./Pages/MyBills";
+import PayBill from "./Pages/PayBill";
 
 const router = createBrowserRouter([
     {
@@ -34,6 +35,10 @@ const router = createBrowserRouter([
             {
                 path: "notifications",
                 element: <Notifications />
+            },
+            {
+                path: "pay_bill",
+                element: <PayBill />
             },
             {
                 path: "my_bills",
