@@ -12,6 +12,7 @@ function Window() {
 
   const navigate = useNavigate();
   const get_all_awakening_state = useSelector((state: RootState) => state.get_all_awakening_slice);
+  const loginState = useSelector((state: RootState) => state.loginSlice);
   const messages = get_all_awakening_state.data?.content;
   const lastMessageFull = messages?.[messages.length - 1]?.message || "No notifications";
   const firstLineOfLastMessage = lastMessageFull.split(/[.\n]/)[0];
@@ -22,7 +23,13 @@ function Window() {
     <div className="window bg-[#fefefe] dark:bg-black">
       <div className="position">
       <div className="about_user">
+        <div className="profile">
         <About_user />
+        </div>
+        <div className="name">
+          <h2>{loginState.data?.user?.first_name} {loginState.data?.user?.last_name}</h2>
+          <h2 className="font-bold"><small>Customer</small></h2>
+        </div>
       </div>
         <div className="options">
          <div onClick={() => navigate("/dash-board/notifications")} className="word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900">
