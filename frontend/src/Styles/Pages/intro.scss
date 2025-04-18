@@ -77,9 +77,10 @@
         .flex {
             display: grid;
             .introduction {
-                padding: 20px;
                 width: 100%;
+                padding: 20px;
                 align-items: flex-end;
+                justify-content: center;
                 height: 60vh;
                 .detail {
                     p {
@@ -88,7 +89,7 @@
                 }
             }
             .intro_image {
-                width: 100%;
+                width: 80%;
                 height: 40vh;
             }
         }

@@ -85,3 +85,13 @@
         }
     }
 }
+
+@media (max-width: 900px) {
+    .goals_page {
+        .close_to {
+            display: grid;
+            gap: 15rem;
+        }
+    }
+}
+    

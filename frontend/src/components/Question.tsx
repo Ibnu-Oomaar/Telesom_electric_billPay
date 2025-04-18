@@ -12,12 +12,9 @@ function Question() {
   return (
     <div className="question" id="FAQs">
 
+    <Accordion type="single" collapsible className="my-24 w-[80%]">
       <h2>Everything You Need to Know!</h2>
-
-        <Accordion type="single" collapsible className="my-24 w-[80%]">
-
         General Questions:
-
       <AccordionItem value="item-1">
         <AccordionTrigger>What is {COMPANY_NAME}?</AccordionTrigger>
         <AccordionContent>

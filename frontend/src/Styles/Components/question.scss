@@ -8,7 +8,15 @@
         font-size: 5rem;
         font-weight: bold;
         line-height: 1rem;
-        margin: 5rem 0 3rem 0;
+        margin: 5rem auto 8rem auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .question {
+        h2 {
+            font-size: 3rem;
+        }
     }
 }
 

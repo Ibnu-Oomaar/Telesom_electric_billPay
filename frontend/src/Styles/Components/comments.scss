@@ -193,3 +193,17 @@
         }
     }
 }
+
+@media (max-width: 768px) {
+    .comments_page {
+        .comments {
+            display: grid;
+            .left_side {
+                width: 100%;
+            }
+            .right_side {
+                width: 100%;
+            }
+        }
+    }
+}
