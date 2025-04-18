@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import "../../Styles/Pages/auth/register.scss"
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { FaPlus } from "react-icons/fa6";
 import { useEffect, useRef, useState } from "react";
 import axios from "axios"
@@ -29,6 +29,7 @@ import { toast } from "sonner";
 
 function Register() {
 
+    const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const registerState = useSelector((state: RootState) => state.registerSlice);
 
@@ -55,6 +56,7 @@ function Register() {
                 profile: img
             }
             dispatch(registerFn(data));
+            navigate("/");
         },
         validationSchema: yup.object({
             first_name: yup.string().min(4, "First name must be at least 4 characters").required("First name is required"),

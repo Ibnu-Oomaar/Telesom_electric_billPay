@@ -50,12 +50,14 @@ export const register_user = async (req: Request, res: Response) => {
             }
         });
 
+        const token = generate_token(user.id);
         const {password, ...rest} = user
 
         res.status(201).json({
             isSuccess: true,
             Message: "User register successfully",
-            user: rest
+            user: rest,
+            token: token
         });
 
     } catch (error) {

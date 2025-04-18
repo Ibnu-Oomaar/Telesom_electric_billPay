@@ -50,14 +50,15 @@ function About_user() {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const loginState = useSelector((state: RootState) => state.loginSlice);
+    const registerState = useSelector((state: RootState) => state.registerSlice);
     const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
     const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
     const getAllUsersState = useSelector((state: RootState) => state.get_all_users_Slice);
     const createAwakeningState = useSelector((state: RootState) => state.create_awakening_slice);
     const localImg = localStorage.getItem("profileImg");
-    const user = loginState.data?.user
+    const login = loginState.data?.user
+    const register = registerState.data?.user
     
-    const imgLocal = localStorage.getItem("profileImg");
     const [loading, setLoading] = useState(false);
     const fileInput = useRef<HTMLInputElement>(null);
     const upload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -74,9 +75,8 @@ function About_user() {
                 if(res.data.secure_url) {
                     setLoading(false);
                     dispatch(updateProfileFn({
-                      user_id: loginState.data.user.id,
                       profile: res.data.secure_url,
-                      token: loginState.data.token
+                      token: loginState.data.token || registerState.data.token
                     }));
                 }
             }
@@ -91,7 +91,7 @@ function About_user() {
       initialValues: {
         email: "",
         role: "",
-        token: loginState.data.token
+        token: loginState.data.token || registerState.data.token
       },
       onSubmit(value) {
         const data = {
@@ -111,7 +111,7 @@ function About_user() {
       initialValues: {
         text: "",
         link: "",
-        token: loginState.data.token
+        token: loginState.data.token || registerState.data.token
       },
       onSubmit(value) {
         const data = {
@@ -158,25 +158,26 @@ function About_user() {
 
     const SHEET_SIDES = ["left"] as const
   return (
-    <div>{SHEET_SIDES.map((side) => 
+    <div className="w-full h-full">
+      {SHEET_SIDES.map((side) => 
         <Sheet key={side}>
-        <SheetTrigger><div className="logo" style={{border: localImg ? "none": user?.profile ? "none": "1px solid #bbb"}}>
-          {loading ? <Spinner />: imgLocal ? <img src={imgLocal} />: user?.profile ? <img src={user.profile} />: <h2 className="text-[1.5rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
+        <SheetTrigger><div className="logo" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
+          {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover" src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[3rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[3rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
       </div></SheetTrigger>
           <SheetContent side={side}>
             <SheetHeader>
             <div className="grid gap-4">
             <div className="grid gap-8">
-              <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": user?.profile ? "none": "1px solid #bbb"}}>
-              {loading ? <Spinner />: imgLocal ? <img className="w-full h-full object-cover rounded-full" src={imgLocal} />: user?.profile ? <img className="w-full h-full object-cover rounded-full" src={user.profile} />: <h2 className="text-[4rem] font-bold">{user.first_name[0].toUpperCase()}</h2>}
+              <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
+              {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
               <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center text-white bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><MdEdit /></div>
               </div>
               <div className="name text-center">
-                  <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{user.first_name}</h2>
-                  <p>{user.email}</p>
+              <div>{login?.first_name ? <h2>{login.first_name}</h2>: register?.first_name ? <h2>{register.first_name}</h2>: null}</div>
+                  <p><div>{login?.email ? <h2>{login.email}</h2>: register?.email ? <h2>{register.email}</h2>: null}</div></p>
               </div>
               </div>
-            {loginState.data?.user?.role === "ADMIN" ? <Dialog>
+            {login?.role === "ADMIN" || register?.role === "ADMIN" ? <Dialog>
             <DialogTrigger asChild><Button className="w-full"><FcInvite />Invite member</Button></DialogTrigger>
               <DialogContent>
                 <DialogHeader>
@@ -208,7 +209,7 @@ function About_user() {
                     {getAllUsersState.data.user ? getAllUsersState.loading ? <Spinner />: 
               <div className="grid gap-8">
               <div className="w-[100px] h-[100px] m-auto rounded-full overflow-hidden flex justify-center items-center select-none relative" style={{border: getAllUsersState.data?.user?.profile ? "none": "1px solid #bbb"}}>
-              {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2 className="text-[5rem] font-bold">{getAllUsersState.data?.user.first_name[0].toUpperCase()}</h2>}
+              {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2 className="text-[5rem] font-bold">{getAllUsersState.data?.user.first_name[0]?.toUpperCase()}</h2>}
               </div>
               <div className="name text-center">
                   <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name}</h2>
@@ -223,7 +224,7 @@ function About_user() {
               </DialogContent>
             </Dialog>: []}
             <Dialog>
-              <DialogTrigger><Button className="w-full"><MdNotificationsActive />Awakening</Button></DialogTrigger>
+              <DialogTrigger>{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="w-full"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Message regarding payment due</DialogTitle>
@@ -238,7 +239,7 @@ function About_user() {
                 </DialogHeader>
               </DialogContent>
             </Dialog>
-          <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
+          <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/"), window.location.reload()}}><HiLogout />Logout</Button>
           </div>
         </SheetHeader>
       </SheetContent>

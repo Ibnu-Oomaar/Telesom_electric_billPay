@@ -5,13 +5,14 @@ import { Theme } from "./theme";
 import { COMPANY_NAME } from "@/constant";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import About_user from "./about_user";
+import About_user from "./About_user";
   
 
 function Header() {
 
   const navigate = useNavigate();
   const loginState = useSelector((state: RootState) => state.loginSlice);
+  const registerState = useSelector((state: RootState) => state.registerSlice);
 
   return (
     <div className="header">
@@ -26,7 +27,7 @@ function Header() {
             </nav>
 
             <div className="user_details">
-            {loginState.data.isSuccess ? <About_user />: <div className="btn">
+            {loginState.data.isSuccess || registerState.data.isSuccess ? <About_user />: <div className="btn">
               <Button onClick={() => navigate("/auth/sign_in")} className="sign_in" variant="ghost">Sign in</Button>
               <Button onClick={() => navigate("/auth/sign_up")} className="sign_up">Sign up</Button>
             </div>}

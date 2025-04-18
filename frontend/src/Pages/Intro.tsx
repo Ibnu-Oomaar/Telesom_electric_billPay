@@ -10,12 +10,13 @@ import { useSelector } from "react-redux"
 import { RootState } from "@/redux/store"
 import { toast } from "sonner"
 import Goals from "@/components/Goals"
-import Comments from "@/components/comments"
+import Comments from "@/components/Comments"
 
 function Intro() {
 
   const navigate = useNavigate();
   const loginState = useSelector((state: RootState) => state.loginSlice);
+  const registerState = useSelector((state: RootState) => state.registerSlice);
 
   return (
     <div className="intro">
@@ -32,7 +33,7 @@ function Intro() {
             <br /> bill payments. pay your bills online anytime, anywhere,
             <br /> with just a few clicks. say goodbye to long queues and
             <br /> late payments experience hassle free transactions today</p>
-            <Button onClick={() => {loginState.data.isSuccess ? navigate("/dash-board"): toast.error("Please make sure that you have an account!")}}>Get Pay</Button>
+            <Button onClick={() => {loginState.data.isSuccess || registerState.data.isSuccess ? navigate("/dash-board"): toast.error("Please make sure that you have an account!")}}>Get Pay</Button>
           </div>
         </div>
 

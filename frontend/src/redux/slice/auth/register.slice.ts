@@ -3,10 +3,11 @@ import { IRegister_user_body, IRegister_user_response } from "@/types/user.type"
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import axios, { AxiosError } from "axios";
 
+const DAFAULT_USER_DATA = localStorage.getItem("registerData") ? JSON.parse(localStorage.getItem("registerData")!) : {}
 
 const initialState = {
     loading: false,
-    data: {} as IRegister_user_response,
+    data: (DAFAULT_USER_DATA as IRegister_user_response) || {} as IRegister_user_response,
     error: ""
 }
 
@@ -40,6 +41,8 @@ export const registerSlice = createSlice({
             state.loading = false;
             state.data = action.payload as IRegister_user_response;
             state.error = "";
+
+            localStorage.setItem("registerData", JSON.stringify(action.payload));
         });
         builder.addCase(registerFn.rejected, (state, action) => {
             state.loading = false;

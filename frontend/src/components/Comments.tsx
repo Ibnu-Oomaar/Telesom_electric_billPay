@@ -28,6 +28,7 @@ function Comments() {
     const create_comment_state = useSelector((state: RootState) => state.create_comment_Slice);
     const list_comment_state = useSelector((state: RootState) => state.list_comment_Slice);
     const loginState = useSelector((state: RootState) => state.loginSlice);
+    const registerState = useSelector((state: RootState) => state.registerSlice);
     const owner = useSelector((state: RootState) => state.owner_Slice);
     const localImg = localStorage.getItem("profileImg");
     const [more, setMore] = useState(5);
@@ -40,7 +41,7 @@ function Comments() {
     const formik = useFormik({
         initialValues: {
             text: "",
-            token: loginState.data.token
+            token: loginState.data.token || registerState.data.token
         },
         onSubmit(value) {
             const data = {

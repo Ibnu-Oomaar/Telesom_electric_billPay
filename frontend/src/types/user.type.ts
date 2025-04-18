@@ -2,6 +2,7 @@ export interface IRegister_user_response {
     isSuccess: boolean;
     Message:   string;
     user:      User;
+    token:     string;
 }
 
 export interface IRegister_user_body {

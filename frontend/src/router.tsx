@@ -8,6 +8,7 @@ import Dashboard from "./Pages/Dashboard";
 import Notifications from "./Pages/Notifications";
 import MyBills from "./Pages/MyBills";
 import PayBill from "./Pages/PayBill";
+import Learn from "./Pages/Learn";
 
 const router = createBrowserRouter([
     {
@@ -43,6 +44,10 @@ const router = createBrowserRouter([
             {
                 path: "my_bills",
                 element: <MyBills />
+            },
+            {
+                path: "electric_power_protection",
+                element: <Learn />
             }
         ]
     },
