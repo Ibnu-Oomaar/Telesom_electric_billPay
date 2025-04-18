@@ -30,7 +30,7 @@ const router = createBrowserRouter([
         ]
     },
     {
-        path: "/dash-board",
+        path: "/dash_board",
         element: <Dashboard />,
         children: [
             {

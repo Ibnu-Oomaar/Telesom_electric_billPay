@@ -8,7 +8,6 @@ import Contact from "../components/Contact"
 import { useNavigate } from "react-router-dom"
 import { useSelector } from "react-redux"
 import { RootState } from "@/redux/store"
-import { toast } from "sonner"
 import Goals from "@/components/Goals"
 import Comments from "@/components/Comments"
 
@@ -33,7 +32,7 @@ function Intro() {
             <br /> bill payments. pay your bills online anytime, anywhere,
             <br /> with just a few clicks. say goodbye to long queues and
             <br /> late payments experience hassle free transactions today</p>
-            <Button onClick={() => {loginState.data.isSuccess || registerState.data.isSuccess ? navigate("/dash-board"): toast.error("Please make sure that you have an account!")}}>Get Pay</Button>
+            <Button onClick={() => {loginState.data.isSuccess || registerState.data.isSuccess ? navigate("/dash_board"): navigate("/auth/sign_in")}}>Get Pay</Button>
           </div>
         </div>
 

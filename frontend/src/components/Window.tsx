@@ -43,7 +43,7 @@ function Window() {
         </div>
       </div>
         <div className="options">
-         <div onClick={() => navigate("/dash-board/notifications")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash-board/notifications" ? "active": ""}`}>
+         <div onClick={() => navigate("/dash_board/notifications")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/notifications" ? "active": ""}`}>
          <div className="component bg-[#f1f1fd] dark:bg-slate-800">
             <Button><MdNotificationsActive /></Button>
           </div>
@@ -55,20 +55,20 @@ function Window() {
           <p><small>{shortLine}</small></p>
           </div>
          </div>
-          <div onClick={() => navigate("/dash-board/pay_bill")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash-board/pay_bill" ? "active": ""}`}>
+          <div onClick={() => navigate("/dash_board/pay_bill")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/pay_bill" ? "active": ""}`}>
           <div className="component bg-[#f1f1fd] dark:bg-slate-800">
             <Button><MdOutlineShoppingCart /></Button>
           </div>
           <h2>Pay Bill</h2>
           </div>
-          <div onClick={() => navigate("/dash-board/my_bills")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash-board/my_bills" ? "active": ""}`}>
+          <div onClick={() => navigate("/dash_board/my_bills")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/my_bills" ? "active": ""}`}>
           <div className="component bg-[#f1f1fd] dark:bg-slate-800">
             <Button><IoPerson /></Button>
           </div>
           <h2>My Bills</h2>
           </div>
           
-          <div onClick={() => navigate("/dash-board/electric_power_protection")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash-board/electric_power_protection" ? "active": ""}`}>
+          <div onClick={() => navigate("/dash_board/electric_power_protection")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/electric_power_protection" ? "active": ""}`}>
           <div className="component bg-[#f1f1fd] dark:bg-slate-800">
             <Button><MdElectricBolt className="text-yellow-300" /></Button>
           </div>
