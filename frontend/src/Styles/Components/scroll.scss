@@ -70,3 +70,9 @@
         left: -200px;
     }
 }
+
+@media (max-width: 761px) {
+    .scroll_left_animation {
+        margin: 7rem auto 10rem;
+    }
+}

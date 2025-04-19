@@ -19,7 +19,7 @@
                     justify-content: space-between;
                     .profile {
                         width: 70px;
-                        height: 165px;
+                        height: 155px;
                         .image {
                             width: 100%;
                             height: 70px;
@@ -194,15 +194,27 @@
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .comments_page {
         .comments {
             display: grid;
             .left_side {
                 width: 100%;
+                header {
+                    .create {
+                        gap: 1rem;
+                        .profile {
+                            width: 50px;
+                            .image {
+                                height: 50px;
+                            }
+                        }
+                    }
+                }
             }
             .right_side {
                 width: 100%;
+                height: 60vh;
             }
         }
     }

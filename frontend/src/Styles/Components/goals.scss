@@ -91,6 +91,22 @@
         .close_to {
             display: grid;
             gap: 15rem;
+            .problem {
+                justify-content: center;
+                align-items: center;
+                .image {
+                    width: 320px;
+                    height: 320px;
+                }
+            }
+            .goals {
+                justify-content: center;
+                align-items: center;
+                .image {
+                    width: 320px;
+                    height: 320px;
+                }
+            }
         }
     }
 }

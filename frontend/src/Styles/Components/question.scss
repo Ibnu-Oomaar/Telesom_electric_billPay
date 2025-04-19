@@ -7,12 +7,13 @@
     h2 {
         font-size: 5rem;
         font-weight: bold;
-        line-height: 1rem;
-        margin: 5rem auto 8rem auto;
+        line-height: 6rem;
+        margin: 5rem auto 5rem auto;
+        text-align: center;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .question {
         h2 {
             font-size: 3rem;
