@@ -23,9 +23,7 @@ function Home() {
         <div className="outlet">
         <Outlet />
         </div>
-        <div className="bg-gray-50 dark:border-t dark:border-t-gray-50 dark:bg-[#040D12]">
         <Footer />
-        </div>
     </div>
   )
 }

@@ -9,3 +9,14 @@
         }
     }
 }
+
+@media (max-width: 900px) {
+    .dashboard {
+        .match {
+            display: grid;
+            .show {
+                width: 100%;
+            }
+        }
+    }
+}

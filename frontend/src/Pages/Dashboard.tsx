@@ -22,7 +22,7 @@ function Dashboard() {
   }, [dispatch, createAwakeningState.data])
 
   return (
-    <div className="dashboard bg-gray-50 dark:border-t dark:border-t-gray-50 dark:bg-[#040D12]">
+    <div className="dashboard">
       <div className="match">
       <Window />
       <div className="show">

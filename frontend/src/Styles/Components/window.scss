@@ -36,6 +36,7 @@
                 overflow: hidden;
                 &.active {
                     background-color: lightblue;
+                    color: #000;
                 }
                 .component {
                     width: 60px;
@@ -66,6 +67,17 @@
                 h2 {
                     font-weight: 500;
                 }
+            }
+        }
+    }
+}
+
+@media (max-width: 900px) {
+    .window {
+        width: 100%;
+        .position {
+            .options {
+                display: flex;
             }
         }
     }

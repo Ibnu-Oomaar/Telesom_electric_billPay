@@ -70,7 +70,7 @@ function Window() {
           
           <div onClick={() => navigate("/dash_board/electric_power_protection")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/electric_power_protection" ? "active": ""}`}>
           <div className="component bg-[#f1f1fd] dark:bg-slate-800">
-            <Button><MdElectricBolt className="text-yellow-300" /></Button>
+            <Button><MdElectricBolt className="text-yellow-300 dark:text-yellow-600" /></Button>
           </div>
           <h2>Learn more</h2>
           </div>
