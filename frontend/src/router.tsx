@@ -2,7 +2,7 @@ import {createBrowserRouter} from "react-router-dom"
 import Home from "./Pages/Home"
 import Login from "./Pages/auth/login";
 import Register from "./Pages/auth/register";
-import NotFound from "./Pages/not_found";
+import NotFound from "./Pages/Not_found";
 import Intro from "./Pages/Intro";
 import Dashboard from "./Pages/Dashboard";
 import Notifications from "./Pages/Notifications";
@@ -11,7 +11,7 @@ import PayBill from "./Pages/PayBill";
 import Learn from "./Pages/Learn";
 import Forgot_password from "./Pages/Forgot_password";
 import VerifyCode from "./Pages/Verify_code";
-import ResetPassword from "./Pages/reset_password";
+import ResetPassword from "./Pages/Reset_password";
 
 const router = createBrowserRouter([
     {

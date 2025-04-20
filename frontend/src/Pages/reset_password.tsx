@@ -63,7 +63,7 @@ function ResetPassword() {
 
   return (
     <div className="reset-password">
-      <div className="reset">
+      <div className="reset bg-white dark:bg-black">
         <form onSubmit={formik.handleSubmit}>
             <div className="catch">
             New password

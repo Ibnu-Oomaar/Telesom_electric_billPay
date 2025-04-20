@@ -24,7 +24,7 @@ export const forgot_password = async (req: Request, res: Response) => {
 
         if(!user) {
             res.status(404).json({
-                isSucess: true,
+                isSucess: false,
                 Message: "User not found!"
             });
 
@@ -77,7 +77,7 @@ export const verifyCode = async (req: Request, res: Response) => {
 
         if(!user) {
             res.status(404).json({
-                isSucess: true,
+                isSucess: false,
                 Message: "User not found!"
             });
 
@@ -127,7 +127,7 @@ export const reset_password = async (req: Request, res: Response) => {
 
         if(!user) {
             res.status(404).json({
-                isSucess: true,
+                isSucess: false,
                 Message: "User not found!"
             });
 

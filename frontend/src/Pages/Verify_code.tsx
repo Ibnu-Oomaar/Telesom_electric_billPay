@@ -49,7 +49,7 @@ function VerifyCode() {
 
   return (
     <div className="verify_code">
-      <div className="verify">
+      <div className="verify bg-white dark:bg-black">
       <div className="code_intro">
         <h2>Check your email for the code</h2>
           <p>
@@ -77,7 +77,7 @@ function VerifyCode() {
 
         <p className="text-red-500 font-bold text-center">{formik.touched.code && formik.errors.code}</p>
 
-        <Button disabled={verifyCodeState.loading} type="submit" className="bg-green-600 hover:bg-green-700">{verifyCodeState.loading ? "Loading...": "Verify"}</Button>
+        <Button disabled={verifyCodeState.loading} type="submit" className="text-white bg-green-600 hover:bg-green-700">{verifyCodeState.loading ? "Loading...": "Verify"}</Button>
         </form>
       </div>
     </div>

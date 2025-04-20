@@ -43,7 +43,7 @@ function Forgot_password() {
 
   return (
     <div className="forget_password_container">
-      <div className="card">
+      <div className="card bg-white dark:bg-black">
         <h2>Forgot your password?</h2>
         <p>Enter your email and we will send you a link to reset
             <br /> your password.</p>
