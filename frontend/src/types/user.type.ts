@@ -39,6 +39,31 @@ export interface ILogin_user_body {
     password: string;
 }
 
+export interface IForget_password_response {
+    isSuccess: boolean;
+    Message:   string;
+    user: CodeUser
+}
+
+export interface CodeUser {
+    id:         string;
+    first_name: string;
+    last_name:  string;
+    email:      string;
+}
+
+
+export interface IVerify_code_body {
+    email: string;
+    code: string;
+}
+
+export interface IReset_password_body {
+    email: string;
+    new_password: string;
+    confirm_password: string;
+}
+
 export interface IList_admins_response {
     isSuccess: boolean;
     Message:   string;

@@ -7,7 +7,6 @@ import axios from "axios"
 import Spinner from "@/components/Spinner";
 import { IoPerson } from "react-icons/io5";
 import { MdEmail } from "react-icons/md";
-import { IoLockClosed } from "react-icons/io5";
 import { MdLocalPhone } from "react-icons/md";
 import { TbBuildingEstate } from "react-icons/tb";
 import {
@@ -25,6 +24,8 @@ import {useDispatch, useSelector} from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store";
 import { registerFn } from "@/redux/slice/auth/register.slice";
 import { toast } from "sonner";
+import { FaEye } from "react-icons/fa";
+import { IoMdEyeOff } from "react-icons/io";
 
 
 function Register() {
@@ -32,6 +33,16 @@ function Register() {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const registerState = useSelector((state: RootState) => state.registerSlice);
+
+    const [eye, setEye] = useState(false);
+    const visibleEye = () => {
+    setEye((prev) => !prev)
+    }
+
+    const [AnotherEye, AnotherSetEye] = useState(false);
+    const AnotherVisibleEye = () => {
+        AnotherSetEye((prev) => !prev)
+    }
 
     
     const formik = useFormik({
@@ -170,15 +181,15 @@ function Register() {
         </div>
         <div className="catch">
         <div className="input-box">
-            <input value={formik.values.password} onBlur={formik.handleBlur} type="password" onChange={formik.handleChange} name="password" placeholder="Password" />
-            <div className="icon"><IoLockClosed /></div>
+            <input value={formik.values.password} onBlur={formik.handleBlur} type={`${eye ? "text": "password"}`} onChange={formik.handleChange} name="password" placeholder="Password" />
+            <div className="icon cursor-pointer" onClick={visibleEye}>{eye ? <FaEye className="text-[1.3rem]" />: <IoMdEyeOff className="text-[1.3rem]" />}</div>
         </div>
         <p className="text-red-500 font-bold absolute">{formik.touched.password && formik.errors.password}</p>
         </div>
         <div className="catch">
         <div className="input-box">
-            <input value={formik.values.confirm_password} onBlur={formik.handleBlur} type="password" onChange={formik.handleChange} name="confirm_password" placeholder="confirm password" />
-            <div className="icon"><IoLockClosed /></div>
+            <input value={formik.values.confirm_password} onBlur={formik.handleBlur} type={`${AnotherEye ? "text": "password"}`} onChange={formik.handleChange} name="confirm_password" placeholder="confirm password" />
+            <div className="icon cursor-pointer" onClick={AnotherVisibleEye}>{AnotherEye ? <FaEye className="text-[1.3rem]" />: <IoMdEyeOff className="text-[1.3rem]" />}</div>
         </div>
         <p className="text-red-500 font-bold absolute">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
         </div>

@@ -10,6 +10,9 @@ import { list_comment_Slice } from './slice/list_comment.slice'
 import { owner_Slice } from './slice/owner.slice'
 import { get_all_awakening_slice } from './slice/list_all_awakening_message.slice'
 import { create_awakening_slice } from './slice/create_awakening_message.slice'
+import { forgot_password_slice } from './slice/forgot_password.slice'
+import { verify_code_slice } from './slice/verify_code.slice'
+import { reset_password_slice } from './slice/reset_password.slice'
 
 export const store = configureStore({
   reducer: {
@@ -24,6 +27,9 @@ export const store = configureStore({
     owner_Slice: owner_Slice.reducer,
     get_all_awakening_slice: get_all_awakening_slice.reducer,
     create_awakening_slice: create_awakening_slice.reducer,
+    forgot_password_slice: forgot_password_slice.reducer,
+    verify_code_slice: verify_code_slice.reducer,
+    reset_password_slice: reset_password_slice.reducer,
   },
 })
 

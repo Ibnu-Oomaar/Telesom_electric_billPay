@@ -1,0 +1,175 @@
+import { PrismaClient } from "@prisma/client";
+import { Request, Response } from "express";
+import { sendVerificationCode } from "../helpers/sendCode";
+const prisma = new PrismaClient();
+import argon2 from "argon2";
+
+
+export const forgot_password = async (req: Request, res: Response) => {
+    try {
+
+        const {email} = req.body;
+
+        const user = await prisma.users.findUnique({
+            where: {
+                email: email
+            }, 
+            select: {
+                id: true,
+                first_name: true,
+                last_name: true,
+                email: true
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSucess: true,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        const code = Math.floor(100000 + Math.random() * 900000).toString();
+
+        await prisma.verificationCode.upsert({
+            where: {
+                user_id: user.id
+            },
+            update: {
+                code, expiresAt: new Date(Date.now() + 10 * 60000)
+            },
+            create: {
+                user_id: user.id,
+                code,
+                expiresAt: new Date(Date.now() + 10 * 60000)
+            }
+        });
+
+        await sendVerificationCode(email, code);
+
+        res.status(201).json({
+            isSuccess: true,
+            Message: "Successfully send the code",
+            user: user
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+export const verifyCode = async (req: Request, res: Response) => {
+    try {
+
+        const {email, code} = req.body;
+
+        const user = await prisma.users.findUnique({
+            where: {
+                email: email
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSucess: true,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        const record = await prisma.verificationCode.findUnique({
+            where: {
+                user_id: user.id
+            }
+        });
+
+        if(!record || record.code !== code || record.expiresAt < new Date()) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Invalid or expired code"
+            });
+
+            return;
+        }
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "Valid code. You can now reset your password"
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+
+export const reset_password = async (req: Request, res: Response) => {
+    try {
+
+        const { email, new_password, confirm_password } = req.body;
+
+        const user = await prisma.users.findUnique({
+            where: {
+                email: email
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSucess: true,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        if(new_password !== confirm_password) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Password & cornfirmPassword must be mutch"
+            });
+
+            return;
+        }
+
+        const hashed = await argon2.hash(new_password);
+
+        await prisma.users.update({
+            where: {
+                email: email
+            },
+            data: {
+                password: hashed
+            }
+        });
+
+        await prisma.verificationCode.delete({
+            where: {
+                user_id: user.id
+            }
+        });
+
+        res.status(201).json({
+            isSuccess: true,
+            Message: "Successfully reset your password"
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}

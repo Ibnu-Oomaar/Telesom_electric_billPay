@@ -74,6 +74,9 @@ function Login() {
           <p className="text-red-500 font-bold absolute top-14">{formik.touched.password && formik.errors.password}</p>
           </div>
         </div>
+        <div className="forgot-password">
+          <Link to="/auth/forgot_password">Forgot password</Link>
+        </div>
         <Button type="submit" style={{background: loginState.loading ? "#fff": "#000"}}>{loginState.loading ? <Spinner />: "Sign in"}</Button>
         <div className="form_footer">
           <p>Don't have an account?</p>

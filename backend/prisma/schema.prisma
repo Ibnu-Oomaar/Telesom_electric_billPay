@@ -25,8 +25,17 @@ model Users {
   role ROLE @default(USER)
   comment Comments[]
   awakening Awakening[]
+
+  verificationCode VerificationCode?
 }
 
+model VerificationCode {
+  user_id String @id
+  code String
+  expiresAt DateTime
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+ 
 model Comments {
   id String @id @default(uuid())
   text String

@@ -9,6 +9,9 @@ import Notifications from "./Pages/Notifications";
 import MyBills from "./Pages/MyBills";
 import PayBill from "./Pages/PayBill";
 import Learn from "./Pages/Learn";
+import Forgot_password from "./Pages/Forgot_password";
+import VerifyCode from "./Pages/Verify_code";
+import ResetPassword from "./Pages/reset_password";
 
 const router = createBrowserRouter([
     {
@@ -61,6 +64,18 @@ const router = createBrowserRouter([
             {
                 path: "sign_up",
                 element: <Register />
+            },
+            {
+                path: "forgot_password",
+                element: <Forgot_password />
+            },
+            {
+                path: "verify_code",
+                element: <VerifyCode />
+            },
+            {
+                path: "reset_password",
+                element: <ResetPassword />
             }
         ]
     },

@@ -1,0 +1,48 @@
+import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { IForget_password_response, IVerify_code_body } from "@/types/user.type";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
+import axios, { AxiosError } from "axios";
+
+const initialState = {
+    loading: false,
+    data: {} as IForget_password_response,
+    error: ""
+}
+
+export const verify_code_fn = createAsyncThunk("forgot password", async (data: IVerify_code_body, {rejectWithValue}) => {
+    try {
+
+        const res = await axios.post(`${BASE_API_URL}/code/verify-code`, data);
+
+        return res.data;
+        
+    } catch (error) {
+        if(error instanceof AxiosError) {
+            return rejectWithValue(error.response?.data.Message || DEFAULT_ERROR_MESSAGE);
+        }
+        return rejectWithValue(DEFAULT_ERROR_MESSAGE);
+    }
+});
+
+export const verify_code_slice = createSlice({
+    name: "forgot password",
+    initialState,
+    reducers: {},
+    extraReducers(builder) {
+        builder.addCase(verify_code_fn.pending, (state) => {
+            state.loading = true;
+            state.data = {} as IForget_password_response;
+            state.error = "";
+        });
+        builder.addCase(verify_code_fn.fulfilled, (state, action) => {
+            state.loading = false;
+            state.data = action.payload as IForget_password_response;
+            state.error = "";
+        });
+        builder.addCase(verify_code_fn.rejected, (state, action) => {
+            state.loading = false;
+            state.data = {} as IForget_password_response;
+            state.error = action.payload as string;
+        });
+    }
+});
