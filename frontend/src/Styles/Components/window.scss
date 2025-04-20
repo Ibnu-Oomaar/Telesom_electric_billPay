@@ -78,6 +78,14 @@
         .position {
             .options {
                 display: flex;
+                .word_flex {
+                    .last_message {
+                        display: none;
+                    }
+                    h2 {
+                        display: none;
+                    }
+                }
             }
         }
     }

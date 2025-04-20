@@ -76,11 +76,11 @@ function Comments() {
         <div className="comments">
         <div className="left_side">
             <header>
-            {loginState.data.isSuccess ? 
+            {loginState.data.isSuccess || registerState.data.isSuccess ? 
             <div className="create">
                 <div className="profile">
-                    <div className="image" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": "1px solid #bbb"}}>
-                    {localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: <h2>{loginState.data?.user?.first_name[0]?.toUpperCase()}</h2>}
+                    <div className="image" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
+                    {localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{loginState.data?.user?.first_name ? <h2>{loginState.data.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name[0].toUpperCase()}</h2>: null}</div>}
                     </div>
                 </div>
 
@@ -110,7 +110,7 @@ function Comments() {
                 {list_comment_state.data?.comment?.map((text) => (
                         <div className="users" key={text.id}>
                         <div className="profile" style={{border: text.user.profile ? "none":"1px solid #bbb"}}>
-                    { text.user.profile ? <img src={text.user.profile} /> :<h2>{loginState.data?.user?.first_name[0]?.toUpperCase()}</h2>}
+                    { text.user.profile ? <img src={text.user.profile} /> :<div>{loginState.data?.user?.first_name ? <h2>{loginState.data.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name[0].toUpperCase()}</h2>: null}</div>}
                     </div>
                         <div className="details">
                             <div className="name" style={{gap: text.user.role === "ADMIN" ? "0.3rem": "0.5rem"}}>
