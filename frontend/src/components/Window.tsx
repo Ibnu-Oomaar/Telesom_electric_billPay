@@ -34,8 +34,10 @@ function Window() {
     <div className="window bg-[#fefefe] dark:bg-black">
       <div className="position">
       <div className="about_user">
+        <div className="cover bg-[#fefefe] dark:bg-black">
         <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
         <About_user />
+        </div>
         </div>
         <div className="name">
           <div>{loginState.data?.user?.first_name && loginState.data?.user ? <h2>{loginState.data.user.first_name} {loginState.data.user.last_name}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name} {registerState.data.user.last_name}</h2>: null}</div>
