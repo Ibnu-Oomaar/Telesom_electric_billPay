@@ -60,7 +60,7 @@ function VerifyCode() {
 
         <form onSubmit={formik.handleSubmit}>
         <div className="digits">
-          <InputOTP maxLength={6}   onChange={(value) => formik.setFieldValue("code", value)} onBlur={() => formik.setFieldTouched("code", true)} name="code" value={formik.values.code}>
+          <InputOTP maxLength={6} onChange={(value) => formik.setFieldValue("code", value)} onBlur={() => formik.setFieldTouched("code", true)} name="code" value={formik.values.code}>
             <InputOTPGroup>
                 <InputOTPSlot index={0} />
                 <InputOTPSlot index={1} />

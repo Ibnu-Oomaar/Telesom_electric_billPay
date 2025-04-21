@@ -25,6 +25,7 @@ model Users {
   role ROLE @default(USER)
   comment Comments[]
   awakening Awakening[]
+  pay Pays[]
 
   verificationCode VerificationCode?
 }
@@ -50,5 +51,18 @@ model Awakening {
   link String?
   user_id String
   created_at DateTime @default(now())
+  user Users @relation(fields: [user_id], references: [id])
+}
+
+model Pays {
+  id String @id @default(uuid())
+  user_id String 
+  cardholder_name String
+  cardholder_last_name String
+  card_number String @unique
+  expiration_month Int
+  expiration_year Int
+  security_code Int
+  is_payed Boolean @default(false)
   user Users @relation(fields: [user_id], references: [id])
 }
