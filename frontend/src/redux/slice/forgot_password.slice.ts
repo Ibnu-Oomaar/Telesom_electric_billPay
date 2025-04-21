@@ -12,7 +12,7 @@ const initialState = {
 export const forgot_password_fn = createAsyncThunk("forgot password", async (email: string, {rejectWithValue}) => {
     try {
 
-        const res = await axios.post(`${BASE_API_URL}/code/send`, {email});
+        const res = await axios.post(`${BASE_API_URL}/code/send-code`, {email});
 
         return res.data;
         

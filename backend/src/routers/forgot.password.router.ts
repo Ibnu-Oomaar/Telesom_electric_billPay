@@ -4,7 +4,7 @@ import { codeBody, extraCodeBody, extraPlusCodeBody } from "../schema/email.code
 import { validation_middle_ware } from "../validation/validation.middleware";
 const code = Router();
 
-code.post("/send", codeBody, validation_middle_ware, forgot_password);
+code.post("/send-code", codeBody, validation_middle_ware, forgot_password);
 code.post("/verify-code", extraCodeBody, validation_middle_ware, verifyCode);
 code.post("/reset-password", extraPlusCodeBody, validation_middle_ware, reset_password);
 
