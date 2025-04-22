@@ -39,7 +39,9 @@ function PayBill() {
     <div className="pay-bill-dashboard">
       <div className="pay_form">
         <div className="image">
+          <div className="img">
           <img src="/visa.png" />
+          </div>
         </div>
 
         <div className="pay">
@@ -47,7 +49,7 @@ function PayBill() {
             <div className="title">
             <h2>Payment Details</h2>
             </div>
-            <div className="flex gap-4">
+            <div className="top_from_flex flex gap-4 w-full justify-between">
             <div className="input-box">
               Cardholder Name
               <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="cardholder_name" value={formik.values.cardholder_name} type="text" placeholder="Cardholder Name" />

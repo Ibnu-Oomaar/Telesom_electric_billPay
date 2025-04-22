@@ -12,6 +12,7 @@ import Learn from "./Pages/Learn";
 import Forgot_password from "./Pages/Forgot_password";
 import VerifyCode from "./Pages/Verify_code";
 import ResetPassword from "./Pages/Reset_password";
+import Dashboard_user_detail from "./Pages/Dashboard_user_detail";
 
 const router = createBrowserRouter([
     {
@@ -36,6 +37,10 @@ const router = createBrowserRouter([
         path: "/dash_board",
         element: <Dashboard />,
         children: [
+            {
+                index: true,
+                element: <Dashboard_user_detail />
+            },
             {
                 path: "notifications",
                 element: <Notifications />
