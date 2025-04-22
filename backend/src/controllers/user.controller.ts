@@ -257,7 +257,7 @@ export const owner = async(req: Request, res: Response) => {
 
         const owner = await prisma.users.findUnique({
             where: {
-                email: "mustafa@gmail.com"
+                email: "privateacount6661st@gmail.com"
             }
         });
 

@@ -9,7 +9,7 @@ export interface Content {
     message:    string;
     link:       string;
     user_id:    string;
-    created_at: Date;
+    created_At: Date;
     user:       User;
 }
 
@@ -29,7 +29,7 @@ export interface Content {
     message:    string;
     link:       string;
     user_id:    string;
-    created_at: Date;
+    created_At: Date;
 }
 
 export interface ICreate_Awakening_Body {

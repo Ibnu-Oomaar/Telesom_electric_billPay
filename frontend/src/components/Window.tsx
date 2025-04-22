@@ -24,7 +24,7 @@ function Window() {
   const lastMessageFull = messages?.[messages.length - 1]?.message || "No notifications";
   const firstLineOfLastMessage = lastMessageFull.split(/[.\n]/)[0];
   const shortLine = firstLineOfLastMessage.length > 30 ? firstLineOfLastMessage.slice(0,30) + "...": null;
-  const lastDate = messages?.[messages.length -1]?.created_at;
+  const lastDate = messages?.[messages.length -1]?.created_At;
 
   const location = useLocation();
   const currentPath = location.pathname;

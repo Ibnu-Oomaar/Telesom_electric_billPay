@@ -5,6 +5,7 @@ import user_router from "./routers/user.router";
 import comment_router from "./routers/comments.router";
 import awakening_router from "./routers/awakening.router";
 import code from "./routers/forgot.password.router";
+import pay from "./routers/pay_bill.router";
 dotenv.config();
 const app = express();
 const port = process.env.PORT
@@ -17,6 +18,7 @@ app.use("/api/users", user_router);
 app.use("/api/comment", comment_router);
 app.use("/api/message", awakening_router);
 app.use("/api/code", code);
+app.use("/api/bill", pay);
 
 
 app.listen(port, () => console.log(`Server is listening on port ${port} 💀`))
