@@ -17,6 +17,8 @@ function PayBill() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillState = useSelector((state: RootState) => state.pay_bill_slice);
 
+  const amount = "29"
+
   const formik = useFormik({
     initialValues: {
       cardholder_name: "",
@@ -25,7 +27,7 @@ function PayBill() {
       expiration_month: "",
       expiration_year: "",
       security_code: "",
-      payment_amount: "35$",
+      payment_amount: amount,
       token: loginState.data.token || registerState.data.token
     },
     onSubmit(value) {
@@ -110,7 +112,7 @@ function PayBill() {
             </div>
             <div className="amount">
               <h2>Payment amount:</h2>
-              <span>22$</span>
+              <span>${amount}</span>
             </div>
             <Button disabled={payBillState.loading} type="submit" className="text-white bg-rose-600 hover:bg-rose-700">{payBillState.loading ? <Spinner />: "Pay"}</Button>
           </form>

@@ -10,6 +10,7 @@ import About_user from "./About_user";
 import relativeTime from "dayjs/plugin/relativeTime"
 import dayjs from "dayjs";
 import { MdElectricBolt } from "react-icons/md";
+import { MdOutlineAttachMoney } from "react-icons/md";
 
 dayjs.extend(relativeTime);
 
@@ -76,6 +77,14 @@ function Window() {
           </div>
           <h2>Learn more</h2>
           </div>
+
+          <div onClick={() => navigate("/dash_board/send_money")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/send_money" ? "active": ""}`}>
+          <div className="component bg-[#f1f1fd] dark:bg-slate-800">
+            <Button><MdOutlineAttachMoney className="text-green-400" /></Button>
+          </div>
+          <h2>Send money</h2>
+          </div>
+
         </div>
       </div>
     </div>

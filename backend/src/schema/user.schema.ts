@@ -20,3 +20,8 @@ export const role_schema = ([
     body("email").isEmail().withMessage("email is required!"),
     body("role").isString().withMessage("role is required!"),
 ]);
+
+export const send_money_schema = ([
+    body("id").isString().withMessage("id is required!"),
+    body("amount").isString().withMessage("amount is required!"),
+]);

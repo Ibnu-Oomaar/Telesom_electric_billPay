@@ -21,6 +21,7 @@ model Users {
   email String @unique
   password String
   profile String?
+  balance Float @default(0)
   last_login DateTime @default(now())
   role ROLE @default(USER)
   comment Comments[]

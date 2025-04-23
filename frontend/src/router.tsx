@@ -7,12 +7,13 @@ import Intro from "./Pages/Intro";
 import Dashboard from "./Pages/Dashboard";
 import Notifications from "./Pages/Notifications";
 import MyBills from "./Pages/MyBills";
-import PayBill from "./Pages/PayBill";
+import PayBill from "./Pages/Pay_bill";
 import Learn from "./Pages/Learn";
 import Forgot_password from "./Pages/Forgot_password";
 import VerifyCode from "./Pages/Verify_code";
 import ResetPassword from "./Pages/Reset_password";
 import Dashboard_user_detail from "./Pages/Dashboard_user_detail";
+import Send_money from "./Pages/send_money";
 
 const router = createBrowserRouter([
     {
@@ -56,6 +57,10 @@ const router = createBrowserRouter([
             {
                 path: "electric_power_protection",
                 element: <Learn />
+            },
+            {
+                path: "send_money",
+                element: <Send_money />
             }
         ]
     },

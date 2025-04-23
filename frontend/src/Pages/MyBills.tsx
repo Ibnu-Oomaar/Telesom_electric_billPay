@@ -31,7 +31,6 @@ function MyBills() {
   return (
     <div className="my_bills">
         <div className="table">
-        {get_all_my_bill_state.data?.bill?.map((bill) => (
           <Table>
           <TableHeader>
             <TableRow>
@@ -42,17 +41,18 @@ function MyBills() {
               <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
+        {get_all_my_bill_state.data?.bill?.map((bill) => (
           <TableBody>
             <TableRow>
               <TableCell className="font-medium">{bill.cardholder_name}</TableCell>
-              <TableCell>{bill.is_payed ? "Paid": "Un Paid"}</TableCell>
+              <TableCell>{bill.is_payed ? <div className="w-[60px] h-[30px] flex justify-center items-center rounded-full bg-gray-100">Paid</div>: <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>}</TableCell>
               <TableCell>Credit Card</TableCell>
               <TableCell>{dayjs(bill.payed_At).fromNow()}</TableCell>
-              <TableCell className="text-right">{bill.payment_amount}</TableCell>
+              <TableCell className="text-right">${bill.payment_amount}</TableCell>
             </TableRow>
           </TableBody>
-        </Table>
         ))}
+        </Table>
         </div>
         <TableCaption>A list of your recent invoices.</TableCaption>
     </div>
