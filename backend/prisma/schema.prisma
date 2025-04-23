@@ -59,9 +59,9 @@ model Pays {
   cardholder_name String
   cardholder_last_name String
   card_number String @unique
-  expiration_month Int
-  expiration_year Int
-  security_code Int
+  expiration_month String
+  expiration_year String
+  security_code String
   payment_amount String
   is_payed Boolean @default(false)
   user_id String 

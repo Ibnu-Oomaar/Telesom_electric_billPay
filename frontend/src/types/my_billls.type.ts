@@ -1,4 +1,4 @@
-export interface IPay_bill_response {
+export interface IList_bill_response {
     isSuccess: boolean;
     Message:   string;
     bill:      Bill[];
@@ -16,4 +16,20 @@ export interface Bill {
     is_payed:             boolean;
     user_id:              string;
     payed_At:             Date;
+}
+
+export interface IPay_bill_response {
+    isSuccess: boolean;
+    Message:   string;
+}
+
+export interface IPay_bill_body {
+    cardholder_name: string,
+    cardholder_last_name: string,
+    card_number: string,
+    expiration_month: string,
+    expiration_year: string,
+    security_code: string,
+    payment_amount: string,
+    token: string;
 }

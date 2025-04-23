@@ -37,7 +37,7 @@ export const adminsSlice = createSlice({
         });
         builder.addCase(adminsFn.fulfilled, (state, action) => {
             state.loading = false;
-            state.data = action.payload! as IList_admins_response;
+            state.data = action.payload as IList_admins_response;
             state.error = "";
         });
         builder.addCase(adminsFn.rejected, (state, action) => {

@@ -42,7 +42,7 @@ export const create_awakening_slice = createSlice({
         });
         builder.addCase(create_awakeningFn.fulfilled, (state, action) => {
             state.loading = false;
-            state.data = action.payload! as ICreate_Awakening_Response;
+            state.data = action.payload as ICreate_Awakening_Response;
             state.error = "";
         });
         builder.addCase(create_awakeningFn.rejected, (state, action) => {

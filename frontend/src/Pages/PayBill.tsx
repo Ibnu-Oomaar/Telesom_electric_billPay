@@ -3,8 +3,19 @@ import "../Styles/Pages/payBill.scss";
 import { Input } from "@/components/ui/input";
 import * as yup from "yup"
 import { useFormik } from "formik";
+import { useDispatch, useSelector } from "react-redux";
+import { pay_bill_fn } from "@/redux/slice/pay_biil.slice";
+import { AppDispatch, RootState } from "@/redux/store";
+import { useEffect } from "react";
+import { toast } from "sonner";
+import Spinner from "@/components/Spinner";
 
 function PayBill() {
+
+  const dispatch = useDispatch<AppDispatch>();
+  const loginState = useSelector((state: RootState) => state.loginSlice);
+  const registerState = useSelector((state: RootState) => state.registerSlice);
+  const payBillState = useSelector((state: RootState) => state.pay_bill_slice);
 
   const formik = useFormik({
     initialValues: {
@@ -13,7 +24,9 @@ function PayBill() {
       card_number: "",
       expiration_month: "",
       expiration_year: "",
-      security_code: ""
+      security_code: "",
+      payment_amount: "35$",
+      token: loginState.data.token || registerState.data.token
     },
     onSubmit(value) {
       const data = {
@@ -22,8 +35,11 @@ function PayBill() {
         card_number: value.card_number,
         expiration_month: value.expiration_month,
         expiration_year: value.expiration_year,
-        security_code: value.security_code
+        security_code: value.security_code,
+        payment_amount: value.payment_amount,
+        token: value.token
       }
+      dispatch(pay_bill_fn(data))
     },
     validationSchema: yup.object({
       cardholder_name: yup.string().min(3, "Cardholder Name must have at least 3 characters").max(14, "Cardholder Name must have at most 14 characters").required("Cardholder Name is required!"),
@@ -34,6 +50,15 @@ function PayBill() {
       security_code: yup.string().min(3).max(3).required("Security Code is required! and must be 3 characters")
     })
   });
+
+  useEffect(() => {
+    if(payBillState.error) {
+      toast.success(payBillState.error)
+    }
+    if(payBillState.data.isSuccess) {
+      toast.success(payBillState.data.Message)
+    }
+  }, [payBillState]);
   
   return (
     <div className="pay-bill-dashboard">
@@ -63,23 +88,23 @@ function PayBill() {
             </div>
             <div className="input-box">
               Card Number
-              <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="card_number" value={formik.values.card_number} type="number" placeholder="4256 7890 5678 4532" />
+              <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="card_number" value={formik.values.card_number} type="text" placeholder="4256 7890 5678 4532" />
               <p className="text-red-500 font-bold">{formik.touched.card_number && formik.errors.card_number}</p>
             </div>
             <div className="pay-footer">
             <div className="under_name">
               <small>Expiry Mounth</small>
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="expiration_month" type="number" value={formik.values.expiration_month} placeholder="09" />
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="expiration_month" type="text" value={formik.values.expiration_month} placeholder="09" />
             <p className="text-red-500 font-bold">{formik.touched.expiration_month && formik.errors.expiration_month}</p>
             </div>
             <div className="under_name">
               <small>Expiry Year</small>
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="expiration_year" type="number" value={formik.values.expiration_year} placeholder="2020" />
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="expiration_year" type="text" value={formik.values.expiration_year} placeholder="2020" />
             <p className="text-red-500 font-bold">{formik.touched.expiration_year && formik.errors.expiration_year}</p>
             </div>
             <div className="under_name">
               <small>CVC</small>
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="security_code" type="number" value={formik.values.security_code} placeholder="145" />
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="security_code" type="text" value={formik.values.security_code} placeholder="145" />
             <p className="text-red-500 font-bold">{formik.touched.security_code && formik.errors.security_code}</p>
             </div>
             </div>
@@ -87,7 +112,7 @@ function PayBill() {
               <h2>Payment amount:</h2>
               <span>22$</span>
             </div>
-            <Button type="submit" className="text-white bg-rose-600 hover:bg-rose-700">Pay</Button>
+            <Button disabled={payBillState.loading} type="submit" className="text-white bg-rose-600 hover:bg-rose-700">{payBillState.loading ? <Spinner />: "Pay"}</Button>
           </form>
         </div>
 

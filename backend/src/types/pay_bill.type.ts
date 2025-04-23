@@ -2,8 +2,8 @@ export interface IPay_bill_payload {
     cardholder_name: string,
     cardholder_last_name: string,
     card_number: string,
-    expiration_month: number,
-    expiration_year: number,
-    security_code: number,
+    expiration_month: string,
+    expiration_year: string,
+    security_code: string,
     payment_amount: string
 }

@@ -33,7 +33,6 @@ function MyBills() {
         <div className="table">
         {get_all_my_bill_state.data?.bill?.map((bill) => (
           <Table>
-          <TableCaption>A list of your recent invoices.</TableCaption>
           <TableHeader>
             <TableRow>
               <TableHead className="w-[150px]">Cardholder Name</TableHead>
@@ -55,6 +54,7 @@ function MyBills() {
         </Table>
         ))}
         </div>
+        <TableCaption>A list of your recent invoices.</TableCaption>
     </div>
   )
 }

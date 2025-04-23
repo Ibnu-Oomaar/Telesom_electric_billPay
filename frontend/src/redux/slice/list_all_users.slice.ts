@@ -41,7 +41,7 @@ export const get_all_users_Slice = createSlice({
         });
         builder.addCase(get_all_users_Fn.fulfilled, (state, action) => {
             state.loading = false;
-            state.data = action.payload! as IList_all_users_response;
+            state.data = action.payload as IList_all_users_response;
             state.error = "";
         });
         builder.addCase(get_all_users_Fn.rejected, (state, action) => {

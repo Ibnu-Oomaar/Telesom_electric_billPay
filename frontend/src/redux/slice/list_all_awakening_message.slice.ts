@@ -41,7 +41,7 @@ export const get_all_awakening_slice = createSlice({
         });
         builder.addCase(get_all_awakeningFn.fulfilled, (state, action) => {
             state.loading = false;
-            state.data = action.payload! as IReceived_Awakening_Response;
+            state.data = action.payload as IReceived_Awakening_Response;
             state.error = "";
         });
         builder.addCase(get_all_awakeningFn.rejected, (state, action) => {
