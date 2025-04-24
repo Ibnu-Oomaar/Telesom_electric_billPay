@@ -128,14 +128,12 @@ function About_user() {
 
     useEffect(() => {
       if(updateProfileState.data.isSuccess) {
-        toast.success(updateProfileState.data.Message);
         window.location.reload();
       }
       if(updateProfileState.error) {
         toast.error(updateProfileState.error)
       }
       if(updateRoleState.data.isSuccess) {
-        toast.success(updateRoleState.data.Message);
         window.location.reload();
       }
       if(updateRoleState.error) {

@@ -18,6 +18,14 @@ function PayBill() {
   const payBillState = useSelector((state: RootState) => state.pay_bill_slice);
 
   const amount = "29"
+  const formatCardNumber = (value: string) => {
+    return value
+      .replace(/\D/g, "")
+      .slice(0, 16)
+      .replace(/(.{4})/g, "$1 ")
+      .trim();
+  };
+  
 
   const formik = useFormik({
     initialValues: {
@@ -46,7 +54,7 @@ function PayBill() {
     validationSchema: yup.object({
       cardholder_name: yup.string().min(3, "Cardholder Name must have at least 3 characters").max(14, "Cardholder Name must have at most 14 characters").required("Cardholder Name is required!"),
       cardholder_last_name: yup.string().min(3, "Cardholder Last Name must have at least 3 characters").max(14, "Cardholder Last Name must have at most 14 characters").required("Cardholder Last Name is required!"),
-      card_number: yup.string().min(16).max(16).required("Card Number is required! and must be 16 characters"),
+      card_number: yup.string().test(  "len", "Card Number must be 16 digits",  (val) => val?.replace(/\s/g, "").length === 16).required("Card Number is required!"),
       expiration_month: yup.string().min(2).max(2).required("Expiration Month is required! and must be 2 characters"),
       expiration_year: yup.string().min(4).max(4).required("Expiration Month is required! and must be 4 characters"),
       security_code: yup.string().min(3).max(3).required("Security Code is required! and must be 3 characters")
@@ -90,7 +98,7 @@ function PayBill() {
             </div>
             <div className="input-box">
               Card Number
-              <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="card_number" value={formik.values.card_number} type="text" placeholder="4256 7890 5678 4532" />
+              <Input onBlur={formik.handleBlur} onChange={(e) => {const formatted = formatCardNumber(e.target.value); formik.setFieldValue("card_number", formatted); }} name="card_number" value={formik.values.card_number} type="text" placeholder="4256 7890 5678 4532" />
               <p className="text-red-500 font-bold">{formik.touched.card_number && formik.errors.card_number}</p>
             </div>
             <div className="pay-footer">

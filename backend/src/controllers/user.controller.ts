@@ -148,7 +148,7 @@ export const get_all_users = async (req: authrequest, res: Response) => {
             return;
         }
 
-        const {password, ...rest} = user;
+        const {password, balance, ...rest} = user;
         
         res.status(200).json({
             isSuccess: true,
@@ -235,7 +235,7 @@ export const get_all_users_with_admin_role = async (req: Request, res: Response)
             }
         });
 
-        const rest = ADMINS.map(({password, ...rest}) => rest);
+        const rest = ADMINS.map(({password, balance, ...rest}) => rest);
 
         res.status(200).json({
             isSuccess: true,
@@ -270,7 +270,7 @@ export const owner = async(req: Request, res: Response) => {
             return;
         }
 
-        const {password, ...rest} = owner;
+        const {password, balance, ...rest} = owner;
 
         res.status(200).json({
             isSuccess: true,
