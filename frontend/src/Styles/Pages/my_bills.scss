@@ -1,11 +1,11 @@
 .my_bills {
     width: 100%;
-    height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     .table {
-        width: 80%;
+        width: 90%;
+        padding: 5rem;
     }
 }

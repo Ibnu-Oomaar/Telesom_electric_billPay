@@ -120,6 +120,7 @@ function About_user() {
           token: value.token
         }
         dispatch(create_awakeningFn(data));
+        localStorage.setItem("lastMessage", JSON.stringify(data));
       },
       validationSchema: yup.object({
         text: yup.string().required("text is required")

@@ -18,6 +18,7 @@ function Window() {
 
   const navigate = useNavigate();
   const get_all_awakening_state = useSelector((state: RootState) => state.get_all_awakening_slice);
+  const alertLastMessage = localStorage.getItem("lastMessage");
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const localImg = localStorage.getItem("profileImg");
@@ -45,9 +46,13 @@ function Window() {
           <h2 className="font-bold"><small>{loginState.data?.user?.role === "ADMIN" ? "Member": "Customer"}</small></h2>
         </div>
       </div>
+
+      <Button className="rounded-full" onClick={() => navigate("/dash_board")}>Dhash board</Button>
+
         <div className="options">
-         <div onClick={() => navigate("/dash_board/notifications")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/notifications" ? "active": ""}`}>
+         <div onClick={() => {navigate("/dash_board/notifications"), localStorage.removeItem("lastMessage")}} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/notifications" ? "active": ""}`}>
          <div className="component bg-[#f1f1fd] dark:bg-slate-800">
+          {alertLastMessage ? <div className="new"><small></small></div>: null}
             <Button><MdNotificationsActive /></Button>
           </div>
           <div className="last_message">
@@ -71,18 +76,18 @@ function Window() {
           <h2>My Bills</h2>
           </div>
           
-          <div onClick={() => navigate("/dash_board/electric_power_protection")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/electric_power_protection" ? "active": ""}`}>
-          <div className="component bg-[#f1f1fd] dark:bg-slate-800">
-            <Button><MdElectricBolt className="text-yellow-300 dark:text-yellow-600" /></Button>
-          </div>
-          <h2>Learn more</h2>
-          </div>
-
           <div onClick={() => navigate("/dash_board/send_money")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/send_money" ? "active": ""}`}>
           <div className="component bg-[#f1f1fd] dark:bg-slate-800">
             <Button><MdOutlineAttachMoney className="text-green-400" /></Button>
           </div>
           <h2>Send money</h2>
+          </div>
+          
+          <div onClick={() => navigate("/dash_board/electric_power_protection")} className={`word_flex cursor-pointer hover:bg-[#f4f4f4] hover:dark:bg-slate-900 ${currentPath === "/dash_board/electric_power_protection" ? "active": ""}`}>
+          <div className="component bg-[#f1f1fd] dark:bg-slate-800">
+            <Button><MdElectricBolt className="text-yellow-300 dark:text-yellow-600" /></Button>
+          </div>
+          <h2>Learn more</h2>
           </div>
 
         </div>
