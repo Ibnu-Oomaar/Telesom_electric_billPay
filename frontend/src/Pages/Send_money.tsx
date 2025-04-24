@@ -2,7 +2,7 @@ import "../Styles/Pages/send_money.scss"
 
 function Send_money() {
   return (
-    <div>Send_money</div>
+    <div className="send_money bg-white dark:bg-gray-900">Send_money</div>
   )
 }
 

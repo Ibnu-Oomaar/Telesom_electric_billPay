@@ -7,10 +7,10 @@ function Goals() {
         <div className="problem">
             <div>
             <h2>Problem:</h2>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            <br /> Ducimus sequi reprehenderit 👉 at molestiae sed rerum nemo
-            <br /> nobis eveniet sunt fugiat, tenetur quasi quas, consequatur
-            <br /> obcaecati quaerat 👉 suscipit aperiam ipsa neque.</p>
+            <p>Currently, paying electricity bills in Somalia often involves
+              <br /> physically visiting a payment center, waiting in line, and
+              <br /> completing manual paperwork. This process can be time- 
+              <br /> consuming and inconvenient for customers.</p>
             </div>
             <div className="image">
                 <img src="/team.jpeg" />
@@ -22,10 +22,11 @@ function Goals() {
             </div>
             <div>
             <h2>Goals:</h2>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.
-            <br /> Ducimus sequi reprehenderit at molestiae sed rerum nemo
-            <br /> nobis eveniet sunt fugiat, tenetur quasi quas, consequatur
-            <br /> obcaecati quaerat suscipit aperiam ipsa neque.</p>
+            <p>The proposed electronic bill payment system will provide
+                <br /> a faster and more convenient way for customers to pay
+                <br /> their bills. It includes features like secure login, bill
+                <br /> viewing, online payment, payment confirmation,
+                <br /> payment history, and email notifications.</p>
             </div>
         </div>
         </div>

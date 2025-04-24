@@ -27,7 +27,7 @@ function Notifications() {
   }, [dispatch, createAwakeningState.data])
 
   return (
-    <div className="notifications">
+    <div className="notifications bg-white dark:bg-gray-900">
       <div className="messages">
         {get_all_awakening_state.data?.content?.map((text) => 
         <div className="one_by_one bg-slate-200 dark:bg-slate-900" key={text.id}>

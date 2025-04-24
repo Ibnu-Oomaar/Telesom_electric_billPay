@@ -25,7 +25,7 @@ function Dashboard() {
     <div className="dashboard">
       <div className="match">
       <Window />
-      <div className="show">
+      <div className="show bg-gray-100 dark:bg-black p-8">
       <Outlet />
       </div>
       </div>

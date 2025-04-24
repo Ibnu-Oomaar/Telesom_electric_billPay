@@ -71,7 +71,7 @@ function PayBill() {
   }, [payBillState]);
   
   return (
-    <div className="pay-bill-dashboard">
+    <div className="pay-bill-dashboard bg-white dark:bg-gray-900">
       <div className="pay_form">
         <div className="image">
           <div className="img">

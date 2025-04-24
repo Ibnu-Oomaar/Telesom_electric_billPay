@@ -4,7 +4,6 @@ import Question from "../components/Question"
 import { COMPANY_NAME } from "@/constant"
 import Scroll_animation from "@/components/Scroll_animation"
 import Admins from "../components/Admins"
-import Contact from "../components/Contact"
 import { useNavigate } from "react-router-dom"
 import { useSelector } from "react-redux"
 import { RootState } from "@/redux/store"
@@ -47,7 +46,6 @@ function Intro() {
         <Scroll_animation />
         <Goals />
         <Admins />
-        <Contact />
         <Question />
         <Comments />
         </div>

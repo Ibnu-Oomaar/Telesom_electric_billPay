@@ -13,7 +13,10 @@ import Forgot_password from "./Pages/Forgot_password";
 import VerifyCode from "./Pages/Verify_code";
 import ResetPassword from "./Pages/Reset_password";
 import Dashboard_user_detail from "./Pages/Dashboard_user_detail";
-import Send_money from "./Pages/send_money";
+import Send_money from "./Pages/Send_money";
+import Contact from "./components/Contact";
+import Services from "./Pages/Services";
+import About from "./Pages/About";
 
 const router = createBrowserRouter([
     {
@@ -25,12 +28,16 @@ const router = createBrowserRouter([
                 element: <Intro />
             },
             {
+                path: "/contact",
+                element: <Contact />
+            },
+            {
                 path: "/services",
-                element: <h2>Services</h2>
+                element: <Services />
             },
             {
                 path: "/about_us",
-                element: <h2>About_us</h2>
+                element: <About />
             }
         ]
     },

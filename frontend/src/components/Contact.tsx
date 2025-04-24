@@ -35,7 +35,6 @@ function Contact() {
   
   return (
     <div className="contact_page" id="contact">
-      <h2 className="h2">Contact Us</h2>
         <div className="contact">
             <div className="tell">
             <div className="your_question">

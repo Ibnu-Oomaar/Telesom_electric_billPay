@@ -29,7 +29,7 @@ function MyBills() {
   }, [dispatch])
 
   return (
-    <div className="my_bills">
+    <div className="my_bills bg-white dark:bg-gray-900">
         <div className="table">
           <Table>
           <TableHeader>

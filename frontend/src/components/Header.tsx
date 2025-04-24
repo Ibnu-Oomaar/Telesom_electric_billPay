@@ -17,12 +17,11 @@ function Header() {
   return (
     <div className="header">
         <header className="bg-white dark:bg-[#040D12]">
-          <Link to="/">{COMPANY_NAME}</Link>
+          <Link className="com_name" to="/">{COMPANY_NAME}</Link>
             <nav>
             <Link to="/" className="dark:before:bg-white before:bg-black">Home</Link>
-            <a className="dark:before:bg-white before:bg-black" href="#contact">Contact</a>
-            <a className="dark:before:bg-white before:bg-black" href="#FAQs">FAQs</a>
-            <a className="dark:before:bg-white before:bg-black" href="#comments">Comments</a>
+            <Link className="dark:before:bg-white before:bg-black" to="/contact">Contact</Link>
+            <Link className="dark:before:bg-white before:bg-black" to="/services">Services</Link>
             <Link className="dark:before:bg-white before:bg-black" to="/about_us">About us</Link>
             </nav>
 

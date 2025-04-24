@@ -57,7 +57,7 @@
                 transition: 0.1s;
                 overflow: hidden;
                 &.active {
-                    background-color: lightblue;
+                    background: #fff;
                     color: #000;
                 }
                 .component {
