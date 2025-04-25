@@ -21,14 +21,24 @@ model Users {
   email String @unique
   password String
   profile String?
-  balance Float @default(0)
   last_login DateTime @default(now())
   role ROLE @default(USER)
   comment Comments[]
   awakening Awakening[]
-  pay Pays[]
-
+  paybycredit PayByCredit[]
+  paybyzaad PayByZaad[]
+  paybyedahab PayByEdahab[]
+  balance Balance?
   verificationCode VerificationCode?
+}
+
+model Balance {
+  id String @id @default(uuid())
+  credit_balance Float @default(0)
+  zaad_balance Float @default(0)
+  edahab_balance Float @default(0)
+  user_id String @unique
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model VerificationCode {
@@ -43,7 +53,7 @@ model Comments {
   text String
   user_id String
   created_At DateTime @default(now())
-  user Users @relation(fields: [user_id], references: [id])
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model Awakening {
@@ -52,20 +62,38 @@ model Awakening {
   link String?
   user_id String
   created_At DateTime @default(now())
-  user Users @relation(fields: [user_id], references: [id])
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
-model Pays {
+model PayByCredit {
   id String @id @default(uuid())
   cardholder_name String
   cardholder_last_name String
-  card_number String @unique
+  card_number String
   expiration_month String
   expiration_year String
   security_code String
-  payment_amount String
+  amount Float
   is_payed Boolean @default(false)
   user_id String 
   payed_At DateTime @default(now())
-  user Users @relation(fields: [user_id], references: [id])
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model PayByZaad {
+  id String @id @default(uuid())
+  number String
+  amount Float
+  secret_key String
+  user_id String
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model PayByEdahab {
+  id String @id @default(uuid())
+  number String
+  amount Float
+  secret_key String
+  user_id String
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }

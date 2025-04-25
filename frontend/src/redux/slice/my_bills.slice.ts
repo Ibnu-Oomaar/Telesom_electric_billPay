@@ -13,7 +13,7 @@ const initialState = {
 export const get_all_my_bills_fn = createAsyncThunk("list my bills", async(token: string,{rejectWithValue}) => {
     try {
 
-        const res = await axios.get(`${BASE_API_URL}/bill/list`, {
+        const res = await axios.get(`${BASE_API_URL}/bill/list-by-credit`, {
             headers: {
                 Authorization: `Barear ${token}`
             }

@@ -5,5 +5,12 @@ export interface IPay_bill_payload {
     expiration_month: string,
     expiration_year: string,
     security_code: string,
-    payment_amount: string
+    amount: string
+}
+
+export interface IPay_bill_Pay_SIM {
+  number: string;
+  amount: string;
+  secret_key: string;
+  user_id: string;
 }

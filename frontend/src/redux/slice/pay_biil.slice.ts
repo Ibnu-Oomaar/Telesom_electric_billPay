@@ -10,10 +10,10 @@ const initialState = {
     error: ""
 }
 
-export const pay_bill_fn = createAsyncThunk("pay bill", async(data: IPay_bill_body,{rejectWithValue}) => {
+export const pay_bill_fn = createAsyncThunk("pay by credit", async(data: IPay_bill_body,{rejectWithValue}) => {
     try {
 
-        const res = await axios.post(`${BASE_API_URL}/bill/pay`, data, {
+        const res = await axios.post(`${BASE_API_URL}/bill/pay-by-credit`, data, {
             headers: {
                 Authorization: `Barear ${data.token}`
                 
@@ -31,7 +31,7 @@ export const pay_bill_fn = createAsyncThunk("pay bill", async(data: IPay_bill_bo
 });
 
 export const pay_bill_slice = createSlice({
-    name: "pay bill",
+    name: "pay by credit",
     initialState,
     reducers: {},
     extraReducers(builder) {

@@ -7,7 +7,7 @@ import { updateProfileSchema } from "../schema/profile.schema";
 import { update_profile } from "../controllers/profile.controller";
 import { autherize } from "../validation/autherize";
 import { ROLE } from "@prisma/client";
-import { send_money } from "../controllers/send_money.controller";
+import { send_money_by_edahab, send_money_by_zaad } from "../controllers/send_money.controller";
 const user_router = Router();
 
 user_router.post("/register", register_schema, validation_middle_ware, register_user);
@@ -18,6 +18,7 @@ user_router.put("/update-role", authentication, autherize([ROLE.ADMIN]), role_sc
 user_router.put("/update-profile", authentication, updateProfileSchema, validation_middle_ware, update_profile);
 user_router.get("/list-admins", get_all_users_with_admin_role);
 user_router.get("/owner", owner);
-user_router.post("/send_money", authentication, send_money_schema, validation_middle_ware, send_money);
+user_router.post("/send-money-by-zaad", authentication, send_money_schema, validation_middle_ware, send_money_by_zaad); 
+user_router.post("/send-money-by-edahab", authentication, send_money_schema, validation_middle_ware, send_money_by_edahab); 
 
 export default user_router

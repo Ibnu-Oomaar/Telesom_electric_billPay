@@ -30,6 +30,6 @@ export interface IPay_bill_body {
     expiration_month: string,
     expiration_year: string,
     security_code: string,
-    payment_amount: string,
+    amount: string,
     token: string;
 }

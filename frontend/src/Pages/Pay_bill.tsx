@@ -17,7 +17,7 @@ function PayBill() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillState = useSelector((state: RootState) => state.pay_bill_slice);
 
-  const amount = "29"
+  const payment_amount = "29"
   const formatCardNumber = (value: string) => {
     return value
       .replace(/\D/g, "")
@@ -35,7 +35,7 @@ function PayBill() {
       expiration_month: "",
       expiration_year: "",
       security_code: "",
-      payment_amount: amount,
+      amount: payment_amount,
       token: loginState.data.token || registerState.data.token
     },
     onSubmit(value) {
@@ -46,7 +46,7 @@ function PayBill() {
         expiration_month: value.expiration_month,
         expiration_year: value.expiration_year,
         security_code: value.security_code,
-        payment_amount: value.payment_amount,
+        amount: value.amount,
         token: value.token
       }
       dispatch(pay_bill_fn(data))
@@ -109,7 +109,7 @@ function PayBill() {
             </div>
             <div className="under_name">
               <small>Expiry Year</small>
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="expiration_year" type="text" value={formik.values.expiration_year} placeholder="2020" />
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="expiration_year" type="text" value={formik.values.expiration_year} placeholder="2030" />
             <p className="text-red-500 font-bold">{formik.touched.expiration_year && formik.errors.expiration_year}</p>
             </div>
             <div className="under_name">
@@ -120,7 +120,7 @@ function PayBill() {
             </div>
             <div className="amount">
               <h2>Payment amount:</h2>
-              <span>${amount}</span>
+              <span>${payment_amount}</span>
             </div>
             <Button disabled={payBillState.loading} type="submit" className="text-white bg-rose-600 hover:bg-rose-700">{payBillState.loading ? <Spinner />: "Pay"}</Button>
           </form>

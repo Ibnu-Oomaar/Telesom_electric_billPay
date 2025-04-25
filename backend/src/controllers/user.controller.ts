@@ -50,6 +50,15 @@ export const register_user = async (req: Request, res: Response) => {
             }
         });
 
+        await prisma.balance.create({
+            data: {
+                user_id: user.id,
+                credit_balance: 0,
+                zaad_balance: 0,
+                edahab_balance: 0
+            }
+        });
+
         const token = generate_token(user.id);
         const {password, ...rest} = user
 
@@ -77,6 +86,9 @@ export const login_user = async (req: Request, res: Response) => {
         const fing_user = await prisma.users.findUnique({
             where: {
                 email: data.email.toLowerCase()
+            },
+            include: {
+                balance: true
             }
         });
 
@@ -148,7 +160,7 @@ export const get_all_users = async (req: authrequest, res: Response) => {
             return;
         }
 
-        const {password, balance, ...rest} = user;
+        const {password, ...rest} = user;
         
         res.status(200).json({
             isSuccess: true,
@@ -235,7 +247,7 @@ export const get_all_users_with_admin_role = async (req: Request, res: Response)
             }
         });
 
-        const rest = ADMINS.map(({password, balance, ...rest}) => rest);
+        const rest = ADMINS.map(({password, ...rest}) => rest);
 
         res.status(200).json({
             isSuccess: true,
@@ -270,7 +282,7 @@ export const owner = async(req: Request, res: Response) => {
             return;
         }
 
-        const {password, balance, ...rest} = owner;
+        const {password, ...rest} = owner;
 
         res.status(200).json({
             isSuccess: true,

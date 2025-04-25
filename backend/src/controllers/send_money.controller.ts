@@ -5,7 +5,7 @@ import { ISend_money_payload } from "../types/send_money.type";
 const prisma = new PrismaClient();
 
 
-export const send_money = async (req: authrequest, res: Response) => {
+export const send_money_by_zaad = async (req: authrequest, res: Response) => {
     try {
 
         const data: ISend_money_payload = req.body;
@@ -13,6 +13,13 @@ export const send_money = async (req: authrequest, res: Response) => {
         const me = await prisma.users.findFirst({
             where: {
                 id: req.user_id
+            },
+            include: {
+                balance: {
+                    select: {
+                        zaad_balance: true
+                    }
+                }
             }
         });
 
@@ -25,7 +32,7 @@ export const send_money = async (req: authrequest, res: Response) => {
             return;
         }
 
-        if(+data.amount > me.balance) {
+        if(+data.amount > me.balance?.zaad_balance!) {
             res.status(400).json({
                 isSuccess: false,
                 Message: "Insufficient balance"
@@ -37,6 +44,13 @@ export const send_money = async (req: authrequest, res: Response) => {
         const user = await prisma.users.findFirst({
             where: {
                 id: data.id
+            },
+            include: {
+                balance: {
+                    select: {
+                        zaad_balance: true
+                    }
+                }
             }
         });
 
@@ -49,21 +63,112 @@ export const send_money = async (req: authrequest, res: Response) => {
             return;
         }
 
-        await prisma.users.update({
+        await prisma.balance.update({
             where: {
                 id: user.id
             },
             data: {
-                balance: user.balance + +data.amount
+                zaad_balance: user.balance?.zaad_balance! + +data.amount
             }
         });
 
-        await prisma.users.update({
+        await prisma.balance.update({
             where: {
                 id: me.id
             },
             data: {
-                balance: me.balance - +data.amount
+                zaad_balance: me.balance?.zaad_balance! - +data.amount
+            }
+        });
+
+        res.status(201).json({
+            isSuccess: true,
+            Message: "Your money send successfully",
+            userBalance: `$${user.balance}`
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+export const send_money_by_edahab = async (req: authrequest, res: Response) => {
+    try {
+
+        const data: ISend_money_payload = req.body;
+        
+        const me = await prisma.users.findFirst({
+            where: {
+                id: req.user_id
+            },
+            include: {
+                balance: {
+                    select: {
+                        edahab_balance: true
+                    }
+                }
+            }
+        });
+
+        if(!me) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        if(+data.amount > me.balance?.edahab_balance!) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Insufficient balance"
+            });
+
+            return;
+        }
+
+        const user = await prisma.users.findFirst({
+            where: {
+                id: data.id
+            },
+            include: {
+                balance: {
+                    select: {
+                        edahab_balance: true
+                    }
+                }
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        await prisma.balance.update({
+            where: {
+                id: user.id
+            },
+            data: {
+                zaad_balance: user.balance?.edahab_balance! + +data.amount
+            }
+        });
+
+        await prisma.balance.update({
+            where: {
+                id: me.id
+            },
+            data: {
+                zaad_balance: me.balance?.edahab_balance! - +data.amount
             }
         });
 
