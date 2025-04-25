@@ -12,7 +12,7 @@ export interface Bill {
     expiration_month:     number;
     expiration_year:      number;
     security_code:        number;
-    payment_amount:       string;
+    amount:               string;
     is_payed:             boolean;
     user_id:              string;
     payed_At:             Date;

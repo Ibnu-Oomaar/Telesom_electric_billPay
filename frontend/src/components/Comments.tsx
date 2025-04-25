@@ -67,6 +67,7 @@ function Comments() {
     useEffect(() => {
         if(create_comment_state.data.isSuccess) {
             dispatch(list_comment_Fn(more));
+            formik.resetForm();
         }
     }, [create_comment_state]);
 

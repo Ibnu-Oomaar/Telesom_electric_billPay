@@ -37,6 +37,7 @@ function Forgot_password() {
         }
         if(forgotPasswordState.data.isSuccess) {
             toast.success(forgotPasswordState.data.Message);
+            formik.resetForm();
             navigate("/auth/verify_code");
         }
     }, [forgotPasswordState])

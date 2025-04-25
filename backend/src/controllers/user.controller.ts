@@ -88,7 +88,13 @@ export const login_user = async (req: Request, res: Response) => {
                 email: data.email.toLowerCase()
             },
             include: {
-                balance: true
+                balance: {
+                    select: {
+                        credit_balance: true,
+                        zaad_balance: true,
+                        edahab_balance: true
+                    }
+                }
             }
         });
 

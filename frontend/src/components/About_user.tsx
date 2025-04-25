@@ -161,7 +161,7 @@ function About_user() {
       {SHEET_SIDES.map((side) => 
         <Sheet key={side}>
         <SheetTrigger><div className="logo" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
-          {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover" src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[3rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[3rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
+          {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover" src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
       </div></SheetTrigger>
           <SheetContent side={side}>
             <SheetHeader>

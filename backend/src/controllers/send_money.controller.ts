@@ -43,7 +43,7 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
 
         const user = await prisma.users.findFirst({
             where: {
-                id: data.id
+                phone_number: data.phone_number
             },
             include: {
                 balance: {
@@ -65,7 +65,7 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
 
         await prisma.balance.update({
             where: {
-                id: user.id
+                user_id: user.id
             },
             data: {
                 zaad_balance: user.balance?.zaad_balance! + +data.amount
@@ -84,7 +84,7 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
         res.status(201).json({
             isSuccess: true,
             Message: "Your money send successfully",
-            userBalance: `$${user.balance}`
+            userBalance: `$${user.balance?.zaad_balance}`
         });
         
     } catch (error) {
@@ -134,7 +134,7 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
 
         const user = await prisma.users.findFirst({
             where: {
-                id: data.id
+                phone_number: data.phone_number
             },
             include: {
                 balance: {
@@ -156,7 +156,7 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
 
         await prisma.balance.update({
             where: {
-                id: user.id
+                user_id: user.id
             },
             data: {
                 zaad_balance: user.balance?.edahab_balance! + +data.amount
@@ -175,7 +175,7 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
         res.status(201).json({
             isSuccess: true,
             Message: "Your money send successfully",
-            userBalance: `$${user.balance}`
+            userBalance: `$${user.balance?.edahab_balance}`
         });
         
     } catch (error) {

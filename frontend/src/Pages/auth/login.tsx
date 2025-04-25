@@ -45,6 +45,7 @@ function Login() {
   useEffect(() => {
        if(loginState.data.isSuccess) {
           toast.success(loginState.data.Message);
+          formik.resetForm();
           navigate("/")
        }
        if(loginState.error) {

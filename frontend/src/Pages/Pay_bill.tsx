@@ -67,6 +67,7 @@ function PayBill() {
     }
     if(payBillState.data.isSuccess) {
       toast.success(payBillState.data.Message)
+      formik.resetForm();
     }
   }, [payBillState]);
   

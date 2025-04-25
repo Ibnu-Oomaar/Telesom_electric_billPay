@@ -64,7 +64,6 @@ export const pay_bill_by_credit = async (req: authrequest, res: Response) => {
             }
         });
 
-        const currentBalance = user.balance?.credit_balance ?? 0;
         const balance = await prisma.balance.findUnique({
             where: {
               user_id: req.user_id
@@ -85,7 +84,7 @@ export const pay_bill_by_credit = async (req: authrequest, res: Response) => {
                 user_id: req.user_id
             },
             data: {
-                credit_balance: currentBalance - parseFloat(data.amount)
+                credit_balance: user.balance?.credit_balance! - parseFloat(data.amount)
             }
         });
 

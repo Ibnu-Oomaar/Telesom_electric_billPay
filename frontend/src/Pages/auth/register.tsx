@@ -109,6 +109,7 @@ function Register() {
     useEffect(() => {
         if(registerState.data.isSuccess) {
             toast.success(registerState.data.Message);
+            formik.resetForm();
         }
         if(registerState.error) {
             toast.error(registerState.error);

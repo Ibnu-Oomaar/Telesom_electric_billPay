@@ -55,6 +55,7 @@ function ResetPassword() {
         }
         if(resetPasswordState.data.isSuccess) {
           toast.success(resetPasswordState.data.Message);
+          formik.resetForm();
           localStorage.removeItem("verify");
           navigate("/auth/sign_in");
         }

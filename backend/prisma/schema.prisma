@@ -17,7 +17,7 @@ model Users {
   first_name String
   last_name String
   state String
-  phone_number String
+  phone_number String @unique
   email String @unique
   password String
   profile String?

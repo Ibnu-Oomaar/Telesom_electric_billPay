@@ -44,6 +44,7 @@ function VerifyCode() {
     }
     if(verifyCodeState.data.isSuccess) {
       toast.success(verifyCodeState.data.Message);
+      formik.resetForm();
     }
   }, [verifyCodeState])
 
