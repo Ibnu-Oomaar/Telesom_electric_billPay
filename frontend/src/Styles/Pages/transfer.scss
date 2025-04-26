@@ -1,0 +1,44 @@
+.send_money {
+    width: 100%;
+    border-radius: 20px;
+    padding: 2rem;
+    display: grid;
+    gap: 1rem;
+    header {
+        width: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 30rem;
+        padding: 10px 20px;
+        button {
+            border-radius: 30rem;
+            background: transparent;
+            color: black;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: none;
+            & {
+                position: relative;
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 0;
+                    height: 5px;
+                    background: #000;
+                    border-radius: 30rem;
+                    bottom: -2px;
+                    transition: 0.5s;
+                }
+                &.line::before {
+                    width: 100%;
+                }
+            }
+        }
+    }
+    .transfer_content {
+        border-radius: 20px;
+        padding: 1rem;
+        overflow: hidden;
+    }
+}

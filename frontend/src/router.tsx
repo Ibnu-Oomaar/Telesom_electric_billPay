@@ -13,10 +13,13 @@ import Forgot_password from "./Pages/Forgot_password";
 import VerifyCode from "./Pages/Verify_code";
 import ResetPassword from "./Pages/Reset_password";
 import Dashboard_user_detail from "./Pages/Dashboard_user_detail";
-import Send_money from "./Pages/Send_money";
 import Contact from "./components/Contact";
 import Services from "./Pages/Services";
 import About from "./Pages/About";
+import Zaad from "./Pages/Zaad";
+import Transfer from "./Pages/transfer";
+import Edahab from "./Pages/edahab";
+import Credit from "./Pages/Credit";
 
 const router = createBrowserRouter([
     {
@@ -66,8 +69,22 @@ const router = createBrowserRouter([
                 element: <Learn />
             },
             {
-                path: "send_money",
-                element: <Send_money />
+                path: "transfer",
+                element: <Transfer />,
+                children: [
+                    {
+                        index: true,
+                        element: <Zaad />
+                    },
+                    {
+                        path: "edahab",
+                        element: <Edahab />
+                    },
+                    {
+                        path: "credit",
+                        element: <Credit />
+                    }
+                ]
             }
         ]
     },

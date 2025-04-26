@@ -55,9 +55,20 @@
                 border-radius: 30rem;
                 transition: 0.1s;
                 overflow: hidden;
-                &.active {
-                    background: #fff;
-                    color: #000;
+                & {
+                    position: relative;
+                    &::before {
+                        content: '';
+                        position: absolute;
+                        width: 0;
+                        height: 100%;
+                        background: #fff;
+                        transition: 0.5s;
+                        z-index: -1;
+                    }
+                    &.active::before {
+                        width: 100%;
+                    }
                 }
                 .component {
                     position: relative;
