@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import * as yup from "yup"
 import { useFormik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
-import { pay_bill_fn } from "@/redux/slice/pay_biil.slice";
+import { pay_bill_fn } from "@/redux/slice/pay_bill.slice";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useEffect } from "react";
 import { toast } from "sonner";

@@ -12,7 +12,6 @@ function Transfer() {
       <header className="bg-gray-100">
         <button onClick={() => navigate("/dash_board/transfer")} className={`${path === "/dash_board/transfer" ? "line": ""}`}>Zaad</button>
         <button onClick={() => navigate("/dash_board/transfer/edahab")} className={`${path === "/dash_board/transfer/edahab" ? "line": ""}`}>Edahab</button>
-        <button onClick={() => navigate("/dash_board/transfer/credit")} className={`${path === "/dash_board/transfer/credit" ? "line": ""}`}>Cridit</button>
       </header>
       <div className="transfer_content bg-gray-100">
         <Outlet />

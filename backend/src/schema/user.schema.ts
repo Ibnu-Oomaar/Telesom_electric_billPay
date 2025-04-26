@@ -23,6 +23,6 @@ export const role_schema = ([
 
 export const send_money_schema = ([
     body("phone_number").isString().isLength({min: 7, max: 14}).withMessage("phone_number is required! and must be a string and must be between 7 and 14 characters"),
-    body("amount").isString().withMessage("amount is required!"),
+    body("amount").isString().isLength({min: 1, max: 2}).withMessage("amount is required! and you can only send money between $1 --- $99"),
     body("secret_key").isString().isLength({min: 4, max: 4}).withMessage("secret_key is required! and must be 4 characters"),
 ]);

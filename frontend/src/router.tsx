@@ -17,9 +17,8 @@ import Contact from "./components/Contact";
 import Services from "./Pages/Services";
 import About from "./Pages/About";
 import Zaad from "./Pages/Zaad";
-import Transfer from "./Pages/transfer";
-import Edahab from "./Pages/edahab";
-import Credit from "./Pages/Credit";
+import Transfer from "./Pages/Transfer";
+import Edahab from "./Pages/Edahab";
 
 const router = createBrowserRouter([
     {
@@ -79,10 +78,6 @@ const router = createBrowserRouter([
                     {
                         path: "edahab",
                         element: <Edahab />
-                    },
-                    {
-                        path: "credit",
-                        element: <Credit />
                     }
                 ]
             }

@@ -13,7 +13,7 @@ const initialState = {
 export const get_my_edahan_balanceFn = createAsyncThunk("list my edahan balance", async(token: string,{rejectWithValue}) => {
     try {
 
-        const res = await axios.get(`${BASE_API_URL}/users/list-my-edahan-balance`, {
+        const res = await axios.get(`${BASE_API_URL}/users/list-my-edahab-balance`, {
             headers: {
                 Authorization: `Barear ${token}`
             }

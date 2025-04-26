@@ -3,3 +3,23 @@ export interface IList_my_balance_response {
     Message:   string;
     myBalance: string;
 }
+
+export interface ITransfer_money_response {
+    isSuccess: boolean;
+    Message:   string;
+    user:      User;
+}
+
+export interface User {
+    first_name: string;
+    last_name:  string;
+    profile:    string;
+    role:       string;
+}
+
+export interface ITransfer_money_body {
+    phone_number: string;
+    amount: string;
+    secret_key: string;
+    token: string;
+}

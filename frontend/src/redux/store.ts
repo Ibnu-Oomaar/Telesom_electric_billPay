@@ -14,10 +14,12 @@ import { forgot_password_slice } from './slice/forgot_password.slice'
 import { verify_code_slice } from './slice/verify_code.slice'
 import { reset_password_slice } from './slice/reset_password.slice'
 import { get_all_my_bill_slice } from './slice/my_bills.slice'
-import { pay_bill_slice } from './slice/pay_biil.slice'
+import { pay_bill_slice } from './slice/pay_bill.slice'
 import { get_my_credit_balance_slice } from './slice/get_my_credit_balance.slice'
 import { get_my_zaad_balance_slice } from './slice/get_my_zaad_balance.slice'
 import { get_my_edahan_balance_slice } from './slice/get_my_edahab_balance.slice'
+import { transfer_by_zaad_slice } from './slice/transfer_by_zaad.slice'
+import { transfer_by_edahab_slice } from './slice/transfer_by_edahab.slice'
 
 export const store = configureStore({
   reducer: {
@@ -39,7 +41,9 @@ export const store = configureStore({
     get_all_my_bill_slice: get_all_my_bill_slice.reducer,
     get_my_credit_balance_slice: get_my_credit_balance_slice.reducer,
     get_my_zaad_balance_slice: get_my_zaad_balance_slice.reducer,
-    get_my_edahan_balance_slice: get_my_edahan_balance_slice.reducer
+    get_my_edahan_balance_slice: get_my_edahan_balance_slice.reducer,
+    transfer_by_zaad_slice: transfer_by_zaad_slice.reducer,
+    transfer_by_edahab_slice: transfer_by_edahab_slice.reducer
   },
 })
 
