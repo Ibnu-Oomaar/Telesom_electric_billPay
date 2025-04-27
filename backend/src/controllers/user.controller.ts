@@ -23,7 +23,7 @@ export const register_user = async (req: Request, res: Response) => {
 
         const find_user = await prisma.users.findUnique({
             where: {
-                email: data.email
+                email: data.email.toLowerCase()
             }
         });
 
@@ -137,7 +137,7 @@ export const login_user = async (req: Request, res: Response) => {
     }
 }
 
-export const get_all_users = async (req: authrequest, res: Response) => {
+export const get_user_by_email = async (req: authrequest, res: Response) => {
     try {
 
         const email = req.params.email;
@@ -223,7 +223,7 @@ export const update_role = async (req: authrequest, res: Response) => {
 
         await prisma.users.update({
             where: {
-                email: data.email
+                email: data.email.toLowerCase()
             },
             data: {
                 role: data.role

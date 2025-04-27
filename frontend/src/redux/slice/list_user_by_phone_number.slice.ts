@@ -10,10 +10,10 @@ const initialState = {
     error: ""
 }
 
-export const get_all_users_Fn = createAsyncThunk("list users", async(data: {email: string, token: string},{rejectWithValue}) => {
+export const list_user_by_phoneNumberFn = createAsyncThunk("list users", async(data: {phone_number: string, token: string},{rejectWithValue}) => {
     try {
 
-        const res = await axios.get(`${BASE_API_URL}/users/list/${data.email}`, {
+        const res = await axios.get(`${BASE_API_URL}/users/list-by-phoneNumber/${data.phone_number}`, {
             headers: {
                 Authorization: `Brear ${data.token}`
             }
@@ -29,22 +29,22 @@ export const get_all_users_Fn = createAsyncThunk("list users", async(data: {emai
     }
 });
 
-export const get_all_users_Slice = createSlice({
+export const list_user_by_phoneNumber_Slice = createSlice({
     name: "list users",
     initialState,
     reducers: {},
     extraReducers(builder) {
-        builder.addCase(get_all_users_Fn.pending, (state) => {
+        builder.addCase(list_user_by_phoneNumberFn.pending, (state) => {
             state.loading = true;
             state.data = {} as IList_all_users_response;
             state.error = "";
         });
-        builder.addCase(get_all_users_Fn.fulfilled, (state, action) => {
+        builder.addCase(list_user_by_phoneNumberFn.fulfilled, (state, action) => {
             state.loading = false;
             state.data = action.payload as IList_all_users_response;
             state.error = "";
         });
-        builder.addCase(get_all_users_Fn.rejected, (state, action) => {
+        builder.addCase(list_user_by_phoneNumberFn.rejected, (state, action) => {
             state.loading = false;
             state.data = {} as IList_all_users_response;
             state.error = action.payload as string;

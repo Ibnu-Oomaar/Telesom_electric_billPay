@@ -12,7 +12,7 @@ export const forgot_password = async (req: Request, res: Response) => {
 
         const user = await prisma.users.findUnique({
             where: {
-                email: email
+                email: email.toLowerCase()
             }, 
             select: {
                 id: true,

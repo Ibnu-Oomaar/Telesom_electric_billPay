@@ -1,5 +1,5 @@
 import { FaEye } from "react-icons/fa";
-import "../Styles/Pages/notifications.scss"
+import "../Styles/Pages/awakening.scss"
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -11,7 +11,7 @@ import dayjs from "dayjs";
 
 dayjs.extend(relativeTime);
 
-function Notifications() {
+function Awakening() {
 
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
@@ -27,7 +27,7 @@ function Notifications() {
   }, [dispatch, createAwakeningState.data])
 
   return (
-    <div className="notifications bg-white dark:bg-gray-900">
+    <div className="awakening bg-white dark:bg-gray-900">
       <div className="messages">
         {get_all_awakening_state.data?.content?.map((text) => 
         <div className="one_by_one bg-slate-200 dark:bg-slate-900" key={text.id}>
@@ -49,4 +49,4 @@ function Notifications() {
   )
 }
 
-export default Notifications
+export default Awakening

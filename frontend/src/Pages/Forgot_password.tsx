@@ -24,7 +24,7 @@ function Forgot_password() {
             const data = {
                 email: value.email
             }
-            dispatch(forgot_password_fn(data.email))
+            dispatch(forgot_password_fn(data.email.toLowerCase()))
         },
         validationSchema: yup.object({
             email: yup.string().email().required("email is required!")

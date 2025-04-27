@@ -5,7 +5,7 @@ import Register from "./Pages/auth/register";
 import NotFound from "./Pages/Not_found";
 import Intro from "./Pages/Intro";
 import Dashboard from "./Pages/Dashboard";
-import Notifications from "./Pages/Notifications";
+import Awakening from "./Pages/Awakening";
 import MyBills from "./Pages/MyBills";
 import PayBill from "./Pages/Pay_bill";
 import Learn from "./Pages/Learn";
@@ -53,7 +53,7 @@ const router = createBrowserRouter([
             },
             {
                 path: "notifications",
-                element: <Notifications />
+                element: <Awakening />
             },
             {
                 path: "pay_bill",

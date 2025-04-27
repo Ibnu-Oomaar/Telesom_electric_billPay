@@ -38,7 +38,7 @@ import { Input } from "./ui/input";
 import { useFormik } from "formik";
 import * as yup from "yup"
 import { update_role_Fn } from "@/redux/slice/update_role.slice";
-import { get_all_users_Fn } from "@/redux/slice/list_all_users.slice";
+import { list_user_by_email_Fn } from "@/redux/slice/list_user_by_email.slice";
 import { MdNotificationsActive } from "react-icons/md";
 import { FcInvite } from "react-icons/fc";
 import { Textarea } from "./ui/textarea";
@@ -53,7 +53,7 @@ function About_user() {
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
     const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
-    const getAllUsersState = useSelector((state: RootState) => state.get_all_users_Slice);
+    const getAllUsersState = useSelector((state: RootState) => state.list_user_by_email_Slice);
     const createAwakeningState = useSelector((state: RootState) => state.create_awakening_slice);
     const localImg = localStorage.getItem("profileImg");
     const login = loginState.data?.user
@@ -128,6 +128,13 @@ function About_user() {
     });
 
     useEffect(() => {
+      if(createAwakeningState.data.isSuccess) {
+        toast.success(createAwakeningState.data.Message)
+        Awakening.resetForm();
+      }
+      if(createAwakeningState.error) {
+        toast.error(createAwakeningState.error)
+      }
       if(updateProfileState.data.isSuccess) {
         window.location.reload();
       }
@@ -140,18 +147,12 @@ function About_user() {
       if(updateRoleState.error) {
         toast.error(updateRoleState.error)
       }
-      if(getAllUsersState.data.isSuccess) {
-        toast.success(getAllUsersState.data.Message);
-      }
-      if(getAllUsersState.error) {
-        toast.error(getAllUsersState.error)
-      }
     }, [updateProfileState.data.isSuccess,
       updateRoleState.data.isSuccess,
-      getAllUsersState.data.isSuccess,
+      createAwakeningState.data.isSuccess,
+      createAwakeningState.error,
       updateProfileState.error,
       updateRoleState.error,
-      getAllUsersState.error
     ]);
 
 
@@ -188,7 +189,7 @@ function About_user() {
                   <form className="grid gap-2" onSubmit={formik.handleSubmit}>
                   <div className="flex w-full max-w-sm items-center space-x-2">
                     <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
-                    <Button disabled={getAllUsersState.loading} onClick={() => dispatch(get_all_users_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">{getAllUsersState.loading ? "Loading...": "Invite"}</Button>
+                    <Button disabled={getAllUsersState.loading} onClick={() => dispatch(list_user_by_email_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">{getAllUsersState.loading ? <Spinner />: "Invite"}</Button>
                   </div>
                   <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
                   <Select onValueChange={(value) => formik.setFieldValue("role", value)}>
@@ -232,7 +233,7 @@ function About_user() {
                   <Textarea onBlur={Awakening.handleBlur} onChange={Awakening.handleChange} name="text" value={Awakening.values.text}  placeholder="text" />
                   <p className="text-red-600 font-bold">{Awakening.touched.text && Awakening.errors.text}</p>
                   <Input onBlur={Awakening.handleBlur} onChange={Awakening.handleChange} name="link" value={Awakening.values.link} placeholder="add link (optional)" />
-                  <Button onClick={() => toast.success(createAwakeningState.data.Message)} disabled={createAwakeningState.loading} type="submit">{createAwakeningState.loading ? "Loading...": "Save"}</Button>
+                  <Button disabled={createAwakeningState.loading} type="submit">{createAwakeningState.loading ? "Loading...": "Save"}</Button>
                   </form>
                   </DialogDescription>
                 </DialogHeader>

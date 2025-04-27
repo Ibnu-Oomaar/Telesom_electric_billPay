@@ -4,7 +4,7 @@ import { loginSlice } from './slice/auth/login.slice'
 import { updateProfileSlice } from './slice/profile.slice'
 import { adminsSlice } from './slice/list_all_admins.slice'
 import { update_role_Slice } from './slice/update_role.slice'
-import { get_all_users_Slice } from './slice/list_all_users.slice'
+import { list_user_by_email_Slice } from './slice/list_user_by_email.slice'
 import { create_comment_Slice } from './slice/create_comment.slice'
 import { list_comment_Slice } from './slice/list_comment.slice'
 import { owner_Slice } from './slice/owner.slice'
@@ -20,6 +20,7 @@ import { get_my_zaad_balance_slice } from './slice/get_my_zaad_balance.slice'
 import { get_my_edahan_balance_slice } from './slice/get_my_edahab_balance.slice'
 import { transfer_by_zaad_slice } from './slice/transfer_by_zaad.slice'
 import { transfer_by_edahab_slice } from './slice/transfer_by_edahab.slice'
+import { list_user_by_phoneNumber_Slice } from './slice/list_user_by_phone_number.slice'
 
 export const store = configureStore({
   reducer: {
@@ -28,7 +29,8 @@ export const store = configureStore({
     updateProfileSlice: updateProfileSlice.reducer,
     adminsSlice: adminsSlice.reducer,
     update_role_Slice: update_role_Slice.reducer,
-    get_all_users_Slice: get_all_users_Slice.reducer,
+    list_user_by_email_Slice: list_user_by_email_Slice.reducer,
+    list_user_by_phoneNumber_Slice: list_user_by_phoneNumber_Slice.reducer,
     create_comment_Slice: create_comment_Slice.reducer,
     list_comment_Slice: list_comment_Slice.reducer,
     owner_Slice: owner_Slice.reducer,

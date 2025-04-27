@@ -5,10 +5,18 @@ import { Button } from "@/components/ui/button"
 import { useFormik } from "formik"
 import { useDispatch, useSelector } from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store"
-import { transfer_by_edahabFn } from "@/redux/slice/transfer_by_edahab.slice"
 import { toast } from "sonner"
 import * as yup from "yup"
 import Spinner from "@/components/Spinner"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { list_user_by_phoneNumberFn } from "@/redux/slice/list_user_by_phone_number.slice"
+import { transfer_by_edahabFn } from "@/redux/slice/transfer_by_edahab.slice"
 
 function Edahab() {
 
@@ -16,6 +24,8 @@ function Edahab() {
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const edahabState = useSelector((state: RootState) => state.transfer_by_edahab_slice);
+  const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
+  const user = list_user_by_phone_number.data?.user
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num)
@@ -67,7 +77,28 @@ function Edahab() {
         <form onSubmit={formik.handleSubmit}>
           <div className="find_user">
           <div className="input-box bg-white dark:bg-black">
+            <div className="flex gap-8">
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="phone_number" value={formik.values.phone_number} readOnly />
+            <Dialog>
+              <DialogTrigger><Button disabled={list_user_by_phone_number.loading} onClick={() => dispatch(list_user_by_phoneNumberFn({
+                phone_number: formik.values.phone_number,
+                token: loginState.data.token || registerState.data.token
+              }))} type="button">{list_user_by_phone_number.loading ? <Spinner />: "Search"}</Button></DialogTrigger>
+                <DialogContent>
+                  <DialogHeader>
+                    <DialogDescription className="grid justify-center items-center gap-8">
+                    {user ? <div className="user grid gap-5 text-center">
+                      <div className="profile">
+                        {user?.profile ? <img className="m-auto w-[100px] h-[100px] rounded-full object-cover" src={user.profile} />: user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{user.first_name[0].toUpperCase()}</h2>: null}
+                      </div>
+                      <div className="name text-[1.2rem]">{user?.first_name} {user?.last_name}</div>
+                      <div className="phone_number text-[2rem] font-bold">{user?.phone_number}</div>
+                    </div>: <img src="/404.png" />}
+                    </DialogDescription>
+                  </DialogHeader>
+                </DialogContent>
+            </Dialog>
+            </div>
             <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="amount" value={formik.values.amount} placeholder="Enter money amount" />
             <p className="text-red-500 font-bold">{formik.touched.amount && formik.errors.amount}</p>
@@ -75,12 +106,6 @@ function Edahab() {
             <p className="text-red-500 font-bold">{formik.touched.secret_key && formik.errors.secret_key}</p>
             <Button type="submit">{edahabState.loading ? <Spinner />: "Send"}</Button>
           </div>
-          </div>
-
-          <div className="user">
-            <div className="profile">
-              <img src="" />
-            </div>
           </div>
 
           <div className="number_value bg-white dark:bg-black">

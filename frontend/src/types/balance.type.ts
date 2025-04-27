@@ -13,6 +13,7 @@ export interface ITransfer_money_response {
 export interface User {
     first_name: string;
     last_name:  string;
+    phone_number: string;
     profile:    string;
     role:       string;
 }

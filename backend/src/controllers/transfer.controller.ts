@@ -4,6 +4,51 @@ import { Response } from "express";
 import { ISend_money_payload } from "../types/transfer.type";
 const prisma = new PrismaClient();
 
+export const get_user_by_phone_number = async (req: authrequest, res: Response) => {
+    try {
+
+        const phone_number = req.params.phone_number;
+
+        if(!phone_number) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "Phone_number is required!"
+            });
+
+            return;
+        }
+
+        const user = await prisma.users.findUnique({
+            where: {
+                phone_number: phone_number
+            }
+        });
+        
+        if(!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
+        const {password, ...rest} = user;
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "User getSuccessfully",
+            user: rest
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
 
 export const send_money_by_zaad = async (req: authrequest, res: Response) => {
     try {
@@ -25,7 +70,7 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
             return;
         }
 
-        const user = await prisma.users.findFirst({
+        const user = await prisma.users.findUnique({
             where: {
                 phone_number: data.phone_number
             }
@@ -64,7 +109,7 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
             }
         });
 
-        const {password, last_login, state, email, id, phone_number, ...rest} = user;
+        const {password, last_login, state, email, id, ...rest} = user;
 
         res.status(201).json({
             isSuccess: true,
@@ -101,7 +146,7 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
             return;
         }
 
-        const user = await prisma.users.findFirst({
+        const user = await prisma.users.findUnique({
             where: {
                 phone_number: data.phone_number
             }
@@ -140,7 +185,7 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
             }
         });
 
-        const {password, last_login, state, email, id, phone_number, ...rest} = user;
+        const {password, last_login, state, email, id, ...rest} = user;
 
         res.status(201).json({
             isSuccess: true,

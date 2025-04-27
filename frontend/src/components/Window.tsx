@@ -25,7 +25,7 @@ function Window() {
   const messages = get_all_awakening_state.data?.content;
   const lastMessageFull = messages?.[messages.length - 1]?.message || "No notifications";
   const firstLineOfLastMessage = lastMessageFull.split(/[.\n]/)[0];
-  const shortLine = firstLineOfLastMessage.length > 30 ? firstLineOfLastMessage.slice(0,30) + "...": null;
+  const shortLine = firstLineOfLastMessage.length > 28 ? firstLineOfLastMessage.slice(0,28) + "...": null;
   const lastDate = messages?.[messages.length -1]?.created_At;
 
   const location = useLocation();
