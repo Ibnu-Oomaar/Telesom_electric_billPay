@@ -70,6 +70,7 @@ function Edahab() {
         <form onSubmit={formik.handleSubmit}>
           <div className="find_user">
           <div className="input-box bg-white dark:bg-black">
+            Phone number
             <div className="flex gap-8">
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="phone_number" value={formik.values.phone_number} readOnly />
             <Button disabled={list_user_by_phone_number.loading} onClick={() => {
@@ -90,10 +91,16 @@ function Edahab() {
                       <div className="name text-[1.2rem]">{user?.first_name} {user?.last_name}</div>
                       <div className="phone_number text-[2rem] font-bold">{user?.phone_number}</div>
                     </div>: null}
+            <div className="input-box">
+            Amount
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="amount" value={formik.values.amount} placeholder="Enter money amount" />
             <p className="text-red-500 font-bold">{formik.touched.amount && formik.errors.amount}</p>
+            </div>
+            <div className="input-box">
+              Secret key
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />
             <p className="text-red-500 font-bold">{formik.touched.secret_key && formik.errors.secret_key}</p>
+            </div>
             <Button type="submit">{edahabState.loading ? <Spinner />: "Send"}</Button>
           </div>
           </div>

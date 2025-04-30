@@ -24,11 +24,9 @@ import {
 
 dayjs.extend(relativeTime)
 
-// 1. Fetch bill data from Redux
 const useChartData = () => {
   const bills = useSelector((state: RootState) => state.get_all_my_bill_slice.data?.bill || [])
 
-  // 2. Prepare data for the chart
   const defaultChartData = [
     { month: "January", payment: 10, },
     { month: "February", payment: 35 },
@@ -44,16 +42,19 @@ const useChartData = () => {
     { month: "December", payment: 15 },
   ]
   
-  // Inside the component or hook:
   const chartData =
-    bills.length > 0
-      ? bills.map((bill) => ({
-          month: dayjs(bill.payed_At).fromNow(),
+  bills.length > 0
+    ? bills
+        .map((bill) => ({
+          monthNumber: dayjs(bill.payed_At).month(),
+          month: dayjs(bill.payed_At).format("MMMM"),
           payment: Number(bill.amount),
         }))
-      : defaultChartData
+        .sort((a, b) => a.monthNumber - b.monthNumber)
+        .map(({ month, payment }) => ({ month, payment })) 
+    : defaultChartData
 
-  // 3. Extract the month with the highest payment
+
   const highestMonth = chartData.reduce(
     (max, current) => (current.payment > max.payment ? current : max),
     { month: "", payment: 0 }

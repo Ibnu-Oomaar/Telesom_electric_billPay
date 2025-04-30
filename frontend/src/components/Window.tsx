@@ -78,14 +78,14 @@ function Window() {
           
           <div onClick={() => navigate("/dash_board/transfer")} className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${currentPath.startsWith("/dash_board/transfer") ? "active": ""}`}>
           <div className="component bg-white dark:bg-slate-800">
-            <Button><MdOutlineAttachMoney className="text-green-400" /></Button>
+            <Button><MdOutlineAttachMoney /></Button>
           </div>
           <h2>Send money</h2>
           </div>
           
           <div onClick={() => navigate("/dash_board/electric_power_protection")} className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${currentPath === "/dash_board/electric_power_protection" ? "active": ""}`}>
           <div className="component bg-white dark:bg-slate-800">
-            <Button><MdElectricBolt className="text-yellow-300 dark:text-yellow-600" /></Button>
+            <Button><MdElectricBolt /></Button>
           </div>
           <h2>Learn more</h2>
           </div>
