@@ -108,10 +108,10 @@ function Zaad() {
           <div className="number_value bg-white dark:bg-black">
             <div className="center_form">
             {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((num) => (
-            <Button key={num} type="button" onClick={() => handleAddNumber(num)}>{num}</Button>
+            <Button key={num} type="button" className="font-[900]" onClick={() => handleAddNumber(num)}>{num}</Button>
             ))}
             <Button type="button" onClick={handleDeleteLast}>back</Button>
-            <Button type="button" onClick={() => handleAddNumber("0")}>0</Button>
+            <Button type="button" className="font-[900]" onClick={() => handleAddNumber("0")}>0</Button>
             <Button type="button" onClick={handleClearAll}>clear</Button>
             </div>
           </div>
