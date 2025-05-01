@@ -1,4 +1,4 @@
-import "../Styles/Pages/services.scss"
+import "../Styles/Pages/services.scss";
 
 function Services() {
   return (
@@ -33,6 +33,9 @@ function Services() {
           </li>
           <li>
             <strong>Full Payment History:</strong> All transactions are recorded and viewable at any time.
+          </li>
+          <li>
+            <strong>Money Transfer Services:</strong> Easily transfer money via Zaad and Edahab to other users or service providers.
           </li>
         </ul>
       </section>
