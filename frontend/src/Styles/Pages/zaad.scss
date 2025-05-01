@@ -40,3 +40,13 @@
         }
     }
 }
+
+@media (max-width: 900px) {
+    .zaad {
+        .zaad_form {
+            form {
+                padding: 0;
+            }
+        }
+    }
+}

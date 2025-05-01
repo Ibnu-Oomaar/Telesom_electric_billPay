@@ -97,7 +97,9 @@
 
 @media (max-width: 900px) {
     .learn {
-        display: grid;
+        .flex {
+            display: grid;
+        }
         .right_page {
             width: 100%;
             height: 50vh;
