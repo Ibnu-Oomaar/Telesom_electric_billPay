@@ -79,14 +79,18 @@
             .direction {
                 display: flex;
                 flex-direction: column;
-                button {
-                    background: transparent;
-                    box-shadow: none;
-                    height: 50px;
-                    margin-bottom: 2rem;
-                    font-size: 1.2rem;
-                    &:hover {
-                        text-decoration: underline;
+                .btn {
+                    display: flex;
+                    justify-content: center;
+                    button {
+                        background: transparent;
+                        box-shadow: none;
+                        height: 50px;
+                        margin-bottom: 2rem;
+                        font-size: 1.2rem;
+                        &:hover {
+                            text-decoration: underline;
+                        }
                     }
                 }
                 .up_down {
@@ -130,6 +134,11 @@
                                     font-size: 0.9rem;
                                     user-select: none;
                                 }
+                            }
+                            .contentAndDelete {
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
                             }
                             h2 {
                                 font-size: 1.3rem;
@@ -178,8 +187,20 @@
                     margin: auto;
                     .name {
                         display: flex;
+                        justify-content: center;
+                        align-items: center;
                         margin: auto;
                         gap: 0.3rem;
+                        .role {
+                            position: relative;
+                            bottom: 0.5rem;
+                            width: 1rem;
+                            height: 1rem;
+                            background: #4fd0ed;
+                            border-radius: 30rem;
+                            color: #fff;
+                            margin: 0 1rem 0 0.3rem;
+                        }
                     }
                 }
                 button {

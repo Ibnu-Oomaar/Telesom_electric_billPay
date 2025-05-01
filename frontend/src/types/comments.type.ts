@@ -29,3 +29,8 @@ export interface User {
     role:       string;
     profile: string | null;
 }
+
+export interface IDelete_comments_response {
+    isSuccess: boolean;
+    Message:   string;
+}

@@ -16,6 +16,8 @@ import { owner_Fn } from "@/redux/slice/owner.slice";
 import { FaArrowDownLong } from "react-icons/fa6";
 import { FaCirclePlus } from "react-icons/fa6";
 import { BsChatLeftDots } from "react-icons/bs";
+import { MdDelete } from "react-icons/md";
+import { delete_my_commentFn } from "@/redux/slice/delete_comment.slice";
 
 dayjs.extend(relativeTime);
 
@@ -28,6 +30,7 @@ function Comments() {
     const list_comment_state = useSelector((state: RootState) => state.list_comment_Slice);
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
+    const deleteCommentState = useSelector((state: RootState) => state.delete_comment_slice);
     const owner = useSelector((state: RootState) => state.owner_Slice);
     const localImg = localStorage.getItem("profileImg");
     const [follow, setFollow] = useState(false);
@@ -65,11 +68,11 @@ function Comments() {
     });
 
     useEffect(() => {
-        if(create_comment_state.data.isSuccess) {
+        if(create_comment_state.data.isSuccess || deleteCommentState.data.isSuccess) {
             dispatch(list_comment_Fn(more));
             formik.resetForm();
         }
-    }, [create_comment_state]);
+    }, [create_comment_state, deleteCommentState]);
 
     useEffect(() => {
     dispatch(list_comment_Fn(more));
@@ -125,12 +128,18 @@ function Comments() {
                             {text.user?.role === "ADMIN" ? <div className="role"><TiTick /></div>: null}
                             <h3>{dayjs(text.created_At).fromNow(true)} ago</h3>
                             </div>
+                            <div className="contentAndDelete">
                             <h2>{text.text}</h2>
+                            {text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <MdDelete onClick={() => dispatch(delete_my_commentFn({
+                                ID: text.id,
+                                token: loginState.data.token || registerState.data.token
+                            }))} className="text-[1.2rem] text-red-500 cursor-pointer" />: null}
+                            </div>
                         </div>
                     </div>
                 ))}
                 </div>
-                {more > list_comment_state.data?.comment?.length ? <Button onClick={() => window.location.reload()} className="text-red-500 dark:text-red-500">less more</Button>: <Button onClick={handleMoreComment} className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button>}
+                {more > list_comment_state.data?.comment?.length ? <div className="btn"><Button onClick={() => window.location.reload()} className="text-red-500 dark:text-red-500">less more</Button></div>: <div className="btn"><Button onClick={handleMoreComment} className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button></div>}
             </div>: <h2>Be the first 😍</h2>}
         </div>
         <div className="right_side">
@@ -143,6 +152,7 @@ function Comments() {
                     <div className="name">
                     <h2>{owner.data?.Owner?.first_name}</h2>
                     <h2>{owner.data?.Owner?.last_name}</h2>
+                    {owner.data?.Owner?.role === "ADMIN" ? <div className="role"><TiTick /></div>: null}
                     </div>
                     <h2>{owner.data?.Owner?.email}</h2>
                 </div>

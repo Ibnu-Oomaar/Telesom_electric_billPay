@@ -21,6 +21,7 @@ import { get_my_edahan_balance_slice } from './slice/get_my_edahab_balance.slice
 import { transfer_by_zaad_slice } from './slice/transfer_by_zaad.slice'
 import { transfer_by_edahab_slice } from './slice/transfer_by_edahab.slice'
 import { list_user_by_phoneNumber_Slice } from './slice/list_user_by_phone_number.slice'
+import { delete_comment_slice } from './slice/delete_comment.slice'
 
 export const store = configureStore({
   reducer: {
@@ -32,6 +33,7 @@ export const store = configureStore({
     list_user_by_email_Slice: list_user_by_email_Slice.reducer,
     list_user_by_phoneNumber_Slice: list_user_by_phoneNumber_Slice.reducer,
     create_comment_Slice: create_comment_Slice.reducer,
+    delete_comment_slice: delete_comment_slice.reducer,
     list_comment_Slice: list_comment_Slice.reducer,
     owner_Slice: owner_Slice.reducer,
     get_all_awakening_slice: get_all_awakening_slice.reducer,

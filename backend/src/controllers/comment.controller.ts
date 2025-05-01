@@ -89,3 +89,28 @@ export const get_all_comments  = async (req: Request, res: Response) => {
     }
 }
 
+
+export const delete_my_comment = async (req: authrequest, res: Response) => {
+    try {
+
+        const ID = req.params.id
+
+        await prisma.comments.delete({
+            where: {
+                id: ID
+            }
+        });
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "Comment delete sucessfully"
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
