@@ -40,8 +40,10 @@ import { update_role_Fn } from "@/redux/slice/update_role.slice";
 import { list_user_by_email_Fn } from "@/redux/slice/list_user_by_email.slice";
 import { MdNotificationsActive } from "react-icons/md";
 import { FcInvite } from "react-icons/fc";
+import { IoMdSettings } from "react-icons/io";
 import { Textarea } from "./ui/textarea";
 import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
+import { Theme } from "./theme";
   
 
 function About_user() {
@@ -175,7 +177,7 @@ function About_user() {
               </div>
               </div>
             {login?.role === "ADMIN" || register?.role === "ADMIN" ? <Dialog>
-            <DialogTrigger asChild><Button className="w-full rounded-full"><FcInvite />Invite member</Button></DialogTrigger>
+            <DialogTrigger asChild><Button className="rounded-full"><FcInvite />Invite member</Button></DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>
@@ -221,7 +223,7 @@ function About_user() {
               </DialogContent>
             </Dialog>: []}
             <Dialog>
-              <DialogTrigger>{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="w-full rounded-full"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
+              <DialogTrigger className="grid">{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="rounded-full"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Message regarding payment due</DialogTitle>
@@ -236,6 +238,10 @@ function About_user() {
                 </DialogHeader>
               </DialogContent>
             </Dialog>
+          <Button className="rounded-full"><IoMdSettings />Setting</Button>
+          <div className="theme flex justify-center items-center">
+          <Theme />
+          </div>
           <Button className="relative bg-red-600 text-white hover:bg-red-700 h-[45px] mt-8 rounded-full text-[1.2rem] before:w-full before:h-[1.5px] before:bg-gray-400 before:rounded-full before:absolute before:bottom-[4.5rem]" onClick={() =>{ dispatch(logout()), navigate("/"), window.location.reload()}}><HiLogout />Logout</Button>
           </div>
           </PopoverContent>
