@@ -6,12 +6,6 @@ import { Button } from "./ui/button";
 import { logout } from "@/redux/slice/auth/login.slice";
 import { MdEdit } from "react-icons/md";
 import { HiLogout } from "react-icons/hi";
-import {
-    Sheet,
-    SheetContent,
-    SheetHeader,
-    SheetTrigger,
-  } from "@/components/ui/sheet"
   import {
     Dialog,
     DialogContent,
@@ -29,6 +23,11 @@ import {
     SelectTrigger,
     SelectValue,
   } from "@/components/ui/select" 
+  import {
+    Popover,
+    PopoverContent,
+    PopoverTrigger,
+  } from "@/components/ui/popover"
 import axios from "axios";
 import { useEffect, useRef, useState } from "react";
 import Spinner from "./Spinner";
@@ -155,18 +154,16 @@ function About_user() {
       updateRoleState.error,
     ]);
 
-
-    const SHEET_SIDES = ["left"] as const
   return (
     <div className="w-full h-full">
-      {SHEET_SIDES.map((side) => 
-        <Sheet key={side}>
-        <SheetTrigger><div className="logo" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
+        <Popover>
+          <PopoverTrigger>
+          <div className="logo" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
           {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover" src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
-      </div></SheetTrigger>
-          <SheetContent side={side}>
-            <SheetHeader>
-            <div className="grid gap-4">
+      </div>
+          </PopoverTrigger>
+          <PopoverContent>
+          <div className="grid gap-4">
             <div className="grid gap-8">
               <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
               {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
@@ -178,7 +175,7 @@ function About_user() {
               </div>
               </div>
             {login?.role === "ADMIN" || register?.role === "ADMIN" ? <Dialog>
-            <DialogTrigger asChild><Button className="w-full"><FcInvite />Invite member</Button></DialogTrigger>
+            <DialogTrigger asChild><Button className="w-full rounded-full"><FcInvite />Invite member</Button></DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>
@@ -224,7 +221,7 @@ function About_user() {
               </DialogContent>
             </Dialog>: []}
             <Dialog>
-              <DialogTrigger>{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="w-full"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
+              <DialogTrigger>{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="w-full rounded-full"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Message regarding payment due</DialogTitle>
@@ -239,11 +236,11 @@ function About_user() {
                 </DialogHeader>
               </DialogContent>
             </Dialog>
-          <Button className="bg-red-600 text-white hover:bg-red-700 h-[50px] text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/"), window.location.reload()}}><HiLogout />Logout</Button>
+          <Button className="relative bg-red-600 text-white hover:bg-red-700 h-[45px] mt-8 rounded-full text-[1.2rem] before:w-full before:h-[1.5px] before:bg-gray-400 before:rounded-full before:absolute before:bottom-[4.5rem]" onClick={() =>{ dispatch(logout()), navigate("/"), window.location.reload()}}><HiLogout />Logout</Button>
           </div>
-        </SheetHeader>
-      </SheetContent>
-    </Sheet>)}</div>
+          </PopoverContent>
+        </Popover>
+        </div>
   )
 }
 

@@ -139,7 +139,10 @@ function Comments() {
                     </div>
                 ))}
                 </div>
-                {more > list_comment_state.data?.comment?.length ? <div className="btn"><Button onClick={() => window.location.reload()} className="text-red-500 dark:text-red-500">less more</Button></div>: <div className="btn"><Button onClick={handleMoreComment} className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button></div>}
+                {more > list_comment_state.data?.comment?.length ? <div className="btn"><Button onClick={() => {
+                    setMore(5),
+                    dispatch(list_comment_Fn(5))
+                }} className="text-red-500 dark:text-red-500">less more</Button></div>: <div className="btn"><Button onClick={handleMoreComment} className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button></div>}
             </div>: <h2>Be the first 😍</h2>}
         </div>
         <div className="right_side">
