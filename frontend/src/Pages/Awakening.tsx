@@ -37,7 +37,7 @@ function Awakening() {
           <div className="down">
           <Link to={`${text.link}`}>{text.link}</Link>
           <div className="time text-gray-500">
-            <small>{dayjs(text.created_At).fromNow(true)} ago</small>
+            <small>{dayjs(text.created_At).format("MM")}</small>
           </div>
           </div>
         </div>)}

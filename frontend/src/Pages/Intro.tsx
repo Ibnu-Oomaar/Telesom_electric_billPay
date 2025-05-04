@@ -9,6 +9,7 @@ import { useSelector } from "react-redux"
 import { RootState } from "@/redux/store"
 import Goals from "@/components/Goals"
 import Comments from "@/components/Comments"
+import {motion} from "framer-motion"
 
 function Intro() {
 
@@ -24,21 +25,25 @@ function Intro() {
 
         <div className="flex">
         <div className="introduction">
+          {<motion.div initial={{opacity: 0, x: -100}}animate={{opacity: 1, x: 0}} exit={{opacity: 0, x: -100}} transition={{duration: 0.5}}>
           <div className="detail">
           <h2>Welcome to
-            <br /> {COMPANY_NAME}</h2>
+          <br /> {COMPANY_NAME}</h2>
+          
             <p>Your trusted platform for easy and secure electricity
             <br /> bill payments. pay your bills online anytime, anywhere,
             <br /> with just a few clicks. say goodbye to long queues and
             <br /> late payments experience hassle free transactions today</p>
             <Button onClick={() => {loginState.data.isSuccess || registerState.data.isSuccess ? navigate("/dash_board"): navigate("/auth/sign_in")}}>Get Pay</Button>
           </div>
+          </motion.div>}
         </div>
-
         <div className="intro_image">
+        {<motion.div initial={{opacity: 0, x: 100}}animate={{opacity: 1, x: 0}} exit={{opacity: 0, x: 100}} transition={{duration: 0.5}}>
           <div className="image">
             <img src="/intro.png" />
           </div>
+        </motion.div>}
         </div>
         </div>
 

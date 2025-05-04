@@ -11,6 +11,7 @@ import relativeTime from "dayjs/plugin/relativeTime"
 import dayjs from "dayjs";
 import { MdElectricBolt } from "react-icons/md";
 import { MdOutlineAttachMoney } from "react-icons/md";
+import {motion} from "framer-motion"
 
 dayjs.extend(relativeTime);
 
@@ -21,7 +22,6 @@ function Window() {
   const alertLastMessage = localStorage.getItem("lastMessage");
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
-  const localImg = localStorage.getItem("profileImg");
   const messages = get_all_awakening_state.data?.content;
   const lastMessageFull = messages?.[messages.length - 1]?.message || "No notifications";
   const firstLineOfLastMessage = lastMessageFull.split(/[.\n]/)[0];
@@ -31,13 +31,59 @@ function Window() {
   const location = useLocation();
   const currentPath = location.pathname;
 
+  const listVariants = {
+    hidden: {},
+    visible: {
+      transition: {
+        staggerChildren: 0.2
+      }
+    }
+  }
+
+  const itemVariants = {
+    hidden: {opacity: 0, x: -20},
+    visible: {opacity: 1, x: 0}
+  }
+
+  const options = [
+    {
+      path: "/dash_board/notifications",
+      icon: <MdNotificationsActive />,
+      title: "Notifications",
+      subtitle: shortLine,
+      hasAlert: !!alertLastMessage,
+      showDate: true,
+    },
+    {
+      path: "/dash_board/pay_bill",
+      icon: <MdOutlineShoppingCart />,
+      title: "Pay Bill",
+    },
+    {
+      path: "/dash_board/my_bills",
+      icon: <IoPerson />,
+      title: "My Bills",
+    },
+    {
+      path: "/dash_board/transfer",
+      icon: <MdOutlineAttachMoney />,
+      title: "Send money",
+      matchPath: (path: string) => path.startsWith("/dash_board/transfer"),
+    },
+    {
+      path: "/dash_board/electric_power_protection",
+      icon: <MdElectricBolt />,
+      title: "Learn more",
+    },
+  ];
+
 
   return (
     <div className="window bg-gray-100 dark:bg-black">
       <div className="position">
-      <div className="about_user">
+      <div className="about_user before:bg-[#bbb] dark:before:bg-gray-600">
         <div className="cover bg-gray-100 dark:bg-black">
-        <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
+        <div className="profile">
         <About_user />
         </div>
         </div>
@@ -49,48 +95,39 @@ function Window() {
 
       <Button className="rounded-full" onClick={() => navigate("/dash_board")}>Dhash board</Button>
 
-        <div className="options">
-         <div onClick={() => {navigate("/dash_board/notifications"), localStorage.removeItem("lastMessage")}} className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${currentPath === "/dash_board/notifications" ? "active": ""}`}>
-         <div className="component bg-white dark:bg-slate-800">
-          {alertLastMessage ? <div className="new"><small></small></div>: null}
-            <Button><MdNotificationsActive /></Button>
-          </div>
-          <div className="last_message">
-          <div className="title">
-          <h2>Notifications</h2>
-          <p className="text-gray-400 select-none"><small>{dayjs(lastDate).fromNow(true)}</small></p>
-          </div>
-          <p><small>{shortLine}</small></p>
-          </div>
-         </div>
-          <div onClick={() => navigate("/dash_board/pay_bill")} className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${currentPath === "/dash_board/pay_bill" ? "active": ""}`}>
-          <div className="component bg-white dark:bg-slate-800">
-            <Button><MdOutlineShoppingCart /></Button>
-          </div>
-          <h2>Pay Bill</h2>
-          </div>
-          <div onClick={() => navigate("/dash_board/my_bills")} className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${currentPath === "/dash_board/my_bills" ? "active": ""}`}>
-          <div className="component bg-white dark:bg-slate-800">
-            <Button><IoPerson /></Button>
-          </div>
-          <h2>My Bills</h2>
-          </div>
-          
-          <div onClick={() => navigate("/dash_board/transfer")} className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${currentPath.startsWith("/dash_board/transfer") ? "active": ""}`}>
-          <div className="component bg-white dark:bg-slate-800">
-            <Button><MdOutlineAttachMoney /></Button>
-          </div>
-          <h2>Send money</h2>
-          </div>
-          
-          <div onClick={() => navigate("/dash_board/electric_power_protection")} className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${currentPath === "/dash_board/electric_power_protection" ? "active": ""}`}>
-          <div className="component bg-white dark:bg-slate-800">
-            <Button><MdElectricBolt /></Button>
-          </div>
-          <h2>Learn more</h2>
-          </div>
-
+      <motion.div variants={listVariants} initial="hidden" animate="visible" className="options">
+        {options.map((opt, idx) => {
+          const isActive = opt.matchPath ? opt.matchPath(currentPath) : currentPath === opt.path;
+          return (
+            <motion.div
+              key={idx}
+              variants={itemVariants}
+              onClick={() => {
+                navigate(opt.path);
+                if (opt.path === "/dash_board/notifications") {
+                  localStorage.removeItem("lastMessage");
+                }}}
+              className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${isActive ? "active" : ""}`}>
+        <div className="component bg-white dark:bg-slate-800">
+          {opt.hasAlert && <div className="new"></div>}
+          <Button>{opt.icon}</Button>
         </div>
+
+        <div className="last_message">
+          <div className="title">
+            <h2>{opt.title}</h2> 
+            {opt.showDate && (
+              <p className="text-gray-400 select-none">
+                <small>{dayjs(lastDate).format("MM")}</small>
+              </p>
+            )}
+          </div>
+          {opt.subtitle && <p><small>{opt.subtitle}</small></p>}
+        </div>
+      </motion.div>
+    );
+  })}
+</motion.div>
       </div>
     </div>
   )

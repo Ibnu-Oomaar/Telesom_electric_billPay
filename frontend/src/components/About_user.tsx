@@ -1,10 +1,10 @@
 import { useNavigate } from "react-router-dom";
-import "../Styles/Components/header.scss"
+import "../Styles/Components/about_user.scss"
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Button } from "./ui/button";
 import { logout } from "@/redux/slice/auth/login.slice";
-import { MdEdit } from "react-icons/md";
+import { BiEdit } from "react-icons/bi";
 import { HiLogout } from "react-icons/hi";
   import {
     Dialog,
@@ -157,11 +157,11 @@ function About_user() {
     ]);
 
   return (
-    <div className="w-full h-full">
+    <div className="about_user">
         <Popover>
           <PopoverTrigger>
           <div className="logo" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
-          {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover" src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
+          {loading ? <Spinner />: localImg ? <img src={localImg} />: login?.profile ? <img src={login.profile} />: register?.profile ? <img src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
       </div>
           </PopoverTrigger>
           <PopoverContent>
@@ -169,7 +169,7 @@ function About_user() {
             <div className="grid gap-8">
               <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
               {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
-              <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center text-white bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><MdEdit /></div>
+              <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center dark:text-white text-black bg-white dark:bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><BiEdit /></div>
               </div>
               <div className="name text-center">
               <div>{login?.first_name ? <h2>{login.first_name}</h2>: register?.first_name ? <h2>{register.first_name}</h2>: null}</div>
@@ -242,7 +242,7 @@ function About_user() {
           <div className="theme flex justify-center items-center">
           <Theme />
           </div>
-          <Button className="relative bg-red-600 text-white hover:bg-red-700 h-[45px] mt-8 rounded-full text-[1.2rem] before:w-full before:h-[1.5px] before:bg-gray-400 before:rounded-full before:absolute before:bottom-[4.5rem]" onClick={() =>{ dispatch(logout()), navigate("/"), window.location.reload()}}><HiLogout />Logout</Button>
+          <Button className="relative bg-red-600 text-white hover:bg-red-700 h-[45px] mt-8 rounded-full text-[1.2rem] before:w-full before:h-[1.5px] before:bg-gray-400 before:rounded-full before:absolute before:bottom-[4.5rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
           </div>
           </PopoverContent>
         </Popover>

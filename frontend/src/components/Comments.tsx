@@ -18,6 +18,17 @@ import { FaCirclePlus } from "react-icons/fa6";
 import { BsChatLeftDots } from "react-icons/bs";
 import { MdDelete } from "react-icons/md";
 import { delete_my_commentFn } from "@/redux/slice/delete_comment.slice";
+import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/components/ui/alert-dialog"  
 
 dayjs.extend(relativeTime);
 
@@ -130,10 +141,24 @@ function Comments() {
                             </div>
                             <div className="contentAndDelete">
                             <h2>{text.text}</h2>
-                            {text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <MdDelete onClick={() => dispatch(delete_my_commentFn({
+                            <AlertDialog>
+                              <AlertDialogTrigger>{text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer" />: null}</AlertDialogTrigger>
+                              <AlertDialogContent>
+                                <AlertDialogHeader>
+                                  <AlertDialogTitle>Delete comment</AlertDialogTitle>
+                                  <AlertDialogDescription>
+                                    Are you absolutely sure to delete your comment?
+                                  </AlertDialogDescription>
+                                </AlertDialogHeader>
+                                <AlertDialogFooter>
+                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                  <AlertDialogAction className="bg-red-500 hover:bg-red-600">{text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <div onClick={() => dispatch(delete_my_commentFn({
                                 ID: text.id,
                                 token: loginState.data.token || registerState.data.token
-                            }))} className="text-[1.2rem] text-red-500 cursor-pointer" />: null}
+                            }))}>Delete</div>: null}</AlertDialogAction>
+                                </AlertDialogFooter>
+                              </AlertDialogContent>
+                            </AlertDialog>
                             </div>
                         </div>
                     </div>
