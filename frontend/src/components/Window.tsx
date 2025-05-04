@@ -2,6 +2,7 @@ import "../Styles/Components/window.scss"
 import { MdOutlineShoppingCart } from "react-icons/md";
 import { IoPerson } from "react-icons/io5";
 import { MdNotificationsActive } from "react-icons/md";
+import { MdSpaceDashboard } from "react-icons/md";
 import { Button } from "./ui/button";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -46,6 +47,11 @@ function Window() {
   }
 
   const options = [
+    {
+      path: "/dash_board",
+      icon: <MdSpaceDashboard />,
+      title: "Dash board"
+    },
     {
       path: "/dash_board/notifications",
       icon: <MdNotificationsActive />,
@@ -92,8 +98,6 @@ function Window() {
           <h2 className="font-bold"><small>{loginState.data?.user?.role === "ADMIN" ? "Member": "Customer"}</small></h2>
         </div>
       </div>
-
-      <Button className="rounded-full" onClick={() => navigate("/dash_board")}>Dhash board</Button>
 
       <motion.div variants={listVariants} initial="hidden" animate="visible" className="options">
         {options.map((opt, idx) => {

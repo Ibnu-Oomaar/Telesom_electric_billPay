@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Button } from "./ui/button";
 import { logout } from "@/redux/slice/auth/login.slice";
-import { BiEdit } from "react-icons/bi";
+import { BiEdit, BiMessageAltMinus } from "react-icons/bi";
 import { HiLogout } from "react-icons/hi";
   import {
     Dialog,
@@ -40,7 +40,7 @@ import { update_role_Fn } from "@/redux/slice/update_role.slice";
 import { list_user_by_email_Fn } from "@/redux/slice/list_user_by_email.slice";
 import { MdNotificationsActive } from "react-icons/md";
 import { FcInvite } from "react-icons/fc";
-import { IoMdSettings } from "react-icons/io";
+import { IoMdContacts, IoMdSettings } from "react-icons/io";
 import { Textarea } from "./ui/textarea";
 import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
 import { Theme } from "./theme";
@@ -177,7 +177,7 @@ function About_user() {
               </div>
               </div>
             {login?.role === "ADMIN" || register?.role === "ADMIN" ? <Dialog>
-            <DialogTrigger asChild><Button className="rounded-full"><FcInvite />Invite member</Button></DialogTrigger>
+            <DialogTrigger asChild><Button className="rounded-full flex justify-start"><FcInvite />Invite member</Button></DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>
@@ -223,7 +223,7 @@ function About_user() {
               </DialogContent>
             </Dialog>: []}
             <Dialog>
-              <DialogTrigger className="grid">{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="rounded-full"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
+              <DialogTrigger className="grid">{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="rounded-full flex justify-start"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
               <DialogContent>
                 <DialogHeader>
                   <DialogTitle>Message regarding payment due</DialogTitle>
@@ -238,11 +238,13 @@ function About_user() {
                 </DialogHeader>
               </DialogContent>
             </Dialog>
-          <Button className="rounded-full"><IoMdSettings />Setting</Button>
+          <Button className="rounded-full flex justify-start"><IoMdSettings />Setting</Button>
+          <Button className="rounded-full flex justify-start"><BiMessageAltMinus />Inbox</Button>
+          <Button className="rounded-full flex justify-start"><IoMdContacts />Contacts</Button>
           <div className="theme flex justify-center items-center">
           <Theme />
           </div>
-          <Button className="relative bg-red-600 text-white hover:bg-red-700 h-[45px] mt-8 rounded-full text-[1.2rem] before:w-full before:h-[1.5px] before:bg-gray-400 before:rounded-full before:absolute before:bottom-[4.5rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
+          <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
           </div>
           </PopoverContent>
         </Popover>
