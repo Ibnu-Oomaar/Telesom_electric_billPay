@@ -19,6 +19,7 @@ import About from "./Pages/About";
 import Zaad from "./Pages/Zaad";
 import Transfer from "./Pages/Transfer";
 import Edahab from "./Pages/Edahab";
+import Settings from "./Pages/settings";
 
 const router = createBrowserRouter([
     {
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
             {
                 path: "/about_us",
                 element: <About />
+            },
+            {
+                path: "/settings",
+                element: <Settings />
             }
         ]
     },

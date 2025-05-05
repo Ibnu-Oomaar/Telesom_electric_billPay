@@ -238,7 +238,7 @@ function About_user() {
                 </DialogHeader>
               </DialogContent>
             </Dialog>
-          <Button className="rounded-full flex justify-start"><IoMdSettings />Setting</Button>
+          <Button onClick={() => navigate("/settings")} className="rounded-full flex justify-start"><IoMdSettings />Setting</Button>
           <Button className="rounded-full flex justify-start"><BiMessageAltMinus />Inbox</Button>
           <Button className="rounded-full flex justify-start"><IoMdContacts />Contacts</Button>
           <div className="theme flex justify-center items-center">
