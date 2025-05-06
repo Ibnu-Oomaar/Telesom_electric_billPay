@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Button } from "./ui/button";
 import { logout } from "@/redux/slice/auth/login.slice";
-import { BiEdit, BiMessageAltMinus } from "react-icons/bi";
+import { BiMessageAltMinus } from "react-icons/bi";
 import { HiLogout } from "react-icons/hi";
   import {
     Dialog,
@@ -28,11 +28,9 @@ import { HiLogout } from "react-icons/hi";
     PopoverContent,
     PopoverTrigger,
   } from "@/components/ui/popover"
-import axios from "axios";
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 import Spinner from "./Spinner";
 import { toast } from "sonner";
-import { updateProfileFn } from "@/redux/slice/profile.slice";
 import { Input } from "./ui/input";
 import { useFormik } from "formik";
 import * as yup from "yup"
@@ -52,41 +50,12 @@ function About_user() {
     const dispatch = useDispatch<AppDispatch>();
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
-    const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
     const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
     const getAllUsersState = useSelector((state: RootState) => state.list_user_by_email_Slice);
     const createAwakeningState = useSelector((state: RootState) => state.create_awakening_slice);
     const localImg = localStorage.getItem("profileImg");
     const login = loginState.data?.user
     const register = registerState.data?.user
-    
-    const [loading, setLoading] = useState(false);
-    const fileInput = useRef<HTMLInputElement>(null);
-    const upload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-        try {
-            const file = e.target.files;
-            if(file && file[0]) {
-                setLoading(true);
-                const data = new FormData();
-                data.append("file", file[0]);
-                data.append("upload_preset", "store for test")
-                data.append("cloud_name", "dux4c1p8b")
-                const res = await axios.post("https://api.cloudinary.com/v1_1/dux4c1p8b/image/upload", data);
-    
-                if(res.data.secure_url) {
-                    setLoading(false);
-                    dispatch(updateProfileFn({
-                      profile: res.data.secure_url,
-                      token: loginState.data.token || registerState.data.token
-                    }));
-                }
-            }
-            
-        } catch (error) {
-            console.log(error);
-            setLoading(false);
-        }
-    }
 
     const formik = useFormik({
       initialValues: {
@@ -136,23 +105,13 @@ function About_user() {
       if(createAwakeningState.error) {
         toast.error(createAwakeningState.error)
       }
-      if(updateProfileState.data.isSuccess) {
-        window.location.reload();
-      }
-      if(updateProfileState.error) {
-        toast.error(updateProfileState.error)
-      }
-      if(updateRoleState.data.isSuccess) {
-        window.location.reload();
-      }
       if(updateRoleState.error) {
         toast.error(updateRoleState.error)
       }
-    }, [updateProfileState.data.isSuccess,
+    }, [
       updateRoleState.data.isSuccess,
       createAwakeningState.data.isSuccess,
       createAwakeningState.error,
-      updateProfileState.error,
       updateRoleState.error,
     ]);
 
@@ -161,15 +120,14 @@ function About_user() {
         <Popover>
           <PopoverTrigger>
           <div className="logo" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
-          {loading ? <Spinner />: localImg ? <img src={localImg} />: login?.profile ? <img src={login.profile} />: register?.profile ? <img src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
+          {localImg ? <img src={localImg} />: login?.profile ? <img src={login.profile} />: register?.profile ? <img src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
       </div>
           </PopoverTrigger>
           <PopoverContent>
           <div className="grid gap-4">
             <div className="grid gap-8">
               <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
-              {loading ? <Spinner />: localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
-              <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center dark:text-white text-black bg-white dark:bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><BiEdit /></div>
+              {localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
               </div>
               <div className="name text-center">
               <div>{login?.first_name ? <h2>{login.first_name}</h2>: register?.first_name ? <h2>{register.first_name}</h2>: null}</div>

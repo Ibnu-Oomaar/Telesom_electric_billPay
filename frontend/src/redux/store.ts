@@ -22,6 +22,7 @@ import { transfer_by_zaad_slice } from './slice/transfer_by_zaad.slice'
 import { transfer_by_edahab_slice } from './slice/transfer_by_edahab.slice'
 import { list_user_by_phoneNumber_Slice } from './slice/list_user_by_phone_number.slice'
 import { delete_comment_slice } from './slice/delete_comment.slice'
+import { update_user_details_slice } from './slice/update_user_details.slice'
 
 export const store = configureStore({
   reducer: {
@@ -30,6 +31,7 @@ export const store = configureStore({
     updateProfileSlice: updateProfileSlice.reducer,
     adminsSlice: adminsSlice.reducer,
     update_role_Slice: update_role_Slice.reducer,
+    update_user_details_slice: update_user_details_slice.reducer,
     list_user_by_email_Slice: list_user_by_email_Slice.reducer,
     list_user_by_phoneNumber_Slice: list_user_by_phoneNumber_Slice.reducer,
     create_comment_Slice: create_comment_Slice.reducer,

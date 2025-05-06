@@ -20,3 +20,11 @@ export interface Role {
     email: string;
     role: ROLE;
 }
+
+export interface IUpdate_user_details_pyload {
+    first_name: string;
+    last_name: string;
+    state: string;
+    phone_number: string;
+    email: string;
+} 

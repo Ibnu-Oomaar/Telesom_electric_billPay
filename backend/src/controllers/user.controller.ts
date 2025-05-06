@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
-import { ILogin_user_pyload, IRegister_user_pyload, Role } from "../types/user.type";
+import { ILogin_user_pyload, IRegister_user_pyload, IUpdate_user_details_pyload, Role } from "../types/user.type";
 const prisma = new PrismaClient();
 import argon2 from "argon2"
 import { generate_token } from "../helpers/jwt";
@@ -136,6 +136,39 @@ export const login_user = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const update_user_details = async (req: authrequest, res: Response) => {
+    try {
+
+        const data: IUpdate_user_details_pyload = req.body;
+
+        const update = await prisma.users.update({
+            where: {
+                id: req.user_id
+            },
+            data: {
+                first_name: data.first_name,
+                last_name: data.last_name,
+                state: data.state,
+                phone_number: data.phone_number,
+                email: data.email
+            }
+        });
+
+        res.status(201).json({
+            isSuccess: true,
+            Message: "Your detail update successfully",
+            user: update
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+} 
 
 export const get_user_by_email = async (req: authrequest, res: Response) => {
     try {

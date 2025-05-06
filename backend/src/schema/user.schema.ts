@@ -21,6 +21,14 @@ export const role_schema = ([
     body("role").isString().withMessage("role is required!"),
 ]);
 
+export const detail_schema = ([
+    body("first_name").isString().isLength({min: 4, max: 14}).withMessage("first_name is required and must be a string also must be between 4 and 14 characters."),
+    body("last_name").isString().isLength({min: 4, max: 14}).withMessage("last_name is required and must be a string also must be between 4 and 14 characters."),
+    body("state").isString().isLength({min: 4, max: 9}).withMessage("state is required and must me string and must be between 4 and 9 characters."),
+    body("phone_number").isString().isLength({min: 7, max: 14}).withMessage("phone_number is required and must be a string and must be between 7 and 14 characters"),
+    body("email").isEmail().withMessage("email is required!"),
+]);
+
 export const send_money_schema = ([
     body("phone_number").isString().isLength({min: 7, max: 14}).withMessage("phone_number is required! and must be a string and must be between 7 and 14 characters"),
     body("amount").isString().isLength({min: 1, max: 2}).withMessage("amount is required! and you can only send money between $1 --- $99"),

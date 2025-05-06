@@ -1,15 +1,116 @@
 import { MdOutlineLocationOn, MdOutlineMailOutline } from "react-icons/md";
 import "../Styles/Pages/settings.scss"
-import { FiPhone } from "react-icons/fi";
+import { FiEdit, FiPhone } from "react-icons/fi";
 import { FaCity } from "react-icons/fa6";
-import { useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
+import { Button } from "@/components/ui/button";
+import { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import { updateProfileFn } from "@/redux/slice/profile.slice";
+import Spinner from "@/components/Spinner";
+import { toast } from "sonner";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { useFormik } from "formik";
+import * as yup from "yup"
+import { TbBuildingEstate } from "react-icons/tb";
+import { update_user_details_fn } from "@/redux/slice/update_user_details.slice";
+
 
 function Settings() {
 
+  const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
+  const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
+  const updateUserDetailState = useSelector((state: RootState) => state.update_user_details_slice);
   const localImg = localStorage.getItem("profileImg");
+  const user_details = localStorage.getItem("update_user_details");
+  const details = user_details ? JSON.parse(user_details) : { user: {} };
+
+
+  const [formEdit, setFormEdit] = useState(false);
+  const handdleShow = () => {
+    setFormEdit((prev) => !prev);
+  }
+  const [loading, setLoading] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const upload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+      try {
+          const file = e.target.files;
+          if(file && file[0]) {
+              setLoading(true);
+              const data = new FormData();
+              data.append("file", file[0]);
+              data.append("upload_preset", "store for test")
+              data.append("cloud_name", "dux4c1p8b")
+              const res = await axios.post("https://api.cloudinary.com/v1_1/dux4c1p8b/image/upload", data);
+  
+              if(res.data.secure_url) {
+                  setLoading(false);
+                  dispatch(updateProfileFn({
+                    profile: res.data.secure_url,
+                    token: loginState.data.token || registerState.data.token
+                  }));
+              }
+          }
+          
+      } catch (error) {
+          console.log(error);
+          setLoading(false);
+      }
+  }
+
+  const formik = useFormik({
+          initialValues: {
+              first_name: "",
+              last_name: "",
+              state: "",
+              phone_number: "",
+              email: "",
+              token: loginState.data.token || registerState.data.token
+          },
+          onSubmit(values) {
+              const data = {
+                  first_name: values.first_name,
+                  last_name: values.last_name,
+                  state: values.state,
+                  phone_number: values.phone_number,
+                  email: values.email,
+                  token: values.token
+              }
+              dispatch(update_user_details_fn(data))
+              setFormEdit(false);
+          },
+          validationSchema: yup.object({
+              first_name: yup.string().min(4, "First name must be at least 4 characters").required("First name is required"),
+              last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last name is required"),
+              state: yup.string().required("State is required"),
+              phone_number: yup.string().required("phone number is required and must be a number"),
+              email: yup.string().email("Please enter a valid email").required("Email is required")
+          }),
+      });
+
+  useEffect(() => {
+    if(updateProfileState.error) {
+      toast.error(updateProfileState.error)
+    }
+    if(updateUserDetailState.error) {
+      toast.error(updateUserDetailState.error)
+    }
+    if(updateUserDetailState.data.isSuccess) {
+      formik.resetForm();
+    }
+  }, [updateProfileState, updateUserDetailState])
 
   return (
     <div className="settings">
@@ -17,7 +118,8 @@ function Settings() {
         <div className="container">
           <div className="user">
             <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
-              {localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{loginState.data?.user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[5rem] font-bold border-none">{loginState.data?.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[5rem] font-bold border-none">{registerState.data?.user.first_name[0].toUpperCase()}</h2>: null}</div>}
+              {loading ? <Spinner />: localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{loginState.data?.user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[5rem] font-bold border-none">{loginState.data?.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[5rem] font-bold border-none">{registerState.data?.user.first_name[0].toUpperCase()}</h2>: null}</div>}
+              <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center dark:text-white text-black bg-white dark:bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><FiEdit /></div>
             </div>
             <div className="name">
               <h2>
@@ -26,16 +128,59 @@ function Settings() {
               <h2 className="text-gray-400">#ERD246534</h2>
             </div>
           </div>
+          <Button onClick={handdleShow}><FiEdit />Edit profile</Button>
+          {formEdit && <div className="edit_profile">
+            <form onSubmit={formik.handleSubmit}>
+              <div className="header">
+                <div className="input-box">
+                  <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="first_name" value={formik.values.first_name} placeholder="First name" />
+                  <p className="text-red-500 font-bold">{formik.touched.first_name && formik.errors.first_name}</p>
+                </div>
+                <div className="input-box">
+                  <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="last_name" value={formik.values.last_name} placeholder="Last name" />
+                  <p className="text-red-500 font-bold">{formik.touched.last_name && formik.errors.last_name}</p>
+                </div>
+              </div>
+                <div className="input-box">
+                        <Select onValueChange={(value) => formik.setFieldValue("state", value)}>
+                          <SelectTrigger className="border shadow-sm">
+                            <SelectValue placeholder="State" />
+                                </SelectTrigger>
+                                    <SelectContent className="font-bold">
+                                        <SelectGroup>
+                                            <SelectLabel className="flex font-thin gap-4">Select on of these states <TbBuildingEstate /></SelectLabel>
+                                            <SelectItem value="marodijeh">Marodijeh</SelectItem>
+                                            <SelectItem value="sool">Sool</SelectItem>
+                                            <SelectItem value="sanaag">Sanaag</SelectItem>
+                                        <SelectItem value="sahil">Sahil</SelectItem>
+                                    <SelectItem value="awdal">Awdal</SelectItem>
+                                    <SelectItem value="togdheer">Togdheer</SelectItem>
+                                </SelectGroup>
+                            </SelectContent>
+                        </Select>
+               <p className="text-red-500 font-bold">{formik.touched.state && formik.errors.state}</p>
+                        </div>
+                <div className="input-box">
+                  <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="phone_number" value={formik.values.phone_number} placeholder="Phone number" />
+                  <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
+                </div>
+              <div className="input-box">
+                  <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="email" value={formik.values.email} placeholder="Email" />
+                  <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
+                </div>
+                <Button disabled={updateUserDetailState.loading} type="submit">{updateUserDetailState.loading ? <Spinner />: "Save"}</Button>
+            </form>
+          </div>}
           <div className="part">
             <h1>About</h1>
             <div className="section">
             <div className="name">
             <h2 className="text-gray-500 select-none"><FiPhone className="text-[1.2rem]" />Phone:</h2>
-            <h2>{loginState.data?.user?.phone_number ? loginState.data.user.phone_number: registerState.data?.user?.phone_number}</h2>
+            <h2>+252 {details.user?.phone_number ? details.user.phone_number.slice(1, 10): loginState.data?.user?.phone_number ? loginState.data.user.phone_number.slice(1, 10): registerState.data?.user?.phone_number}</h2>
             </div>
               <div className="name">
               <h2 className="text-gray-500 select-none"><MdOutlineMailOutline className="text-[1.2rem]" />Email: </h2>
-              <h2 className="email">{loginState.data?.user?.email ? loginState.data.user.email: registerState.data?.user?.email}</h2>
+              <h2 className="email">{details.user?.email ? details.user.email: loginState.data?.user?.email ? loginState.data.user.email: registerState.data?.user?.email }</h2>
               </div>
             </div>
           </div>
@@ -48,7 +193,7 @@ function Settings() {
               </div>
               <div className="name">
               <h2 className="text-gray-500 select-none"><FaCity className="text-[1.2rem]" />State:</h2>
-              <h2>{loginState.data?.user?.state ? loginState.data.user.state: registerState.data?.user?.state}</h2>
+              <h2>{details.user?.state ? details.user.state : loginState.data?.user?.state ? loginState.data.user.state: registerState.data?.user?.state}</h2>
               </div>
               <h2></h2>
             </div>

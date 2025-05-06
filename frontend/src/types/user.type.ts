@@ -11,9 +11,34 @@ export interface IRegister_user_body {
     state:        string;
     phone_number: string;
     email:        string;
-    profile:      string;
+    password: string;
+    confirm_password: string;
+    profile:      string | null;
 }
 
+export interface IUpdate_user_details_responce {
+    isSuccess: boolean;
+    Message: string;
+    user: User_details
+}
+
+export interface IUpdate_user_details_body {
+    first_name:   string;
+    last_name:    string;
+    state:        string;
+    phone_number: string;
+    email:        string;
+    token: string;
+}
+
+export interface User_details {
+    id:           string;
+    first_name:   string;
+    last_name:    string;
+    state:        string;
+    phone_number: string;
+    email:        string;
+}
 
 export interface ILogin_user_response {
     isSuccess: boolean;

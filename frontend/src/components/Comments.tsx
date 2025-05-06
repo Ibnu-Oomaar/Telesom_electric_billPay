@@ -152,7 +152,7 @@ function Comments() {
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
                                   <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                  <AlertDialogAction className="bg-red-500 hover:bg-red-600">{text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <div onClick={() => dispatch(delete_my_commentFn({
+                                  <AlertDialogAction className="bg-red-500 hover:bg-red-600 text-white">{text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <div onClick={() => dispatch(delete_my_commentFn({
                                 ID: text.id,
                                 token: loginState.data.token || registerState.data.token
                             }))}>Delete</div>: null}</AlertDialogAction>
@@ -184,7 +184,7 @@ function Comments() {
                     </div>
                     <h2>{owner.data?.Owner?.email}</h2>
                 </div>
-                {follow ? <Button className="bg-rose-600 hover:bg-rose-700" onClick={toggleUnFollow}>Un Follow</Button>: <Button onClick={toggleFollow} className="bg-blue-600 hover:bg-blue-700 shadow-none text-white"><FaCirclePlus /> Follow</Button>}
+                {follow ? <Button variant={"destructive"} className="text-white" onClick={toggleUnFollow}>Un Follow</Button>: <Button onClick={toggleFollow} className="bg-blue-600 hover:bg-blue-700 shadow-none text-white"><FaCirclePlus /> Follow</Button>}
                 <Button className="bg-blue-100 text-blue-600 hover:bg-blue-200 shadow-none"><BsChatLeftDots /> Chat</Button>
             </div>
         </div>
