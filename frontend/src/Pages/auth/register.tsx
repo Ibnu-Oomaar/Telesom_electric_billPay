@@ -145,7 +145,7 @@ function Register() {
         <p className="text-red-500 font-bold absolute">{formik.touched.last_name && formik.errors.last_name}</p>
         </div>
         <div className="catch">
-        <div className="input-box bg-[#040D12]">
+        <div className="input-box">
         <Select onValueChange={(value) => formik.setFieldValue("state", value)}>
           <SelectTrigger>
             <SelectValue placeholder="State" />

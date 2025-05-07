@@ -24,6 +24,7 @@ import { useFormik } from "formik";
 import * as yup from "yup"
 import { TbBuildingEstate } from "react-icons/tb";
 import { update_user_details_fn } from "@/redux/slice/update_user_details.slice";
+import { Textarea } from "@/components/ui/textarea";
 
 
 function Settings() {
@@ -51,8 +52,8 @@ function Settings() {
               setLoading(true);
               const data = new FormData();
               data.append("file", file[0]);
-              data.append("upload_preset", "store for test")
-              data.append("cloud_name", "dux4c1p8b")
+              data.append("upload_preset", "store for test");
+              data.append("cloud_name", "dux4c1p8b");
               const res = await axios.post("https://api.cloudinary.com/v1_1/dux4c1p8b/image/upload", data);
   
               if(res.data.secure_url) {
@@ -77,6 +78,7 @@ function Settings() {
               state: "",
               phone_number: "",
               email: "",
+              bio: "",
               token: loginState.data.token || registerState.data.token
           },
           onSubmit(values) {
@@ -86,6 +88,7 @@ function Settings() {
                   state: values.state,
                   phone_number: values.phone_number,
                   email: values.email,
+                  bio: values.bio,
                   token: values.token
               }
               dispatch(update_user_details_fn(data))
@@ -114,7 +117,7 @@ function Settings() {
 
   return (
     <div className="settings">
-      <div className="page_a">
+      <div className="page_a border-r-2">
         <div className="container">
           <div className="user">
             <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
@@ -122,13 +125,15 @@ function Settings() {
               <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center dark:text-white text-black bg-white dark:bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><FiEdit /></div>
             </div>
             <div className="name">
+              <div className="top">
               <h2>
               {loginState.data?.user?.first_name && loginState.data?.user?.last_name ? <h2>{loginState.data.user.first_name} {loginState.data.user.last_name}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.last_name ? <h2>{registerState.data.user.first_name} {registerState.data.user.last_name}</h2>: null}
               </h2>
               <h2 className="text-gray-400">#ERD246534</h2>
+              </div>
+              <Button onClick={handdleShow}><FiEdit />Edit profile</Button>
             </div>
           </div>
-          <Button onClick={handdleShow}><FiEdit />Edit profile</Button>
           {formEdit && <div className="edit_profile">
             <form onSubmit={formik.handleSubmit}>
               <div className="header">
@@ -168,10 +173,19 @@ function Settings() {
                   <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="email" value={formik.values.email} placeholder="Email" />
                   <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
                 </div>
+                <div className="input-box">
+                  <Textarea onBlur={formik.handleBlur} onChange={formik.handleChange} name="bio" value={formik.values.bio} placeholder="Bio" />
+                </div>
                 <Button disabled={updateUserDetailState.loading} type="submit">{updateUserDetailState.loading ? <Spinner />: "Save"}</Button>
             </form>
           </div>}
-          <div className="part">
+          <div className="part border-b-2">
+            <h1>Bio</h1>
+            <div className="bio">
+            I'm a friendly and curious person who enjoys connecting with others and exploring new ideas. I love learning about different cultures, spending time with family and friends, and staying active in my community.
+            </div>
+          </div>
+          <div className="part border-b-2">
             <h1>About</h1>
             <div className="section">
             <div className="name">
@@ -184,7 +198,7 @@ function Settings() {
               </div>
             </div>
           </div>
-          <div className="part">
+          <div className="part border-b-2">
             <h1>Address</h1>
             <div className="section">
               <div className="name">
@@ -200,7 +214,11 @@ function Settings() {
           </div>
         </div>
       </div>
-      <div className="page_b"></div>
+      <div className="page_b">
+        <div className="middle">
+
+        </div>
+      </div>
     </div>
   )
 }

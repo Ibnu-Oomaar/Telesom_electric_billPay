@@ -28,6 +28,7 @@ export interface IUpdate_user_details_body {
     state:        string;
     phone_number: string;
     email:        string;
+    bio?: string;
     token: string;
 }
 

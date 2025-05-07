@@ -151,7 +151,8 @@ export const update_user_details = async (req: authrequest, res: Response) => {
                 last_name: data.last_name,
                 state: data.state,
                 phone_number: data.phone_number,
-                email: data.email
+                email: data.email,
+                bio: data.bio
             }
         });
 

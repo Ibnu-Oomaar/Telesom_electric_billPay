@@ -27,4 +27,5 @@ export interface IUpdate_user_details_pyload {
     state: string;
     phone_number: string;
     email: string;
+    bio: string;
 } 

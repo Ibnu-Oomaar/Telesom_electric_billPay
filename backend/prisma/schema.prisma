@@ -21,6 +21,7 @@ model Users {
   email String @unique
   password String
   profile String?
+  bio String?
   last_login DateTime @default(now())
   role ROLE @default(USER)
   comment Comments[]
