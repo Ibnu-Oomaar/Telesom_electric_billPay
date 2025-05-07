@@ -182,7 +182,7 @@ function Settings() {
           <div className="part border-b-2">
             <h1>Bio</h1>
             <div className="bio">
-            I'm a friendly and curious person who enjoys connecting with others and exploring new ideas. I love learning about different cultures, spending time with family and friends, and staying active in my community.
+            {details.user?.bio ? details.user.bio: loginState.data?.user?.bio ? loginState.data.user.bio: registerState.data?.user?.bio ? registerState.data.user.bio: <h2>No bio discription</h2>}
             </div>
           </div>
           <div className="part border-b-2">

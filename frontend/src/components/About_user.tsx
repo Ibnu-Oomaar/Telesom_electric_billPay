@@ -7,14 +7,6 @@ import { logout } from "@/redux/slice/auth/login.slice";
 import { BiMessageAltMinus } from "react-icons/bi";
 import { HiLogout } from "react-icons/hi";
   import {
-    Dialog,
-    DialogContent,
-    DialogDescription,
-    DialogHeader,
-    DialogTitle,
-    DialogTrigger,
-  } from "@/components/ui/dialog"
-  import {
     Select,
     SelectContent,
     SelectGroup,
@@ -23,6 +15,17 @@ import { HiLogout } from "react-icons/hi";
     SelectTrigger,
     SelectValue,
   } from "@/components/ui/select" 
+  import {
+    AlertDialog,
+    AlertDialogAction,
+    AlertDialogCancel,
+    AlertDialogContent,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogTrigger,
+  } from "@/components/ui/alert-dialog"  
   import {
     Popover,
     PopoverContent,
@@ -119,31 +122,30 @@ function About_user() {
     <div className="about_user">
         <Popover>
           <PopoverTrigger>
-          <div className="logo" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
+          <div className="pfp" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
           {localImg ? <img src={localImg} />: login?.profile ? <img src={login.profile} />: register?.profile ? <img src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
       </div>
           </PopoverTrigger>
           <PopoverContent>
           <div className="grid gap-4">
-            <div className="grid gap-8">
+            <div className="grid gap-4">
               <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
               {localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
               </div>
               <div className="name text-center">
-              <div>{login?.first_name ? <h2>{login.first_name}</h2>: register?.first_name ? <h2>{register.first_name}</h2>: null}</div>
-                  <p><div>{login?.email ? <h2>{login.email}</h2>: register?.email ? <h2>{register.email}</h2>: null}</div></p>
+              <div>{login?.first_name && login?.last_name ? <h2 className="text-[1.5rem] font-bold">{login.first_name} {login.last_name}</h2>: register?.first_name && register.last_name ? <h2 className="text-[1.5rem] font-bold">{register.first_name} {register.last_name}</h2>: null}</div>
               </div>
               </div>
-            {login?.role === "ADMIN" || register?.role === "ADMIN" ? <Dialog>
-            <DialogTrigger asChild><Button className="rounded-full flex justify-start"><FcInvite />Invite member</Button></DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>
-                    <DialogTitle>Search by email address</DialogTitle>
-                    <DialogDescription>Enter an email to invite a new member.</DialogDescription>
-                  </DialogTitle>
-                  <div>
-                  <form className="grid gap-2" onSubmit={formik.handleSubmit}>
+            {login?.role === "ADMIN" || register?.role === "ADMIN" ? 
+            <AlertDialog>
+              <AlertDialogTrigger asChild><Button className="rounded-full flex justify-start"><FcInvite />Invite member</Button></AlertDialogTrigger>
+              <AlertDialogContent>
+                  <form onSubmit={formik.handleSubmit}>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Search by email address</AlertDialogTitle>
+                  <AlertDialogDescription className="grid gap-2">
+                  Enter an email to invite a new member.
+                  <div className="grid gap-2">
                   <div className="flex w-full max-w-sm items-center space-x-2">
                     <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
                     <Button disabled={getAllUsersState.loading} onClick={() => dispatch(list_user_by_email_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">{getAllUsersState.loading ? <Spinner />: "Invite"}</Button>
@@ -172,30 +174,39 @@ function About_user() {
                   <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name}</h2>
                   <p>{getAllUsersState.data?.user?.email}</p>
               </div>
-              <Button className="bg-green-600 hover:bg-green-700 text-white" type="submit">are you sure</Button>
               </div>: <img className="w-[70%] " src="/404.png" />}
                     </div>
-                  </form>
                   </div>
-                </DialogHeader>
-              </DialogContent>
-            </Dialog>: []}
-            <Dialog>
-              <DialogTrigger className="grid">{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="rounded-full flex justify-start"><MdNotificationsActive />Awakening</Button>: null}</DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Message regarding payment due</DialogTitle>
-                  <DialogDescription>
-                  <form onSubmit={Awakening.handleSubmit} className="grid gap-4">
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction disabled={updateRoleState.loading} type="submit">are you sure</AlertDialogAction>
+                </AlertDialogFooter>
+                  </form>
+              </AlertDialogContent>
+            </AlertDialog>: []}
+            <AlertDialog>
+              <AlertDialogTrigger className="grid">{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="rounded-full flex justify-start"><MdNotificationsActive />Awakening</Button>: null}</AlertDialogTrigger>
+                <AlertDialogContent>
+                    <form className="grid gap-4" onSubmit={Awakening.handleSubmit}>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Message regarding payment due</AlertDialogTitle>
+                    <AlertDialogDescription>
+                  <div className="grid gap-4">
                   <Textarea onBlur={Awakening.handleBlur} onChange={Awakening.handleChange} name="text" value={Awakening.values.text}  placeholder="text" />
                   <p className="text-red-600 font-bold">{Awakening.touched.text && Awakening.errors.text}</p>
                   <Input onBlur={Awakening.handleBlur} onChange={Awakening.handleChange} name="link" value={Awakening.values.link} placeholder="add link (optional)" />
-                  <Button disabled={createAwakeningState.loading} type="submit">{createAwakeningState.loading ? "Loading...": "Save"}</Button>
+                  </div>
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                    <AlertDialogAction disabled={createAwakeningState.loading} type="submit">{createAwakeningState.loading ? <Spinner />: "Save"}</AlertDialogAction>
+                  </AlertDialogFooter>
                   </form>
-                  </DialogDescription>
-                </DialogHeader>
-              </DialogContent>
-            </Dialog>
+                </AlertDialogContent>
+              </AlertDialog>
           <Button onClick={() => navigate("/settings")} className="rounded-full flex justify-start"><IoMdSettings />Setting</Button>
           <Button className="rounded-full flex justify-start"><BiMessageAltMinus />Inbox</Button>
           <Button className="rounded-full flex justify-start"><IoMdContacts />Contacts</Button>

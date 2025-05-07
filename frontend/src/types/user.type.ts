@@ -56,6 +56,7 @@ export interface User {
     phone_number: string;
     email:        string;
     profile:      string | null;
+    bio: string;
     last_login:   Date;
     role: string;
 }
