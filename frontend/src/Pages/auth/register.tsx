@@ -70,8 +70,8 @@ function Register() {
             navigate("/");
         },
         validationSchema: yup.object({
-            first_name: yup.string().min(4, "First name must be at least 4 characters").required("First name is required"),
-            last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last name is required"),
+            first_name: yup.string().min(3, "First name must be at least 3 characters").required("First name is required"),
+            last_name: yup.string().min(3, "Last name must be at least 3 characters").required("Last name is required"),
             state: yup.string().required("State is required"),
             phone_number: yup.string().required("phone number is required and must be a number"),
             email: yup.string().email("Please enter a valid email").required("Email is required"),

@@ -27,7 +27,7 @@ export interface User {
     first_name: string;
     last_name: string;
     role:       string;
-    profile: string | null;
+    profile: string;
 }
 
 export interface IDelete_comments_response {

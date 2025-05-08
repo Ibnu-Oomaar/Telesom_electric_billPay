@@ -68,10 +68,7 @@ function Comments() {
                 text: value.text,
                 token: value.token
             }
-            dispatch(create_comment_Fn({
-                text: data.text,
-                token: data.token
-            }));
+            dispatch(create_comment_Fn(data));
         },
         validationSchema: yup.object({
             text: yup.string().required("comment is required!")
@@ -130,7 +127,7 @@ function Comments() {
                 {list_comment_state.data?.comment?.map((text) => (
                         <div className="users" key={text.id}>
                         <div className="profile" style={{border: text.user.profile ? "none":"1px solid #bbb"}}>
-                    { text.user.profile ? <img src={text.user.profile} /> :<div>{loginState.data?.user?.first_name ? <h2>{loginState.data.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name[0].toUpperCase()}</h2>: null}</div>}
+                    {text.user.profile ? <img src={text.user.profile} /> :<div>{text?.user?.first_name ? <h2>{text.user.first_name[0].toUpperCase()}</h2>: text?.user?.first_name ? <h2>{text.user.first_name[0].toUpperCase()}</h2>: null}</div>}
                     </div>
                         <div className="details">
                             <div className="name" style={{gap: text.user.role === "ADMIN" ? "0.3rem": "0.5rem"}}>
@@ -142,7 +139,7 @@ function Comments() {
                             <div className="contentAndDelete">
                             <h2>{text.text}</h2>
                             <AlertDialog>
-                              <AlertDialogTrigger>{text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer" />: null}</AlertDialogTrigger>
+                              <AlertDialogTrigger>{text.user_id === loginState.data?.user?.id || registerState.data?.user?.id && <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer" />}</AlertDialogTrigger>
                               <AlertDialogContent>
                                 <AlertDialogHeader>
                                   <AlertDialogTitle>Delete comment</AlertDialogTitle>

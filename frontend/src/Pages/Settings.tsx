@@ -95,8 +95,8 @@ function Settings() {
               setFormEdit(false);
           },
           validationSchema: yup.object({
-              first_name: yup.string().min(4, "First name must be at least 4 characters").required("First name is required"),
-              last_name: yup.string().min(4, "Last name must be at least 4 characters").required("Last name is required"),
+              first_name: yup.string().min(3, "First name must be at least 3 characters").required("First name is required"),
+              last_name: yup.string().min(3, "Last name must be at least 3 characters").required("Last name is required"),
               state: yup.string().required("State is required"),
               phone_number: yup.string().required("phone number is required and must be a number"),
               email: yup.string().email("Please enter a valid email").required("Email is required")
@@ -121,7 +121,7 @@ function Settings() {
         <div className="container">
           <div className="user">
             <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
-              {loading ? <Spinner />: localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{loginState.data?.user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[5rem] font-bold border-none">{loginState.data?.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[5rem] font-bold border-none">{registerState.data?.user.first_name[0].toUpperCase()}</h2>: null}</div>}
+              {loading ? <Spinner />: localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{loginState.data?.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{loginState.data?.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{registerState.data?.user.first_name[0].toUpperCase()}</h2>: null}</div>}
               <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center dark:text-white text-black bg-white dark:bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><FiEdit /></div>
             </div>
             <div className="name">
@@ -190,7 +190,7 @@ function Settings() {
             <div className="section">
             <div className="name">
             <h2 className="text-gray-500 select-none"><FiPhone className="text-[1.2rem]" />Phone:</h2>
-            <h2>+252 {details.user?.phone_number ? details.user.phone_number.slice(1, 10): loginState.data?.user?.phone_number ? loginState.data.user.phone_number.slice(1, 10): registerState.data?.user?.phone_number}</h2>
+            <h2>+252 {details.user?.phone_number ? details.user.phone_number.slice(1, 10): loginState.data?.user?.phone_number ? loginState.data.user.phone_number.slice(1, 10): registerState.data?.user?.phone_number.slice(1, 10)}</h2>
             </div>
               <div className="name">
               <h2 className="text-gray-500 select-none"><MdOutlineMailOutline className="text-[1.2rem]" />Email: </h2>

@@ -13,7 +13,7 @@ export interface IRegister_user_body {
     email:        string;
     password: string;
     confirm_password: string;
-    profile:      string | null;
+    profile:      string;
 }
 
 export interface IUpdate_user_details_responce {
@@ -55,7 +55,7 @@ export interface User {
     state:        string;
     phone_number: string;
     email:        string;
-    profile:      string | null;
+    profile:      string;
     bio: string;
     last_login:   Date;
     role: string;

@@ -30,7 +30,18 @@ export const registerFn = createAsyncThunk("registeration", async (data: IRegist
 export const registerSlice = createSlice({
     name: "registeration",
     initialState,
-    reducers:{},
+    reducers:{
+        regout(state) {
+            state.loading = false;
+            state.data = {} as IRegister_user_response; 
+            state.error = ""; 
+            
+            localStorage.removeItem("loginData");
+            localStorage.removeItem("registerData");
+            localStorage.removeItem("profileImg");
+            localStorage.removeItem("update_user_details");
+        }
+    },
     extraReducers(builder) {
         builder.addCase(registerFn.pending, (state) => {
             state.loading = true;
@@ -51,3 +62,5 @@ export const registerSlice = createSlice({
         });
     }
 });
+
+export const {regout} = registerSlice.actions

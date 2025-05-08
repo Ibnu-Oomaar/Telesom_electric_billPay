@@ -45,6 +45,7 @@ import { IoMdContacts, IoMdSettings } from "react-icons/io";
 import { Textarea } from "./ui/textarea";
 import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
 import { Theme } from "./theme";
+import { regout } from "@/redux/slice/auth/register.slice";
   
 
 function About_user() {
@@ -121,7 +122,7 @@ function About_user() {
   return (
     <div className="about_user">
         <Popover>
-          <PopoverTrigger>
+          <PopoverTrigger> 
           <div className="pfp" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
           {localImg ? <img src={localImg} />: login?.profile ? <img src={login.profile} />: register?.profile ? <img src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
       </div>
@@ -140,7 +141,7 @@ function About_user() {
             <AlertDialog>
               <AlertDialogTrigger asChild><Button className="rounded-full flex justify-start"><FcInvite />Invite member</Button></AlertDialogTrigger>
               <AlertDialogContent>
-                  <form onSubmit={formik.handleSubmit}>
+                  <form className="grid gap-4" onSubmit={formik.handleSubmit}>
                 <AlertDialogHeader>
                   <AlertDialogTitle>Search by email address</AlertDialogTitle>
                   <AlertDialogDescription className="grid gap-2">
@@ -213,7 +214,7 @@ function About_user() {
           <div className="theme flex justify-center items-center">
           <Theme />
           </div>
-          <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>
+          {loginState.data.isSuccess ? <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>: registerState.data.isSuccess && <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(regout()), navigate("/")}}><HiLogout />Logout</Button>}
           </div>
           </PopoverContent>
         </Popover>
