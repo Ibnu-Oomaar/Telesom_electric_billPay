@@ -103,7 +103,6 @@ function About_user() {
 
     useEffect(() => {
       if(createAwakeningState.data.isSuccess) {
-        toast.success(createAwakeningState.data.Message)
         Awakening.resetForm();
       }
       if(createAwakeningState.error) {

@@ -30,7 +30,7 @@ function Awakening() {
     <div className="awakening bg-white dark:bg-gray-900">
       <div className="messages">
         {get_all_awakening_state.data?.content?.map((text) => 
-        <div className="one_by_one bg-slate-200 dark:bg-slate-950" key={text.id}>
+        <div className="one_by_one bg-slate-200 dark:bg-black" key={text.id}>
           <div className="cover">
           <p>{text.message}</p>
           </div>

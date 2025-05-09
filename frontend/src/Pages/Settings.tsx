@@ -38,11 +38,6 @@ function Settings() {
   const user_details = localStorage.getItem("update_user_details");
   const details = user_details ? JSON.parse(user_details) : { user: {} };
 
-
-  const [formEdit, setFormEdit] = useState(false);
-  const handdleShow = () => {
-    setFormEdit((prev) => !prev);
-  }
   const [loading, setLoading] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const upload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -91,8 +86,7 @@ function Settings() {
                   bio: values.bio,
                   token: values.token
               }
-              dispatch(update_user_details_fn(data))
-              setFormEdit(false);
+              dispatch(update_user_details_fn(data));
           },
           validationSchema: yup.object({
               first_name: yup.string().min(3, "First name must be at least 3 characters").required("First name is required"),
@@ -117,7 +111,7 @@ function Settings() {
 
   return (
     <div className="settings">
-      <div className="page_a border-r-2">
+      <div className="page_a">
         <div className="container">
           <div className="user">
             <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
@@ -131,10 +125,54 @@ function Settings() {
               </h2>
               <h2 className="text-gray-400">#ERD246534</h2>
               </div>
-              <Button onClick={handdleShow}><FiEdit />Edit profile</Button>
             </div>
           </div>
-          {formEdit && <div className="edit_profile">
+          <div className="part border-b-2">
+            <h1>Bio</h1>
+            <div className="bio">
+            {details.user?.bio ? details.user.bio: loginState.data?.user?.bio ? loginState.data.user.bio: registerState.data?.user?.bio ? registerState.data.user.bio: <h2>No bio discription</h2>}
+            </div>
+          </div>
+          <div className="part border-b-2">
+            <h1>About</h1>
+            <div className="section">
+            <div className="name">
+            <h2 className="text-gray-500 select-none"><FiPhone className="text-[1.2rem]" />Phone:</h2>
+            <h2>+252 {details.user?.phone_number ? details.user.phone_number.slice(1, 10): loginState.data?.user?.phone_number ? loginState.data.user.phone_number.slice(1, 10): registerState.data?.user?.phone_number.slice(1, 10)}</h2>
+            </div>
+              <div className="name">
+              <h2 className="text-gray-500 select-none"><MdOutlineMailOutline className="text-[1.2rem]" />Email: </h2>
+              <h2 className="email">{details.user?.email ? details.user.email: loginState.data?.user?.email ? loginState.data.user.email: registerState.data?.user?.email }</h2>
+              </div>
+            </div>
+          </div>
+          <div className="part border-b-2">
+            <h1>Address</h1>
+            <div className="section">
+              <div className="name">
+              <h2 className="text-gray-500 select-none"><MdOutlineLocationOn className="text-[1.2rem]" />Country:</h2>
+              <h2>somaliland</h2>
+              </div>
+              <div className="name">
+              <h2 className="text-gray-500 select-none"><FaCity className="text-[1.2rem]" />State:</h2>
+              <h2>{details.user?.state ? details.user.state : loginState.data?.user?.state ? loginState.data.user.state: registerState.data?.user?.state}</h2>
+              </div>
+              <h2></h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="page_b bg-gray-50 dark:bg-gray-900">
+        <div className="middle">
+          <div className="piece bg-white dark:bg-black">
+            <h2>Account</h2>
+          <div className="account">
+            
+          </div>
+          </div>
+          <div className="piece bg-white dark:bg-black">
+            <h2>Edit profile</h2>
+          <div className="edit_profile">
             <form onSubmit={formik.handleSubmit}>
               <div className="header">
                 <div className="input-box">
@@ -174,49 +212,12 @@ function Settings() {
                   <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
                 </div>
                 <div className="input-box">
-                  <Textarea onBlur={formik.handleBlur} onChange={formik.handleChange} name="bio" value={formik.values.bio} placeholder="Bio" />
+                  <Textarea className="h-[80px]" onBlur={formik.handleBlur} onChange={formik.handleChange} name="bio" value={formik.values.bio} placeholder="Bio" />
                 </div>
                 <Button disabled={updateUserDetailState.loading} type="submit">{updateUserDetailState.loading ? <Spinner />: "Save"}</Button>
             </form>
-          </div>}
-          <div className="part border-b-2">
-            <h1>Bio</h1>
-            <div className="bio">
-            {details.user?.bio ? details.user.bio: loginState.data?.user?.bio ? loginState.data.user.bio: registerState.data?.user?.bio ? registerState.data.user.bio: <h2>No bio discription</h2>}
-            </div>
           </div>
-          <div className="part border-b-2">
-            <h1>About</h1>
-            <div className="section">
-            <div className="name">
-            <h2 className="text-gray-500 select-none"><FiPhone className="text-[1.2rem]" />Phone:</h2>
-            <h2>+252 {details.user?.phone_number ? details.user.phone_number.slice(1, 10): loginState.data?.user?.phone_number ? loginState.data.user.phone_number.slice(1, 10): registerState.data?.user?.phone_number.slice(1, 10)}</h2>
-            </div>
-              <div className="name">
-              <h2 className="text-gray-500 select-none"><MdOutlineMailOutline className="text-[1.2rem]" />Email: </h2>
-              <h2 className="email">{details.user?.email ? details.user.email: loginState.data?.user?.email ? loginState.data.user.email: registerState.data?.user?.email }</h2>
-              </div>
-            </div>
           </div>
-          <div className="part border-b-2">
-            <h1>Address</h1>
-            <div className="section">
-              <div className="name">
-              <h2 className="text-gray-500 select-none"><MdOutlineLocationOn className="text-[1.2rem]" />Country:</h2>
-              <h2>somaliland</h2>
-              </div>
-              <div className="name">
-              <h2 className="text-gray-500 select-none"><FaCity className="text-[1.2rem]" />State:</h2>
-              <h2>{details.user?.state ? details.user.state : loginState.data?.user?.state ? loginState.data.user.state: registerState.data?.user?.state}</h2>
-              </div>
-              <h2></h2>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="page_b">
-        <div className="middle">
-
         </div>
       </div>
     </div>

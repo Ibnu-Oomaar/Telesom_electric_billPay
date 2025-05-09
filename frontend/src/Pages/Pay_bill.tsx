@@ -63,7 +63,7 @@ function PayBill() {
 
   useEffect(() => {
     if(payBillState.error) {
-      toast.success(payBillState.error)
+      toast.error(payBillState.error)
     }
     if(payBillState.data.isSuccess) {
       toast.success(payBillState.data.Message)
