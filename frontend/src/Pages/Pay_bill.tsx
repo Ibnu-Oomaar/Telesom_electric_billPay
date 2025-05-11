@@ -17,7 +17,7 @@ function PayBill() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillState = useSelector((state: RootState) => state.pay_bill_slice);
 
-  const payment_amount = "99"
+  const payment_amount = "22"
   const formatCardNumber = (value: string) => {
     return value
       .replace(/\D/g, "")
