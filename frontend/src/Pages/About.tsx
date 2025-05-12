@@ -4,21 +4,18 @@ function About() {
   return (
     <div className="about_page">
       <h1>About Us</h1>
-
       <section className="intro">
         <p>
           We are a dedicated software team based in Hargeisa, Somaliland, committed to building secure and user-friendly web applications.
           Our mission is to simplify everyday processes using technology — starting with the way electricity bills are paid in our communities.
         </p>
       </section>
-
       <section className="vision">
         <h2>Our Vision</h2>
         <p>
           To revolutionize utility payment systems in Somalia by introducing smart, digital, and accessible platforms that enhance customer convenience and operational efficiency.
         </p>
       </section>
-
       <section className="story">
         <h2>Our Story</h2>
         <p>
@@ -29,7 +26,6 @@ function About() {
           Our team combines experience in frontend and backend technologies like React.js, Node.js, and PostgreSQL, ensuring a robust and scalable solution.
         </p>
       </section>
-
       <section className="commitment">
         <h2>Our Commitment</h2>
         <p>
