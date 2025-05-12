@@ -1,4 +1,4 @@
-import { MdOutlineLocationOn, MdOutlineMailOutline } from "react-icons/md";
+import { MdOutlineLocationOn, MdOutlineMailOutline, MdOutlineManageAccounts } from "react-icons/md";
 import "../Styles/Pages/settings.scss"
 import { FiEdit, FiPhone } from "react-icons/fi";
 import { FaCity } from "react-icons/fa6";
@@ -165,13 +165,14 @@ function Settings() {
       <div className="page_b bg-gray-50 dark:bg-gray-900">
         <div className="middle">
           <div className="piece bg-white dark:bg-black">
-            <h2>Account</h2>
+            <h2 className="flex items-center gap-2">Account <MdOutlineManageAccounts className="text-[1.8rem]" /></h2>
           <div className="account">
-            
+            <Button variant={"link"}>Change Password</Button>
+            <Button variant={"link"}>Delete Account</Button>
           </div>
           </div>
           <div className="piece bg-white dark:bg-black">
-            <h2>Edit profile</h2>
+            <h2 className="flex items-center gap-2">Edit profile <FiEdit className="text-[1.3rem]" /></h2>
           <div className="edit_profile">
             <form onSubmit={formik.handleSubmit}>
               <div className="header">
