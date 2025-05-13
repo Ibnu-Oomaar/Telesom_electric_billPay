@@ -1,123 +1,36 @@
-.pay-bill-dashboard {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 20px;
-  .pay_form {
-    width: 100%;
-    display: flex;
-    border-radius: 20px;
-    .image {
-      width: 50%;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      .img {
-        width: 100%;
-        user-select: none;
-        img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-      }
-    }
-    .pay {
-      width: 50%;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      form {
-        width: 70%;
-        display: grid;
-        gap: 2rem;
-        .title {
-          margin: auto auto 2rem;
-          font-size: 3rem;
-          font-weight: bold;
-        }
-        .input-box {
-          width: 100%;
-          input {
-            height: 45px;
-            border-radius: 0;
-            border: none;
-            border-bottom: 2px solid;
-            box-shadow: none;
-            font-size: 1.1rem;
-          }
-        }
-        .pay-footer {
-          display: flex;
-          gap: 2rem;
-          margin: auto;
-          .under_name {
-            display: grid;
-            gap: 0.5rem;
-          }
-        }
-        .amount {
-          display: flex;
-          align-items: center;
-          gap: 0.5rem;
-          margin: auto;
-          h2 {
-            font-size: 1.5rem;
-            font-weight: 500;
-          }
-          span {
-            font-size: 2.5rem;
-            font-weight: 500;
-            color: #db0066;
-          }
-        }
+.pay_Bill {
+    display: grid;
+    gap: 1rem;
+    header {
+        width: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 30rem;
+        padding: 10px 20px;
         button {
-          width: 150px;
-          height: 40px;
-          font-size: 1.5rem;
-          margin: auto;
+            border-radius: 30rem;
+            background: transparent;
+            color: black;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: none;
+            & {
+                position: relative;
+                &::before {
+                    content: '';
+                    position: absolute;
+                    width: 0;
+                    height: 5px;
+                    background: lightgreen;
+                    border-radius: 30rem;
+                    bottom: -2px;
+                    transition: 0.5s;
+                }
+                &.line::before {
+                    width: 100%;
+                }
+            }
         }
-      }
     }
-  }
-}
-
-@media (max-width: 900px) {
-  .pay-bill-dashboard {
-    .pay_form {
-      .image {
-        display: none;
-      }
-      .pay {
-        width: 100%;
-        form {
-          width: 90%;
-          .title {
-            font-size: 2.5rem;
-            font-weight: 900;
-          }
-          .top_from_flex {
-            gap: 5rem;
-          }
-        }
-      }
-    }
-  }
-}
-
-@media (max-width: 500px) {
-  .pay-bill-dashboard {
-    .pay_form {
-      .pay {
-        form {
-          .top_from_flex {
-            gap: 2rem;
-          }
-        }
-      }
-    }
-  }
 }

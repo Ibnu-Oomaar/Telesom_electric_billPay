@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import "../Styles/Pages/payBill.scss";
+import "../Styles/Pages/payBillByCredit.scss";
 import { Input } from "@/components/ui/input";
 import * as yup from "yup"
 import { useFormik } from "formik";
@@ -10,7 +10,7 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import Spinner from "@/components/Spinner";
 
-function PayBill() {
+function Pay_bill_by_credit() {
 
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
@@ -132,4 +132,4 @@ function PayBill() {
   );
 }
 
-export default PayBill;
+export default Pay_bill_by_credit;

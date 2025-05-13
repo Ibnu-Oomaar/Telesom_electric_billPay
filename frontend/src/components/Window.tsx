@@ -64,6 +64,7 @@ function Window() {
       path: "/dash_board/pay_bill",
       icon: <MdOutlineShoppingCart />,
       title: "Pay Bill",
+      matchPath: (path: string) => path.startsWith("/dash_board/pay_bill")
     },
     {
       path: "/dash_board/my_bills",

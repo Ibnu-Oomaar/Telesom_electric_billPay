@@ -7,7 +7,7 @@ import Intro from "./Pages/Intro";
 import Dashboard from "./Pages/Dashboard";
 import Awakening from "./Pages/Awakening";
 import MyBills from "./Pages/MyBills";
-import PayBill from "./Pages/Pay_bill";
+import PayBill from "./Pages/PayBill";
 import Learn from "./Pages/Learn";
 import Forgot_password from "./Pages/Forgot_password";
 import VerifyCode from "./Pages/Verify_code";
@@ -19,7 +19,10 @@ import About from "./Pages/About";
 import Zaad from "./Pages/Zaad";
 import Transfer from "./Pages/Transfer";
 import Edahab from "./Pages/Edahab";
-import Settings from "./Pages/settings";
+import Settings from "./Pages/Settings";
+import Pay_bill_by_zaad from "./Pages/Pay_bill_by_zaad";
+import Pay_bill_by_edahab from "./Pages/Pay_bill_by_edahab";
+import Pay_bill_by_credit from "./Pages/Pay_bill_by_credit";
 
 const router = createBrowserRouter([
     {
@@ -62,7 +65,21 @@ const router = createBrowserRouter([
             },
             {
                 path: "pay_bill",
-                element: <PayBill />
+                element: <PayBill />,
+                children: [
+                    {
+                        index: true,
+                        element: <Pay_bill_by_credit />
+                    },
+                    {
+                        path: "by_zaad",
+                        element: <Pay_bill_by_zaad />
+                    },
+                    {
+                        path: "by_edahab",
+                        element: <Pay_bill_by_edahab />
+                    }
+                ]
             },
             {
                 path: "my_bills",
