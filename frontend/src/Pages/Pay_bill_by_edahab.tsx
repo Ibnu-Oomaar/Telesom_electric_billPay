@@ -2,7 +2,7 @@ import "../Styles/Pages/payBillByEdahab.scss"
 
 function Pay_bill_by_edahab() {
   return (
-    <div>Pay_bill_by_edahab</div>
+   <div className="pay_bill_by_edahab"></div>
   )
 }
 
