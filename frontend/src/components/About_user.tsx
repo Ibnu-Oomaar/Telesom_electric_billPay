@@ -44,7 +44,6 @@ import { FcInvite } from "react-icons/fc";
 import { IoMdContacts, IoMdSettings } from "react-icons/io";
 import { Textarea } from "./ui/textarea";
 import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
-import { Theme } from "./theme";
 import { regout } from "@/redux/slice/auth/register.slice";
   
 
@@ -210,9 +209,6 @@ function About_user() {
           <Button onClick={() => navigate("/settings")} className="rounded-full flex justify-start"><IoMdSettings />Setting</Button>
           <Button className="rounded-full flex justify-start"><BiMessageAltMinus />Inbox</Button>
           <Button className="rounded-full flex justify-start"><IoMdContacts />Contacts</Button>
-          <div className="theme flex justify-center items-center">
-          <Theme />
-          </div>
           {loginState.data.isSuccess ? <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>: registerState.data.isSuccess && <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(regout()), navigate("/")}}><HiLogout />Logout</Button>}
           </div>
           </PopoverContent>

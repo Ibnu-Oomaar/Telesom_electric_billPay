@@ -82,6 +82,10 @@
                 .account {
                     width: 100%;
                     display: grid;
+                    gap: 1rem;
+                    h1 {
+                        font-weight: bold;
+                    }
                     Button {
                         display: flex;
                         justify-content: flex-start;

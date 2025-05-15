@@ -20,11 +20,25 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
+
 import { useFormik } from "formik";
 import * as yup from "yup"
 import { TbBuildingEstate } from "react-icons/tb";
 import { update_user_details_fn } from "@/redux/slice/update_user_details.slice";
 import { Textarea } from "@/components/ui/textarea";
+import { Switch } from "@/components/ui/switch"
+import { Theme } from "@/components/theme";
 
 
 function Settings() {
@@ -166,9 +180,50 @@ function Settings() {
         <div className="middle">
           <div className="piece bg-white dark:bg-black">
             <h2 className="flex items-center gap-2">Account <MdOutlineManageAccounts className="text-[1.8rem]" /></h2>
+            <Theme />
           <div className="account">
-            <Button variant={"link"}>Change Password</Button>
-            <Button variant={"link"}>Delete Account</Button>
+            <h1>Payment information:</h1>
+            <div className="flex justify-between">
+              Automatically bill payment <Switch />
+            </div>
+            <div className="flex justify-between">
+              Nativication <Switch />
+            </div>
+          </div>
+          <div className="account">
+            <h1>Account information:</h1>
+            <AlertDialog>
+            <AlertDialogTrigger className="text-red-600 hover:underline">Change Password</AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete your account
+                  and remove your data from our servers.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction>Continue</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>  
+                      <AlertDialog>
+            <AlertDialogTrigger className="text-red-600 hover:underline">Delete Account</AlertDialogTrigger>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                <AlertDialogDescription>
+                  This action cannot be undone. This will permanently delete your account
+                  and remove your data from our servers.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogAction>Continue</AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog> 
           </div>
           </div>
           <div className="piece bg-white dark:bg-black">
