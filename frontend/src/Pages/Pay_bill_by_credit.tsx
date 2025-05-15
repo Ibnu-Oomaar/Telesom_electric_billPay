@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import "../Styles/Pages/payBillByCredit.scss";
 import { Input } from "@/components/ui/input";
 import * as yup from "yup"
 import { useFormik } from "formik";
