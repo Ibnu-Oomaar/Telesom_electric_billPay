@@ -227,7 +227,7 @@ function Settings() {
               Automatically bill payment <Switch checked={isChecked} onCheckedChange={handleChange} />
             </div>
             <div className="flex justify-between">
-              Awakening <Switch checked={showAwakening} onCheckedChange={handleShowAwakening} />
+              Notifications <Switch checked={showAwakening} onCheckedChange={handleShowAwakening} />
             </div>
           </div>
           <div className="account">

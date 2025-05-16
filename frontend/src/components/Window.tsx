@@ -28,6 +28,7 @@ function Window() {
   const firstLineOfLastMessage = lastMessageFull.split(/[.\n]/)[0];
   const shortLine = firstLineOfLastMessage.length > 28 ? firstLineOfLastMessage.slice(0,28) + "...": null;
   const lastDate = messages?.[messages.length -1]?.created_At;
+  const allow = localStorage.getItem("showAwakening");
 
   const location = useLocation();
   const currentPath = location.pathname;
@@ -114,7 +115,7 @@ function Window() {
                 }}}
               className={`word_flex before:bg-white dark:before:bg-slate-700 cursor-pointer ${isActive ? "active" : ""}`}>
         <div className="component bg-white dark:bg-slate-800">
-          {opt.hasAlert && <div className="new"></div>}
+          {opt.hasAlert && allow === "true" ? <div className="new"></div>: null}
           <Button>{opt.icon}</Button>
         </div>
 
