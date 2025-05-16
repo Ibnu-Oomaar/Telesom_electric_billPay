@@ -7,6 +7,7 @@
         padding: 6rem 2rem;
         .container {
             display: grid;
+            grid-template-columns: 1fr;
             gap: 1.5rem;
             .user {
                 display: flex;
@@ -102,6 +103,7 @@
                             .input-box {
                                 width: 100%;
                                 display: grid;
+                                gap: 0.5rem;
                                 input {
                                     width: 100%;
                                 }
@@ -109,9 +111,43 @@
                         }
                         .input-box {
                             display: grid;
+                            gap: 0.5rem;
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+@media (max-width: 1100px) {
+    .settings {
+        .page_b {
+            .middle {
+                grid-template-columns: 1fr;
+            }
+        }
+    }
+}
+
+@media (max-width: 800px) {
+    .settings {
+        display: grid;
+        .page_a {
+            width: 100%;
+            min-height: 70vh;
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .settings {
+        .page_a {
+            .container {
+                grid-template-columns: 1fr;
             }
         }
     }

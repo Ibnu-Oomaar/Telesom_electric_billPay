@@ -31,7 +31,21 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs"
+import { Label } from "@/components/ui/label"
 import { useFormik } from "formik";
 import * as yup from "yup"
 import { TbBuildingEstate } from "react-icons/tb";
@@ -123,6 +137,32 @@ function Settings() {
     }
   }, [updateProfileState, updateUserDetailState])
 
+  const [hint, setHint] = useState(false);
+  const [isChecked, setIsChecked] = useState(false)
+  useEffect(() => {
+    const saved = localStorage.getItem("my-switch")
+    if (saved !== null) {
+      setIsChecked(saved === "true")
+    }
+  }, [])
+  const handleChange = (checked: boolean) => {
+    setIsChecked(checked)
+    localStorage.setItem("my-switch", checked.toString())
+  }
+
+
+  const [showAwakening, setShowAwakening] = useState(true);
+  useEffect(() => {
+    const saved = localStorage.getItem("showAwakening");
+    if(saved !== null) {
+      setShowAwakening(saved === "true")
+    }
+  }, [])
+  const handleShowAwakening = (checked: boolean) => {
+    setShowAwakening(checked)
+    localStorage.setItem("showAwakening", checked.toString())
+  }
+
   return (
     <div className="settings">
       <div className="page_a">
@@ -178,37 +218,22 @@ function Settings() {
       </div>
       <div className="page_b bg-gray-50 dark:bg-gray-900">
         <div className="middle">
-          <div className="piece bg-white dark:bg-black">
+          <div className="piece h-[50vh] bg-white dark:bg-black">
             <h2 className="flex items-center gap-2">Account <MdOutlineManageAccounts className="text-[1.8rem]" /></h2>
             <Theme />
           <div className="account">
             <h1>Payment information:</h1>
             <div className="flex justify-between">
-              Automatically bill payment <Switch />
+              Automatically bill payment <Switch checked={isChecked} onCheckedChange={handleChange} />
             </div>
             <div className="flex justify-between">
-              Nativication <Switch />
+              Awakening <Switch checked={showAwakening} onCheckedChange={handleShowAwakening} />
             </div>
           </div>
           <div className="account">
             <h1>Account information:</h1>
-            <AlertDialog>
-            <AlertDialogTrigger className="text-red-600 hover:underline">Change Password</AlertDialogTrigger>
-            <AlertDialogContent>
-              <AlertDialogHeader>
-                <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
-                <AlertDialogDescription>
-                  This action cannot be undone. This will permanently delete your account
-                  and remove your data from our servers.
-                </AlertDialogDescription>
-              </AlertDialogHeader>
-              <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction>Continue</AlertDialogAction>
-              </AlertDialogFooter>
-            </AlertDialogContent>
-          </AlertDialog>  
-                      <AlertDialog>
+            <button onClick={() => setHint(true)} className="text-red-500 hover:underline">Change Password</button>
+          <AlertDialog>
             <AlertDialogTrigger className="text-red-600 hover:underline">Delete Account</AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
@@ -228,8 +253,19 @@ function Settings() {
           </div>
           <div className="piece bg-white dark:bg-black">
             <h2 className="flex items-center gap-2">Edit profile <FiEdit className="text-[1.3rem]" /></h2>
-          <div className="edit_profile">
+              <div className="edit_profile">
             <form onSubmit={formik.handleSubmit}>
+            <Tabs defaultValue="account" className="w-[400px]">
+      <TabsList className="grid w-full grid-cols-2">
+        <TabsTrigger value="account">Account</TabsTrigger>
+        <TabsTrigger onClick={() => setHint(false)} style={{background: hint ? "#e80000": "", color: hint ? "#fff": ""}} value="password">Password</TabsTrigger>
+      </TabsList>
+      <TabsContent value="account">
+        <Card>
+          <CardHeader>
+            <CardTitle>Account</CardTitle>
+            <CardDescription className="grid gap-4">
+              Make changes to your account here. Click save when you're done.
               <div className="header">
                 <div className="input-box">
                   <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="first_name" value={formik.values.first_name} placeholder="First name" />
@@ -270,7 +306,37 @@ function Settings() {
                 <div className="input-box">
                   <Textarea className="h-[80px]" onBlur={formik.handleBlur} onChange={formik.handleChange} name="bio" value={formik.values.bio} placeholder="Bio" />
                 </div>
-                <Button disabled={updateUserDetailState.loading} type="submit">{updateUserDetailState.loading ? <Spinner />: "Save"}</Button>
+            </CardDescription>
+          </CardHeader>
+          <CardFooter className="grid">
+            <Button disabled={updateUserDetailState.loading} type="submit">{updateUserDetailState.loading ? <Spinner />: "Save"}</Button>
+          </CardFooter>
+        </Card>
+      </TabsContent>
+      <TabsContent value="password">
+        <Card>
+          <CardHeader>
+            <CardTitle>Password</CardTitle>
+            <CardDescription>
+              Change your password here. After saving, you'll be logged out.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <div className="space-y-1">
+              <Label htmlFor="current">Current password</Label>
+              <Input id="current" type="password" />
+            </div>
+            <div className="space-y-1">
+              <Label htmlFor="new">New password</Label>
+              <Input id="new" type="password" />
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button>Save password</Button>
+          </CardFooter>
+        </Card>
+      </TabsContent>
+    </Tabs>
             </form>
           </div>
           </div>
