@@ -78,7 +78,7 @@ function Login() {
         <div className="forgot-password">
           <Link to="/auth/forgot_password">Forgot password</Link>
         </div>
-        <Button type="submit" style={{background: loginState.loading ? "#fff": "#000"}}>{loginState.loading ? <Spinner />: "Sign in"}</Button>
+        <Button className="h-[40px] text-[1rem]" type="submit" style={{background: loginState.loading ? "#fff": "#000"}}>{loginState.loading ? <Spinner />: "Sign in"}</Button>
         <div className="form_footer">
           <p>Don't have an account?</p>
           <Link to="/auth/sign_up">Sign up</Link>

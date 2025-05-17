@@ -137,6 +137,29 @@ export const login_user = async (req: Request, res: Response) => {
     }
 }
 
+export const deleteUser = async (req: authrequest, res: Response) => {
+    try {
+
+        await prisma.users.delete({
+            where: {
+                id: req.user_id
+            }
+        });
+
+        res.status(200).json({
+            isSuccess: true,
+            Message: "User delete successfully."
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
 export const update_user_details = async (req: authrequest, res: Response) => {
     try {
 

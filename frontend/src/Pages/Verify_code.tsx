@@ -14,6 +14,7 @@ import { verify_code_fn } from "@/redux/slice/verify_code.slice"
 import { useEffect } from "react"
 import { toast } from "sonner"
 import { useNavigate } from "react-router-dom"
+import Spinner from "@/components/Spinner"
 
 function VerifyCode() {
 
@@ -78,7 +79,7 @@ function VerifyCode() {
 
         <p className="text-red-500 font-bold text-center">{formik.touched.code && formik.errors.code}</p>
 
-        <Button disabled={verifyCodeState.loading} type="submit" className="text-white bg-green-600 hover:bg-green-700">{verifyCodeState.loading ? "Loading...": "Verify"}</Button>
+        <Button disabled={verifyCodeState.loading} type="submit" className="text-white bg-green-600 hover:bg-green-700">{verifyCodeState.loading ? <Spinner />: "Verify"}</Button>
         </form>
       </div>
     </div>

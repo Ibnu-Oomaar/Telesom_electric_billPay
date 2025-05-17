@@ -59,6 +59,8 @@ function About_user() {
     const localImg = localStorage.getItem("profileImg");
     const login = loginState.data?.user
     const register = registerState.data?.user
+    const user_details = localStorage.getItem("update_user_details");
+    const details = user_details ? JSON.parse(user_details) : { user: {} };
 
     const formik = useFormik({
       initialValues: {
@@ -122,14 +124,14 @@ function About_user() {
         <Popover>
           <PopoverTrigger> 
           <div className="pfp" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
-          {localImg ? <img src={localImg} />: login?.profile ? <img src={login.profile} />: register?.profile ? <img src={register.profile} />: <div>{login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
+          {localImg ? <img src={localImg} />: login?.profile ? <img src={login.profile} />: register?.profile ? <img src={register.profile} />: <div>{details.user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{details.user.first_name[0].toUpperCase()}</h2>: login?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
       </div>
           </PopoverTrigger>
           <PopoverContent>
           <div className="grid gap-4">
             <div className="grid gap-4">
               <div className="w-[100px] h-[100px] m-auto rounded-full flex justify-center items-center select-none relative" style={{border: localImg ? "none": login?.profile ? "none": register?.profile ? "none": "1px solid #bbb"}}>
-              {localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
+              {localImg ? <img className="w-full h-full object-cover rounded-full" src={localImg} />: login?.profile ? <img className="w-full h-full object-cover rounded-full" src={login.profile} />: register?.profile ? <img className="w-full h-full object-cover rounded-full" src={register.profile} />: <div>{details.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{details.user.first_name[0].toUpperCase()}</h2>: login?.first_name ? <h2 className="text-[5rem] font-bold">{login.first_name[0].toUpperCase()}</h2>: register?.first_name ? <h2 className="text-[5rem] font-bold">{register.first_name[0].toUpperCase()}</h2>: null}</div>}
               </div>
               <div className="name text-center">
               <div>{login?.first_name && login?.last_name ? <h2 className="text-[1.5rem] font-bold">{login.first_name} {login.last_name}</h2>: register?.first_name && register.last_name ? <h2 className="text-[1.5rem] font-bold">{register.first_name} {register.last_name}</h2>: null}</div>
@@ -180,7 +182,7 @@ function About_user() {
                 </AlertDialogHeader>
                 <AlertDialogFooter>
                   <AlertDialogCancel>Cancel</AlertDialogCancel>
-                  <AlertDialogAction disabled={updateRoleState.loading} type="submit">are you sure</AlertDialogAction>
+                  <AlertDialogAction disabled={updateRoleState.loading} type="submit">Continue</AlertDialogAction>
                 </AlertDialogFooter>
                   </form>
               </AlertDialogContent>

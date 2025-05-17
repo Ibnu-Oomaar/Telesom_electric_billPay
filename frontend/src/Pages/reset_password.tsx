@@ -11,6 +11,7 @@ import { FaEye } from "react-icons/fa";
 import { reset_password_fn } from "@/redux/slice/reset_password.slice";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+import Spinner from "@/components/Spinner";
 
 function ResetPassword() {
 
@@ -82,7 +83,7 @@ function ResetPassword() {
             </div>
             <p className="text-red-500 font-bold">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
             </div>
-        <Button disabled={resetPasswordState.loading} type="submit">{resetPasswordState.loading ? "Loading...": "Save"}</Button>
+        <Button disabled={resetPasswordState.loading} type="submit">{resetPasswordState.loading ? <Spinner />: "Save"}</Button>
         </form>
       </div>
     </div>

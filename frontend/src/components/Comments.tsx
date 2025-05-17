@@ -29,6 +29,7 @@ import {
     AlertDialogTitle,
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog"  
+import Spinner from "./Spinner";
 
 dayjs.extend(relativeTime);
 
@@ -43,6 +44,8 @@ function Comments() {
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const deleteCommentState = useSelector((state: RootState) => state.delete_comment_slice);
     const owner = useSelector((state: RootState) => state.owner_Slice);
+    const user_details = localStorage.getItem("update_user_details");
+    const details = user_details ? JSON.parse(user_details) : { user: {} };
     const localImg = localStorage.getItem("profileImg");
     const [follow, setFollow] = useState(false);
     const toggleFollow = () => {
@@ -97,7 +100,7 @@ function Comments() {
             <div className="create">
                 <div className="profile">
                     <div className="image" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
-                    {localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{loginState.data?.user?.first_name ? <h2>{loginState.data.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name[0].toUpperCase()}</h2>: null}</div>}
+                    {localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{details.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{details.user.first_name[0].toUpperCase()}</h2>: loginState.data?.user?.first_name ? <h2>{loginState.data.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name[0].toUpperCase()}</h2>: null}</div>}
                     </div>
                 </div>
 
@@ -106,7 +109,7 @@ function Comments() {
                     <Textarea onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.text} name="text" className="h-[100px]" placeholder="Comment" />
                     <div className="btn_send">
                     <p className="text-red-600 font-bold">{formik.touched.text && formik.errors.text}</p>
-                    <Button type="submit" className="w-[150px] h-[40px] rounded-full text-[1.3rem]">{create_comment_state.loading ?"Loading...": "Send"}</Button>
+                    <Button type="submit" className="w-[150px] h-[40px] rounded-full text-[1.3rem]">{create_comment_state.loading ? <Spinner />: "Send"}</Button>
                     </div>
                 </div>
                 </form>

@@ -53,13 +53,17 @@ import { update_user_details_fn } from "@/redux/slice/update_user_details.slice"
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch"
 import { Theme } from "@/components/theme";
+import { delete_userFn, deleteUser } from "@/redux/slice/delete_user.slice";
+import { useNavigate } from "react-router-dom";
 
 
 function Settings() {
 
+  const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
+  const deleteUserState = useSelector((state: RootState) => state.delete_user_slice);
   const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
   const updateUserDetailState = useSelector((state: RootState) => state.update_user_details_slice);
   const localImg = localStorage.getItem("profileImg");
@@ -129,13 +133,25 @@ function Settings() {
     if(updateProfileState.error) {
       toast.error(updateProfileState.error)
     }
+  }, [updateProfileState])
+
+  useEffect(() => {
     if(updateUserDetailState.error) {
       toast.error(updateUserDetailState.error)
     }
     if(updateUserDetailState.data.isSuccess) {
       formik.resetForm();
     }
-  }, [updateProfileState, updateUserDetailState])
+  }, [updateUserDetailState])
+
+  useEffect(() => {
+    if(deleteUserState.error) {
+      toast.error(deleteUserState.error)
+    }
+    if(deleteUserState.data.isSuccess) {
+      toast.success(deleteUserState.data.Message)
+    }
+  }, [deleteUserState])
 
   const [hint, setHint] = useState(false);
   const [isChecked, setIsChecked] = useState(false)
@@ -169,7 +185,7 @@ function Settings() {
         <div className="container">
           <div className="user">
             <div className="profile" style={{border: localImg ? "none": loginState.data?.user?.profile ? "none": registerState.data?.user?.profile ? "none": "1px solid #bbb"}}>
-              {loading ? <Spinner />: localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{loginState.data?.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{loginState.data?.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{registerState.data?.user.first_name[0].toUpperCase()}</h2>: null}</div>}
+              {loading ? <Spinner />: localImg ? <img src={localImg} />: loginState.data?.user?.profile ? <img src={loginState.data.user.profile} />: registerState.data?.user?.profile ? <img src={registerState.data.user.profile} />: <div>{details.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{details.user.first_name[0].toUpperCase()}</h2>: loginState.data?.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{loginState.data?.user.first_name[0].toUpperCase()}</h2>: registerState.data?.user?.first_name ? <h2 className="flex justify-center items-center text-[5rem] font-bold border-none">{registerState.data?.user.first_name[0].toUpperCase()}</h2>: null}</div>}
               <div onClick={() => fileInput.current?.click()} className="w-7 h-7 rounded-full flex justify-center items-center dark:text-white text-black bg-white dark:bg-black absolute z-[2] left-[0] right-[0] m-auto bottom-[-5rem] top-10 cursor-pointer"><input ref={fileInput} onChange={upload} type="file" style={{display: "none"}} /><FiEdit /></div>
             </div>
             <div className="name">
@@ -245,7 +261,12 @@ function Settings() {
               </AlertDialogHeader>
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
-                <AlertDialogAction>Continue</AlertDialogAction>
+                <AlertDialogAction onClick={() => {
+                  dispatch(delete_userFn(loginState.data.token || registerState.data.token)),
+                  dispatch(deleteUser());
+                  navigate("/");
+                  window.location.reload();
+                  }}>Continue</AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>
           </AlertDialog> 

@@ -9,6 +9,7 @@ import { forgot_password_fn } from "@/redux/slice/forgot_password.slice";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
+import Spinner from "@/components/Spinner";
 
 function Forgot_password() {
 
@@ -54,7 +55,7 @@ function Forgot_password() {
                 <Input onBlur={formik.handleBlur} onChange={formik.handleChange} type="email" name="email" value={formik.values.email} placeholder="Enter your email" />
                 <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
             </div>
-            <Button disabled={forgotPasswordState.loading} type="submit">{forgotPasswordState.loading ? "Loading...": "Send"}</Button>
+            <Button disabled={forgotPasswordState.loading} type="submit">{forgotPasswordState.loading ? <Spinner />: "Send"}</Button>
         </form>
       </div>
     </div>

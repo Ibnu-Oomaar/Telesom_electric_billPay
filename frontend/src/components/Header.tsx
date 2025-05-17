@@ -38,7 +38,7 @@ function Header() {
               const path = link === "Home" ? "/": `/${link.toLowerCase().replace(/\s+/g, "_")}`
               return (
               <motion.li key={i} variants={itemVariants}>
-                <Link to={path}>{link}</Link>
+                <Link className="before:bg-black dark:before:bg-white" to={path}>{link}</Link>
               </motion.li>
             )})}
           </motion.ul>

@@ -23,11 +23,13 @@ import { transfer_by_edahab_slice } from './slice/transfer_by_edahab.slice'
 import { list_user_by_phoneNumber_Slice } from './slice/list_user_by_phone_number.slice'
 import { delete_comment_slice } from './slice/delete_comment.slice'
 import { update_user_details_slice } from './slice/update_user_details.slice'
+import { delete_user_slice } from './slice/delete_user.slice'
 
 export const store = configureStore({
   reducer: {
     registerSlice: registerSlice.reducer,
     loginSlice: loginSlice.reducer,
+    delete_user_slice: delete_user_slice.reducer,
     updateProfileSlice: updateProfileSlice.reducer,
     adminsSlice: adminsSlice.reducer,
     update_role_Slice: update_role_Slice.reducer,
