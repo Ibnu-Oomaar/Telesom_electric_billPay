@@ -314,7 +314,7 @@ function Settings() {
       </TabsList>
         <form onSubmit={formik.handleSubmit}>
       <TabsContent value="account">
-        <Card>
+        <Card className="rounded-md">
           <CardHeader>
             <CardTitle>Account</CardTitle>
             <CardDescription className="grid gap-4">
@@ -369,7 +369,7 @@ function Settings() {
             </form>
             <form onSubmit={changePassword.handleSubmit}>
       <TabsContent value="password">
-        <Card>
+        <Card className="rounded-md">
           <CardHeader>
             <CardTitle>Password</CardTitle>
             <CardDescription>
