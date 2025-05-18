@@ -24,11 +24,13 @@ import { list_user_by_phoneNumber_Slice } from './slice/list_user_by_phone_numbe
 import { delete_comment_slice } from './slice/delete_comment.slice'
 import { update_user_details_slice } from './slice/update_user_details.slice'
 import { delete_user_slice } from './slice/delete_user.slice'
+import { change_password_slice } from './slice/chnage_password.slice'
 
 export const store = configureStore({
   reducer: {
     registerSlice: registerSlice.reducer,
     loginSlice: loginSlice.reducer,
+    change_password_slice: change_password_slice.reducer,
     delete_user_slice: delete_user_slice.reducer,
     updateProfileSlice: updateProfileSlice.reducer,
     adminsSlice: adminsSlice.reducer,

@@ -55,6 +55,7 @@ import { Switch } from "@/components/ui/switch"
 import { Theme } from "@/components/theme";
 import { delete_userFn, deleteUser } from "@/redux/slice/delete_user.slice";
 import { useNavigate } from "react-router-dom";
+import { change_passwordFn } from "@/redux/slice/chnage_password.slice";
 
 
 function Settings() {
@@ -63,6 +64,7 @@ function Settings() {
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
+  const changePasswordState = useSelector((state: RootState) => state.change_password_slice);
   const deleteUserState = useSelector((state: RootState) => state.delete_user_slice);
   const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
   const updateUserDetailState = useSelector((state: RootState) => state.update_user_details_slice);
@@ -129,6 +131,26 @@ function Settings() {
           }),
       });
 
+  const changePassword = useFormik({
+          initialValues: {
+              CurrentPassword: "",
+              NewPassword: "",
+              token: loginState.data.token || registerState.data.token
+          },
+          onSubmit(values) {
+              const data = {
+                  CurrentPassword: values.CurrentPassword,
+                  NewPassword: values.NewPassword,
+                  token: values.token
+              }
+              dispatch(change_passwordFn(data));
+          },
+          validationSchema: yup.object({
+              CurrentPassword: yup.string().min(8, "Current password must be at least 8 characters").required("Current password is required"),
+              NewPassword: yup.string().min(8, "New password must be at least 8 characters").required("New password is required")
+          }),
+      });
+
   useEffect(() => {
     if(updateProfileState.error) {
       toast.error(updateProfileState.error)
@@ -146,12 +168,22 @@ function Settings() {
 
   useEffect(() => {
     if(deleteUserState.error) {
-      toast.error(deleteUserState.error)
+      toast.error(deleteUserState.error);
     }
     if(deleteUserState.data.isSuccess) {
-      toast.success(deleteUserState.data.Message)
+      toast.success(deleteUserState.data.Message);
     }
   }, [deleteUserState])
+
+  useEffect(() => {
+    if(changePasswordState.error) {
+      toast.error(changePasswordState.error);
+    }
+    if(changePasswordState.data.isSuccess) {
+      toast.success(changePasswordState.data.Message);
+      changePassword.resetForm();
+    }
+  }, [changePasswordState])
 
   const [hint, setHint] = useState(false);
   const [isChecked, setIsChecked] = useState(false)
@@ -275,12 +307,12 @@ function Settings() {
           <div className="piece bg-white dark:bg-black">
             <h2 className="flex items-center gap-2">Edit profile <FiEdit className="text-[1.3rem]" /></h2>
               <div className="edit_profile">
-            <form onSubmit={formik.handleSubmit}>
             <Tabs defaultValue="account" className="w-[400px]">
       <TabsList className="grid w-full grid-cols-2">
         <TabsTrigger value="account">Account</TabsTrigger>
         <TabsTrigger onClick={() => setHint(false)} style={{background: hint ? "#e80000": "", color: hint ? "#fff": ""}} value="password">Password</TabsTrigger>
       </TabsList>
+        <form onSubmit={formik.handleSubmit}>
       <TabsContent value="account">
         <Card>
           <CardHeader>
@@ -334,6 +366,8 @@ function Settings() {
           </CardFooter>
         </Card>
       </TabsContent>
+            </form>
+            <form onSubmit={changePassword.handleSubmit}>
       <TabsContent value="password">
         <Card>
           <CardHeader>
@@ -345,20 +379,22 @@ function Settings() {
           <CardContent className="space-y-2">
             <div className="space-y-1">
               <Label htmlFor="current">Current password</Label>
-              <Input id="current" type="password" />
+              <Input onBlur={changePassword.handleBlur} onChange={changePassword.handleChange} name="CurrentPassword" value={changePassword.values.CurrentPassword} id="current" type="password" />
+              <p className="text-red-500 font-bold">{changePassword.touched.CurrentPassword && changePassword.errors.CurrentPassword}</p>
             </div>
             <div className="space-y-1">
               <Label htmlFor="new">New password</Label>
-              <Input id="new" type="password" />
+              <Input onBlur={changePassword.handleBlur} onChange={changePassword.handleChange} name="NewPassword" value={changePassword.values.NewPassword} id="new" type="password" />
+              <p className="text-red-500 font-bold">{changePassword.touched.NewPassword && changePassword.errors.NewPassword}</p>
             </div>
           </CardContent>
           <CardFooter>
-            <Button>Save password</Button>
+            <Button type="submit">Save password</Button>
           </CardFooter>
         </Card>
       </TabsContent>
-    </Tabs>
             </form>
+    </Tabs>
           </div>
           </div>
         </div>

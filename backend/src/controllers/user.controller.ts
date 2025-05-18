@@ -1,6 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
-import { ILogin_user_pyload, IRegister_user_pyload, IUpdate_user_details_pyload, Role } from "../types/user.type";
+import { IChange_password_pyload, ILogin_user_pyload, IRegister_user_pyload, IUpdate_user_details_pyload, Role } from "../types/user.type";
 const prisma = new PrismaClient();
 import argon2 from "argon2"
 import { generate_token } from "../helpers/jwt";
@@ -128,6 +128,62 @@ export const login_user = async (req: Request, res: Response) => {
             token: token
         });
         
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+}
+
+export const changePassword = async (req: authrequest, res: Response) => {
+    try {
+
+        const data: IChange_password_pyload = req.body;
+
+        const user = await prisma.users.findFirst({
+            where: {
+                id: req.user_id
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found"
+            });
+
+            return;
+        }
+
+        const verify = await argon2.verify(user.password, data.CurrentPassword)
+
+        if(!verify) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Incorrect password"
+            });
+
+            return;
+        }
+
+        const hashed = await argon2.hash(data.NewPassword)
+
+        await prisma.users.update({
+            where: {
+                id: req.user_id
+            },
+            data: {
+                password: hashed
+            }
+        });
+        
+        res.status(201).json({
+            isSuccess: true,
+            Message: "Sucessfully change your password"
+        });
+
     } catch (error) {
         console.log(error)
         res.status(500).json({

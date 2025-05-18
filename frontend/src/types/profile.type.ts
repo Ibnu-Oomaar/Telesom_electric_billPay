@@ -16,7 +16,7 @@ export interface Profile {
 }
 
 export interface IUpdateProfileBody {
-    profile: string;
+    profile: string | null;
     token: string;
 }
 

@@ -66,6 +66,17 @@ export interface ILogin_user_body {
     password: string;
 }
 
+export interface IChange_password_response {
+      isSuccess: boolean;
+    Message:   string;
+}
+
+export interface IChange_password_body {
+    CurrentPassword: string;
+    NewPassword: string;
+    token: string;
+}
+
 export interface IDelete_user_response {
     isSuccess: boolean;
     Message:   string;

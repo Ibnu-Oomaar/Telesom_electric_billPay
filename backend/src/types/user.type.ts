@@ -8,12 +8,17 @@ export interface IRegister_user_pyload {
     email: string;
     password: string;
     confirm_password: string;
-    profile: string;
+    profile: string | null;
 } 
 
 export interface ILogin_user_pyload {
     email: string;
     password: string;
+}
+
+export interface IChange_password_pyload {
+    CurrentPassword: string;
+    NewPassword: string;
 }
 
 export interface Role {
