@@ -56,6 +56,8 @@ import { Theme } from "@/components/theme";
 import { delete_userFn, deleteUser } from "@/redux/slice/delete_user.slice";
 import { useNavigate } from "react-router-dom";
 import { change_passwordFn } from "@/redux/slice/chnage_password.slice";
+import { IoMdEyeOff } from "react-icons/io";
+import { FaEye } from "react-icons/fa";
 
 
 function Settings() {
@@ -211,6 +213,8 @@ function Settings() {
     localStorage.setItem("showAwakening", checked.toString())
   }
 
+  const [showEmail, setShowEmail] = useState(false);
+
   return (
     <div className="settings">
       <div className="page_a">
@@ -243,8 +247,16 @@ function Settings() {
             <h2>+252 {details.user?.phone_number ? details.user.phone_number.slice(1, 10): loginState.data?.user?.phone_number ? loginState.data.user.phone_number.slice(1, 10): registerState.data?.user?.phone_number.slice(1, 10)}</h2>
             </div>
               <div className="name">
-              <h2 className="text-gray-500 select-none"><MdOutlineMailOutline className="text-[1.2rem]" />Email: </h2>
-              <h2 className="email">{details.user?.email ? details.user.email: loginState.data?.user?.email ? loginState.data.user.email: registerState.data?.user?.email }</h2>
+                <h2 className="text-gray-500 select-none"><MdOutlineMailOutline className="text-[1.2rem]" />Email: </h2>
+                {
+                  showEmail ? <div className="email">
+                    <h2>{details.user?.email ? details.user.email: loginState.data?.user?.email ? loginState.data.user.email: registerState.data?.user?.email }</h2>
+                    <FaEye onClick={() => setShowEmail(false)} className="icon" />
+                  </div>: <div className="email">
+                 <h2>{(() => { const email = details.user?.email || loginState.data?.user?.email || registerState.data?.user?.email; if (!email) return ''; const [localPart, domain] = email.split('@'); const visible = localPart.slice(0, 2); const hiddenLength = localPart.length - 2; const hidden = '*'.repeat(hiddenLength); return `${visible}${hidden}@${domain}`;})()}</h2>
+                <IoMdEyeOff onClick={() => setShowEmail(true)} className="icon" />
+                  </div>
+                }
               </div>
             </div>
           </div>
