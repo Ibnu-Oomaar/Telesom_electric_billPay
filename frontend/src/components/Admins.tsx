@@ -22,7 +22,8 @@ function Admins() {
         <div className="system">
         {adminsState.data?.ADMINS?.map((e) => 
             <div className="admins_user" key={e.id}>
-            <div className="profile" style={{border: e.profile ? "none": "1px solid #bbb"}}>
+            <div className="flex_div">
+                <div className="profile" style={{border: e.profile ? "none": "1px solid #bbb"}}>
                 {e.profile ? <img src={e.profile} />: <h2>{e.first_name[0].toUpperCase()}</h2>}
             </div>
             <div className="admin_details">
@@ -30,8 +31,9 @@ function Admins() {
                 <h2>{e.first_name}</h2>
                 <div className="role"><TiTick /></div>
                 </div>
-                <p>{e.email}</p>
             </div>
+            </div>
+            <small>{e.bio}</small>
         </div>
         )}
         </div>

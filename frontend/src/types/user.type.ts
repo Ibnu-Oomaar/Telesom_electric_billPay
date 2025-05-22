@@ -123,6 +123,7 @@ export interface Admin {
     profile:      null | string;
     last_login:   Date;
     role:         string;
+    bio: string;
 }
 
 export interface IUpdate_role_response {
