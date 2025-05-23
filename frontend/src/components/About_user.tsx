@@ -107,10 +107,10 @@ function About_user() {
         Awakening.resetForm();
       }
       if(createAwakeningState.error) {
-        toast.error(createAwakeningState.error)
+        toast.error(createAwakeningState.error);
       }
       if(updateRoleState.error) {
-        toast.error(updateRoleState.error)
+        toast.error(updateRoleState.error);
       }
     }, [
       updateRoleState.data.isSuccess,
