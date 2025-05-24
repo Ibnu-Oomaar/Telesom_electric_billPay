@@ -26,6 +26,7 @@ import { registerFn } from "@/redux/slice/auth/register.slice";
 import { toast } from "sonner";
 import { FaEye } from "react-icons/fa";
 import { IoMdEyeOff } from "react-icons/io";
+import { cloud_name, upload_preset } from "@/Helpers/cloudinary";
 
 
 function Register() {
@@ -90,9 +91,9 @@ function Register() {
                 setLoading(true);
                 const data = new FormData();
                 data.append("file", file[0]);
-                data.append("upload_preset", "store for test")
-                data.append("cloud_name", "dux4c1p8b")
-                const res = await axios.post("https://api.cloudinary.com/v1_1/dux4c1p8b/image/upload", data);
+                data.append("upload_preset", `${upload_preset}`)
+                data.append("cloud_name", `${cloud_name}`)
+                const res = await axios.post(`https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`, data);
     
                 if(res.data.secure_url) {
                     setImg(res.data.secure_url);

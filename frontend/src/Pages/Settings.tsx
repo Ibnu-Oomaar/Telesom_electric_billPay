@@ -58,6 +58,7 @@ import { useNavigate } from "react-router-dom";
 import { change_passwordFn } from "@/redux/slice/chnage_password.slice";
 import { IoMdEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
+import { cloud_name, upload_preset } from "@/Helpers/cloudinary";
 
 
 function Settings() {
@@ -83,9 +84,9 @@ function Settings() {
               setLoading(true);
               const data = new FormData();
               data.append("file", file[0]);
-              data.append("upload_preset", "store for test");
-              data.append("cloud_name", "dux4c1p8b");
-              const res = await axios.post("https://api.cloudinary.com/v1_1/dux4c1p8b/image/upload", data);
+              data.append("upload_preset", `${upload_preset}`);
+              data.append("cloud_name", `${cloud_name}`);
+              const res = await axios.post(`https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`, data);
   
               if(res.data.secure_url) {
                   setLoading(false);

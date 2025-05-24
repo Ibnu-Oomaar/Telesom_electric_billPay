@@ -14,7 +14,9 @@ function Question() {
 
     <Accordion type="single" collapsible className="my-24 w-[80%]">
       <h2>Everything You Need to Know!</h2>
-        General Questions:
+        <div className="font-bold text-[1.5rem]">
+          General Questions:
+        </div>
       <AccordionItem value="item-1">
         <AccordionTrigger>What is {COMPANY_NAME}?</AccordionTrigger>
         <AccordionContent>
@@ -36,7 +38,7 @@ function Question() {
         </AccordionContent>
       </AccordionItem>
 
-      <div className="dash mt-8 text-lg">
+      <div className="dash mt-8 text-lg font-bold text-[1.5rem]">
       Payment & Transactions:
       </div>
 
@@ -68,7 +70,7 @@ function Question() {
         </AccordionContent>
       </AccordionItem>
 
-      <div className="dash mt-8 text-lg">
+      <div className="dash mt-8 text-lg font-bold text-[1.5rem]">
       Security & Privacy:
       </div>
 
@@ -86,7 +88,7 @@ function Question() {
         </AccordionContent>
       </AccordionItem>
 
-      <div className="dash mt-8 text-lg">
+      <div className="dash mt-8 text-lg font-bold text-[1.5rem]">
       User Accounts & Support:
       </div>
 
