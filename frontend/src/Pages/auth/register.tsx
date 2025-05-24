@@ -73,7 +73,7 @@ function Register() {
             first_name: yup.string().min(3, "First name must be at least 3 characters").required("First name is required"),
             last_name: yup.string().min(3, "Last name must be at least 3 characters").required("Last name is required"),
             state: yup.string().required("State is required"),
-            phone_number: yup.string().required("phone number is required and must be a number"),
+            phone_number: yup.string().required("Phone number is required and must be a number"),
             email: yup.string().email("Please enter a valid email").required("Email is required"),
             password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
             confirm_password: yup.string().oneOf([yup.ref("password")], "Passwords must match").min(8, "Confirm password must be at least 8 characters").required("Confirm password is required")

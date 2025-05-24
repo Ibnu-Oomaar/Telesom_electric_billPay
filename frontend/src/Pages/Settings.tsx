@@ -227,7 +227,7 @@ function Settings() {
             <div className="name">
               <div className="top">
               <h2>
-              {loginState.data?.user?.first_name && loginState.data?.user?.last_name ? <h2>{loginState.data.user.first_name} {loginState.data.user.last_name}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.last_name ? <h2>{registerState.data.user.first_name} {registerState.data.user.last_name}</h2>: null}
+              {details.user?.first_name && details.user?.last_name ? <h2>{details.user.first_name} {details.user.last_name}</h2>: loginState.data?.user?.first_name && loginState.data?.user?.last_name ? <h2>{loginState.data.user.first_name} {loginState.data.user.last_name}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.last_name ? <h2>{registerState.data.user.first_name} {registerState.data.user.last_name}</h2>: null}
               </h2>
               <h2 className="text-gray-400">#ERD246534</h2>
               </div>
