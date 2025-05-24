@@ -21,9 +21,9 @@ function Dashboard_user_detail() {
   const edahabBlance = useSelector((state: RootState) => state.get_my_edahan_balance_slice);
 
   useEffect(() => {
-    dispatch(get_my_credit_balanceFn(loginState.data.token || registerState.data.token))
-    dispatch(get_my_zaad_balanceFn(loginState.data.token || registerState.data.token))
-    dispatch(get_my_edahan_balanceFn(loginState.data.token || registerState.data.token))
+    dispatch(get_my_credit_balanceFn(loginState.data.token || registerState.data.token));
+    dispatch(get_my_zaad_balanceFn(loginState.data.token || registerState.data.token));
+    dispatch(get_my_edahan_balanceFn(loginState.data.token || registerState.data.token));
   }, [dispatch])
 
   return (
