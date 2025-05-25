@@ -25,7 +25,7 @@ function MyBills() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
 
   useEffect(() => {
-    dispatch(get_all_my_bills_fn(loginState.data.token || registerState.data.token))
+    dispatch(get_all_my_bills_fn(loginState.data.token || registerState.data.token));
   }, [dispatch])
 
   return (
