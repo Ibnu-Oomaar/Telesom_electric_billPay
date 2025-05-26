@@ -7,7 +7,7 @@ import { AppDispatch, RootState } from "@/redux/store"
 import { toast } from "sonner"
 import * as yup from "yup"
 import Spinner from "@/components/Spinner"
-import { transfer_by_edahabFn } from "@/redux/slice/transfer_by_edahab.slice"
+import { pay_bill_by_zaadFn } from "@/redux/slice/pay_bill_by_zaad.slice"
 
 function Pay_bill_by_zaad() {
 
@@ -43,7 +43,7 @@ function Pay_bill_by_zaad() {
         secret_key: values.secret_key,
         token: values.token
       }
-      dispatch(transfer_by_edahabFn(data))
+      dispatch(pay_bill_by_zaadFn(data))
     },
     validationSchema: yup.object({
       phone_number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),

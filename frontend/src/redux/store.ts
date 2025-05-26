@@ -25,6 +25,7 @@ import { delete_comment_slice } from './slice/delete_comment.slice'
 import { update_user_details_slice } from './slice/update_user_details.slice'
 import { delete_user_slice } from './slice/delete_user.slice'
 import { change_password_slice } from './slice/chnage_password.slice'
+import { pay_bill_by_zaad_slice } from './slice/pay_bill_by_zaad.slice'
 
 export const store = configureStore({
   reducer: {
@@ -48,6 +49,7 @@ export const store = configureStore({
     verify_code_slice: verify_code_slice.reducer,
     reset_password_slice: reset_password_slice.reducer,
     pay_bill_slice: pay_bill_slice.reducer,
+    pay_bill_by_zaad_slice: pay_bill_by_zaad_slice.reducer,
     get_all_my_bill_slice: get_all_my_bill_slice.reducer,
     get_my_credit_balance_slice: get_my_credit_balance_slice.reducer,
     get_my_zaad_balance_slice: get_my_zaad_balance_slice.reducer,

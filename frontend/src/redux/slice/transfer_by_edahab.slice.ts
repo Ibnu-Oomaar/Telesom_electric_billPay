@@ -1,5 +1,5 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
-import { ITransfer_money_body, ITransfer_money_response } from "@/types/balance.type";
+import { Sim_body, ITransfer_money_response } from "@/types/balance.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import axios, { AxiosError } from "axios";
 
@@ -10,7 +10,7 @@ const initialState = {
     error: ""
 }
 
-export const transfer_by_edahabFn = createAsyncThunk("transfer_by_edahab", async(data: ITransfer_money_body,{rejectWithValue}) => {
+export const transfer_by_edahabFn = createAsyncThunk("transfer_by_edahab", async(data: Sim_body,{rejectWithValue}) => {
     try {
 
         const res = await axios.post(`${BASE_API_URL}/users/send-money-by-edahab`, data, {

@@ -33,3 +33,4 @@ export interface IPay_bill_body {
     amount: string,
     token: string;
 }
+
