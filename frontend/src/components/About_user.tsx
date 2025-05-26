@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Button } from "./ui/button";
 import { logout } from "@/redux/slice/auth/login.slice";
-import { BiMessageAltMinus } from "react-icons/bi";
 import { HiLogout } from "react-icons/hi";
   import {
     Select,
@@ -41,7 +40,7 @@ import { update_role_Fn } from "@/redux/slice/update_role.slice";
 import { list_user_by_email_Fn } from "@/redux/slice/list_user_by_email.slice";
 import { MdNotificationsActive } from "react-icons/md";
 import { FcInvite } from "react-icons/fc";
-import { IoMdContacts, IoMdSettings } from "react-icons/io";
+import { IoMdSettings } from "react-icons/io";
 import { Textarea } from "./ui/textarea";
 import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
 import { regout } from "@/redux/slice/auth/register.slice";
@@ -209,9 +208,7 @@ function About_user() {
                 </AlertDialogContent>
               </AlertDialog>
           <Button onClick={() => navigate("/settings")} className="rounded-full flex justify-start"><IoMdSettings />Setting</Button>
-          <Button className="rounded-full flex justify-start"><BiMessageAltMinus />Inbox</Button>
-          <Button className="rounded-full flex justify-start"><IoMdContacts />Contacts</Button>
-          {loginState.data.isSuccess ? <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>: registerState.data.isSuccess && <Button variant={"destructive"} className="h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(regout()), navigate("/")}}><HiLogout />Logout</Button>}
+          {loginState.data.isSuccess ? <Button variant={"destructive"} className="mt-12 h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>: registerState.data.isSuccess && <Button variant={"destructive"} className="mt-12 h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(regout()), navigate("/")}}><HiLogout />Logout</Button>}
           </div>
           </PopoverContent>
         </Popover>
