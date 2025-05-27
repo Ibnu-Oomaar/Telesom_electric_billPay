@@ -17,6 +17,7 @@ function Pay_bill_by_zaad() {
   const edahabState = useSelector((state: RootState) => state.transfer_by_edahab_slice);
   const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
   const user = list_user_by_phone_number.data?.user
+  const amount = "55"
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num)
@@ -32,7 +33,7 @@ function Pay_bill_by_zaad() {
   const formik = useFormik({
     initialValues: {
       phone_number: "",
-      amount: "",
+      amount: amount,
       secret_key: "",
       token: loginState.data.token || registerState.data.token
     },
@@ -47,7 +48,6 @@ function Pay_bill_by_zaad() {
     },
     validationSchema: yup.object({
       phone_number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
-      amount: yup.string().min(1, "You can only send money between $1 --- $99").max(2, "You can only send money between $1 --- $99").required("amount is required!"),
       secret_key: yup.string().min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
   });
@@ -80,11 +80,6 @@ function Pay_bill_by_zaad() {
                       <div className="name text-[1.2rem]">{user?.first_name} {user?.last_name}</div>
                       <div className="phone_number text-[2rem] font-bold">{user?.phone_number}</div>
                     </div>: null}
-            <div className="input-box">
-            Amount
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="amount" value={formik.values.amount} placeholder="Enter money amount" />
-            <p className="text-red-500 font-bold">{formik.touched.amount && formik.errors.amount}</p>
-            </div>
             <div className="input-box">
               Secret key
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />

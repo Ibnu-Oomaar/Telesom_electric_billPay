@@ -109,7 +109,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
 
         const user = await prisma.users.findFirst({
             where: {
-                id: req.user_id
+                phone_number: data.number
             },
             include: {
                 balance: {
@@ -143,13 +143,13 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
                 number: data.number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
-                user_id: req.user_id!
+                user_id: user.id
             }
         });
 
         await prisma.balance.update({
             where: {
-                user_id: req.user_id
+                user_id: user.id
             },
             data: {
                 zaad_balance: user.balance?.zaad_balance! - parseFloat(data.amount)
@@ -169,6 +169,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
         });
     }
 }
+
 export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
     try {
 
