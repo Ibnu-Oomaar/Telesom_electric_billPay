@@ -24,7 +24,7 @@ function Awakening() {
       dispatch(get_all_awakeningFn(loginState.data.token || registerState.data.token));
     }
     dispatch(get_all_awakeningFn(loginState.data.token || registerState.data.token));
-  }, [dispatch, createAwakeningState.data])
+  }, [dispatch, createAwakeningState.data.isSuccess])
 
   return (
     <div className="awakening bg-white dark:bg-gray-900">

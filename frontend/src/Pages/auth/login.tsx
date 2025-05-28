@@ -51,7 +51,7 @@ function Login() {
        if(loginState.error) {
            toast.error(loginState.error);
        }
-  }, [loginState, loginState.error]);
+  }, [loginState]);
 
   return (
     <div className="login bg-white dark:bg-[#040D12]">

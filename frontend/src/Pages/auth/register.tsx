@@ -115,7 +115,7 @@ function Register() {
         if(registerState.error) {
             toast.error(registerState.error);
         }
-    }, [registerState, registerState.error]);
+    }, [registerState]);
 
 
     return (
