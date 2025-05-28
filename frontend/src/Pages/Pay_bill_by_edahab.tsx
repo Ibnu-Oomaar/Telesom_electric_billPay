@@ -54,11 +54,11 @@ function Pay_bill_by_edahab() {
 
   useEffect(() => {
     if(edahabState.data.isSuccess) {
-      toast.success(edahabState.data.Message)
+      toast.success(edahabState.data.Message);
       formik.resetForm();
     }
     if(edahabState.error) {
-      toast.error(edahabState.error)
+      toast.error(edahabState.error);
     }
   }, [edahabState])
 
