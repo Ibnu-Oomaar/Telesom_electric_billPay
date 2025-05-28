@@ -108,15 +108,16 @@ function About_user() {
       if(createAwakeningState.error) {
         toast.error(createAwakeningState.error);
       }
+    }, [
+      createAwakeningState.data.isSuccess,
+      createAwakeningState.error,
+    ]);
+
+    useEffect(() => {
       if(updateRoleState.error) {
         toast.error(updateRoleState.error);
       }
-    }, [
-      updateRoleState.data.isSuccess,
-      createAwakeningState.data.isSuccess,
-      createAwakeningState.error,
-      updateRoleState.error,
-    ]);
+    }, [updateRoleState.error])
 
   return (
     <div className="about_user">
