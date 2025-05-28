@@ -1,23 +1,23 @@
-import { useEffect } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useFormik } from "formik"
 import { useDispatch, useSelector } from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store"
-import { toast } from "sonner"
 import * as yup from "yup"
 import Spinner from "@/components/Spinner"
 import { pay_bill_by_zaadFn } from "@/redux/slice/pay_bill_by_zaad.slice"
+import { useEffect } from "react"
+import { toast } from "sonner"
 
 function Pay_bill_by_zaad() {
 
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
-  const edahabState = useSelector((state: RootState) => state.transfer_by_edahab_slice);
+  const payBillByZaad = useSelector((state: RootState) => state.pay_bill_by_zaad_slice)
   const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
   const user = list_user_by_phone_number.data?.user
-  const amount = "55"
+  const amount = "28"
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num)
@@ -53,14 +53,13 @@ function Pay_bill_by_zaad() {
   });
 
   useEffect(() => {
-    if(edahabState.data.isSuccess) {
-      toast.success(edahabState.data.Message)
-      formik.resetForm();
+    if(payBillByZaad.data.isSuccess) {
+      toast.success(payBillByZaad.data.Message);
     }
-    if(edahabState.error) {
-      toast.error(edahabState.error)
+    if(payBillByZaad.error) {
+      toast.error(payBillByZaad.error);
     }
-  }, [edahabState])
+  }, [payBillByZaad])
 
   return (
     <div className="edahab">
@@ -85,7 +84,7 @@ function Pay_bill_by_zaad() {
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />
             <p className="text-red-500 font-bold">{formik.touched.secret_key && formik.errors.secret_key}</p>
             </div>
-            <Button type="submit">{edahabState.loading ? <Spinner />: "Send"}</Button>
+            <Button type="submit">{payBillByZaad.loading ? <Spinner />: "Send"}</Button>
           </div>
           </div>
 
