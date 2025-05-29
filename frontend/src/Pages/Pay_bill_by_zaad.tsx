@@ -15,31 +15,29 @@ function Pay_bill_by_zaad() {
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillByZaad = useSelector((state: RootState) => state.pay_bill_by_zaad_slice)
-  const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
-  const user = list_user_by_phone_number.data?.user
   const amount = "28"
 
   const handleAddNumber = (num: string) => {
-    formik.setFieldValue("phone_number", formik.values.phone_number + num)
+    formik.setFieldValue("number", formik.values.number + num)
   }
   const handleDeleteLast = () => {
-    formik.setFieldValue("phone_number", formik.values.phone_number.slice(0, -1))
+    formik.setFieldValue("number", formik.values.number.slice(0, -1))
   }
 
   const handleClearAll = () => {
-    formik.setFieldValue("phone_number", "")
+    formik.setFieldValue("number", "")
   }
 
   const formik = useFormik({
     initialValues: {
-      phone_number: "",
+      number: "",
       amount: amount,
       secret_key: "",
       token: loginState.data.token || registerState.data.token
     },
     onSubmit(values) {
       const data = {
-        phone_number: values.phone_number,
+        number: values.number,
         amount: values.amount,
         secret_key: values.secret_key,
         token: values.token
@@ -47,7 +45,7 @@ function Pay_bill_by_zaad() {
       dispatch(pay_bill_by_zaadFn(data))
     },
     validationSchema: yup.object({
-      phone_number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
+      number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
       secret_key: yup.string().min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
   });
@@ -69,16 +67,9 @@ function Pay_bill_by_zaad() {
           <div className="input-box bg-white dark:bg-black">
             Phone number
             <div className="flex gap-8">
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="phone_number" value={formik.values.phone_number} readOnly />
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="number" value={formik.values.number} readOnly />
             </div>
-            <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
-                    {user ? <div className="user grid gap-5 text-center">
-                      <div className="profile">
-                        {user?.profile ? <img className="m-auto w-[100px] h-[100px] rounded-full object-cover" src={user.profile} />: user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{user.first_name[0].toUpperCase()}</h2>: null}
-                      </div>
-                      <div className="name text-[1.2rem]">{user?.first_name} {user?.last_name}</div>
-                      <div className="phone_number text-[2rem] font-bold">{user?.phone_number}</div>
-                    </div>: null}
+            <p className="text-red-500 font-bold">{formik.touched.number && formik.errors.number}</p>
             <div className="input-box">
               Secret key
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />
