@@ -9,10 +9,11 @@ function Admins() {
 
     const dispatch = useDispatch<AppDispatch>();
     const adminsState = useSelector((state: RootState) => state.adminsSlice);
+    const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
 
     useEffect(() => {
         dispatch(adminsFn());
-    }, [])
+    }, [updateRoleState.data.isSuccess])
 
   return (
     <div className="admins_page">

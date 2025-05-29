@@ -105,13 +105,13 @@ function About_user() {
       if(createAwakeningState.data.isSuccess) {
         Awakening.resetForm();
       }
+    }, [createAwakeningState.data.isSuccess])
+
+    useEffect(() => {
       if(createAwakeningState.error) {
         toast.error(createAwakeningState.error);
       }
-    }, [
-      createAwakeningState.data.isSuccess,
-      createAwakeningState.error,
-    ]);
+    }, [createAwakeningState.error])
 
     useEffect(() => {
       if(updateRoleState.error) {
