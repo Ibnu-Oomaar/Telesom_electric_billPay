@@ -86,6 +86,8 @@ model PayByZaad {
   number String
   amount Float
   secret_key String
+  is_payed Boolean @default(false)
+  payed_At DateTime @default(now())
   user_id String
   user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
@@ -95,6 +97,8 @@ model PayByEdahab {
   number String
   amount Float
   secret_key String
+  is_payed Boolean @default(false)
+  payed_At DateTime @default(now())
   user_id String
   user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
