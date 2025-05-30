@@ -134,8 +134,7 @@ function Comments() {
                     </div>
                         <div className="details">
                             <div className="name" style={{gap: text.user.role === "ADMIN" ? "0.3rem": "0.5rem"}}>
-                            <h1>{text.user.first_name}</h1>
-                            <h1>{text.user.last_name}</h1>
+                            <h1>{text.user.first_name} {text.user.last_name}</h1>
                             {text.user?.role === "ADMIN" ? <div className="role"><TiTick /></div>: null}
                             <h3>{dayjs(text.created_At).fromNow(true)} ago</h3>
                             </div>

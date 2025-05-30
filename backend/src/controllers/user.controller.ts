@@ -23,7 +23,8 @@ export const register_user = async (req: Request, res: Response) => {
 
         const find_user = await prisma.users.findUnique({
             where: {
-                phone_number: data.phone_number
+                phone_number: data.phone_number,
+                email: data.email.toLowerCase()
             }
         });
 

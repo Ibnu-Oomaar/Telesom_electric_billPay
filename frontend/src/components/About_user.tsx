@@ -114,10 +114,14 @@ function About_user() {
     }, [createAwakeningState.error])
 
     useEffect(() => {
+      if(updateRoleState.data.isSuccess) {
+        toast.success(updateRoleState.data.Message);
+        formik.resetForm();
+      }
       if(updateRoleState.error) {
         toast.error(updateRoleState.error);
       }
-    }, [updateRoleState.error])
+    }, [updateRoleState.data.isSuccess, updateRoleState.error])
 
   return (
     <div className="about_user">
