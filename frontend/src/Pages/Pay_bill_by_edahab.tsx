@@ -1,66 +1,63 @@
-import { useEffect } from "react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { useFormik } from "formik"
 import { useDispatch, useSelector } from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store"
-import { toast } from "sonner"
 import * as yup from "yup"
 import Spinner from "@/components/Spinner"
-import { transfer_by_edahabFn } from "@/redux/slice/transfer_by_edahab.slice"
+import { useEffect } from "react"
+import { toast } from "sonner"
+import { pay_bill_by_edahabFn } from "@/redux/slice/pay_bill_by_edahab.slice"
 
 function Pay_bill_by_edahab() {
 
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
-  const edahabState = useSelector((state: RootState) => state.transfer_by_edahab_slice);
-  const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
-  const user = list_user_by_phone_number.data?.user
+  const payBillByEdahab = useSelector((state: RootState) => state.pay_bill_by_edahab_slice)
+  const amount = "28"
 
   const handleAddNumber = (num: string) => {
-    formik.setFieldValue("phone_number", formik.values.phone_number + num)
+    formik.setFieldValue("number", formik.values.number + num)
   }
   const handleDeleteLast = () => {
-    formik.setFieldValue("phone_number", formik.values.phone_number.slice(0, -1))
+    formik.setFieldValue("number", formik.values.number.slice(0, -1))
   }
 
   const handleClearAll = () => {
-    formik.setFieldValue("phone_number", "")
+    formik.setFieldValue("number", "")
   }
 
   const formik = useFormik({
     initialValues: {
-      phone_number: "",
-      amount: "",
+      number: "",
+      amount: amount,
       secret_key: "",
       token: loginState.data.token || registerState.data.token
     },
     onSubmit(values) {
       const data = {
-        phone_number: values.phone_number,
+        number: values.number,
         amount: values.amount,
         secret_key: values.secret_key,
         token: values.token
       }
-      dispatch(transfer_by_edahabFn(data))
+      dispatch(pay_bill_by_edahabFn(data))
     },
     validationSchema: yup.object({
-      phone_number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
-      amount: yup.string().min(1, "You can only send money between $1 --- $99").max(2, "You can only send money between $1 --- $99").required("amount is required!"),
+      number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
       secret_key: yup.string().min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
   });
 
   useEffect(() => {
-    if(edahabState.data.isSuccess) {
-      toast.success(edahabState.data.Message);
-      formik.resetForm();
+    if(payBillByEdahab.data.isSuccess) {
+      toast.success(payBillByEdahab.data.Message);
     }
-    if(edahabState.error) {
-      toast.error(edahabState.error);
+    if(payBillByEdahab.error) {
+      toast.error(payBillByEdahab.error);
     }
-  }, [edahabState])
+  }, [payBillByEdahab])
 
   return (
     <div className="edahab">
@@ -70,27 +67,15 @@ function Pay_bill_by_edahab() {
           <div className="input-box bg-white dark:bg-black">
             Phone number
             <div className="flex gap-8">
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="phone_number" value={formik.values.phone_number} readOnly />
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="number" value={formik.values.number} readOnly />
             </div>
-            <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
-                    {user ? <div className="user grid gap-5 text-center">
-                      <div className="profile">
-                        {user?.profile ? <img className="m-auto w-[100px] h-[100px] rounded-full object-cover" src={user.profile} />: user?.first_name ? <h2 className="w-[50px] h-[50px] flex justify-center items-center text-[2rem] font-bold border-none">{user.first_name[0].toUpperCase()}</h2>: null}
-                      </div>
-                      <div className="name text-[1.2rem]">{user?.first_name} {user?.last_name}</div>
-                      <div className="phone_number text-[2rem] font-bold">{user?.phone_number}</div>
-                    </div>: null}
-            <div className="input-box">
-            Amount
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="amount" value={formik.values.amount} placeholder="Enter money amount" />
-            <p className="text-red-500 font-bold">{formik.touched.amount && formik.errors.amount}</p>
-            </div>
+            <p className="text-red-500 font-bold">{formik.touched.number && formik.errors.number}</p>
             <div className="input-box">
               Secret key
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />
             <p className="text-red-500 font-bold">{formik.touched.secret_key && formik.errors.secret_key}</p>
             </div>
-            <Button type="submit">{edahabState.loading ? <Spinner />: "Send"}</Button>
+            <Button type="submit">{payBillByEdahab.loading ? <Spinner />: "Send"}</Button>
           </div>
           </div>
 

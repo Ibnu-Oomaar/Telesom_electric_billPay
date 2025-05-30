@@ -65,7 +65,7 @@ const useChartData = () => {
 
 const chartConfig = {
   payment: {
-    label: "Amount Paid",
+    label: "Amount $",
     color: "hsl(var(--chart-1))",
   },
   month: {
@@ -118,10 +118,10 @@ export function Component() {
       <CardFooter>
         <div className="flex w-full items-start gap-2 text-sm">
           <div className="grid gap-2">
-            <div className="flex items-center gap-2 font-medium leading-none">
-              The highest amount paid was in {highestMonth.month} with a value of {highestMonth.payment} <TrendingUp className="h-4 w-4" />
+            <div className="flex items-center gap-2 font-medium leading-normal">
+              The highest amount paid was in {highestMonth.month} with a value of ${highestMonth.payment} <TrendingUp className="h-4 w-4" />
             </div>
-            <div className="flex items-center gap-2 leading-none text-muted-foreground">
+            <div className="flex items-center gap-2 leading-normal text-muted-foreground">
               Data analyzed from bills stored in the system
             </div>
           </div>

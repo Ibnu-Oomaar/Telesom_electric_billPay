@@ -29,7 +29,7 @@ function Awakening() {
   return (
     <div className="awakening bg-white dark:bg-gray-900">
       <div className="messages">
-        {get_all_awakening_state.data?.content?.map((text) => 
+        {get_all_awakening_state.data?.content?.length ? get_all_awakening_state.data?.content?.map((text) => 
         <div className="one_by_one bg-slate-200 dark:bg-black" key={text.id}>
           <div className="cover">
           <p>{text.message}</p>
@@ -40,7 +40,7 @@ function Awakening() {
             <small>{dayjs(text.created_At).format("MM")}</small>
           </div>
           </div>
-        </div>)}
+        </div>): <div className="w-full h-full flex justify-center items-center"><img src="/404.png" /></div>}
       </div>
       <div className="read_only">
         <FaEye className="text-[1.4rem] text-green-600" />Read only
