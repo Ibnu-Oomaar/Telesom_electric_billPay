@@ -14,7 +14,7 @@ export const autherize = (role: string[]) => {
         if(!user) {
             res.status(401).json({
                 isSuccess: false,
-                Message: "Unutherized!!"
+                Message: "Unutherized!"
             });
 
             return;
