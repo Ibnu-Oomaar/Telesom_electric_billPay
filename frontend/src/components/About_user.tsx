@@ -175,7 +175,7 @@ function About_user() {
               <div className="w-[100px] h-[100px] m-auto rounded-full overflow-hidden flex justify-center items-center select-none relative" style={{border: getAllUsersState.data?.user?.profile ? "none": "1px solid #bbb"}}>
               {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2 className="text-[5rem] font-bold">{getAllUsersState.data?.user.first_name[0]?.toUpperCase()}</h2>}
               </div>
-              <div className="name text-center">
+              <div className="name text-center grid gap-1">
                   <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name}</h2>
                   <p>{getAllUsersState.data?.user?.email}</p>
               </div>

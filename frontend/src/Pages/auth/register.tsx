@@ -195,7 +195,7 @@ function Register() {
         </div>
         <p className="text-red-500 font-bold absolute">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
         </div>
-        <Button className="h-[40px] text-[1rem]" type="submit" style={{background: registerState.loading ? "#fff": "#000"}}>{registerState.loading ? <Spinner />: "Sign up"}</Button>
+        <Button className="h-[40px] text-[1rem] bg-black dark:bg-white text-white dark:text-black" type="submit">{registerState.loading ? "Loading...": "Sign up"}</Button>
         <div className="form_footer">
           <p>Already have an account?</p>
           <Link to="/auth/sign_in">Sign in</Link>

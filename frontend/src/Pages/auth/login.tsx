@@ -4,7 +4,6 @@ import { Link, useNavigate } from "react-router-dom"
 import { MdEmail } from "react-icons/md";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
-import Spinner from "@/components/Spinner";
 import { useFormik } from "formik";
 import * as yup from "yup"
 import { loginFn } from "@/redux/slice/auth/login.slice";
@@ -78,7 +77,7 @@ function Login() {
         <div className="forgot-password">
           <Link to="/auth/forgot_password">Forgot password</Link>
         </div>
-        <Button className="h-[40px] text-[1rem]" type="submit" style={{background: loginState.loading ? "#fff": "#000"}}>{loginState.loading ? <Spinner />: "Sign in"}</Button>
+        <Button className="h-[40px] text-[1rem] bg-black dark:bg-white text-white dark:text-black" type="submit">{loginState.loading ? "Loading...": "Sign in"}</Button>
         <div className="form_footer">
           <p>Don't have an account?</p>
           <Link to="/auth/sign_up">Sign up</Link>

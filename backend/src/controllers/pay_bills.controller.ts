@@ -143,6 +143,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
                 number: data.number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
+                is_payed: true,
                 user_id: user.id
             }
         });
@@ -211,6 +212,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
                 number: data.number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
+                is_payed: true,
                 user_id: req.user_id!
             }
         });
