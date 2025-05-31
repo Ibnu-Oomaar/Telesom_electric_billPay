@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { get_user_by_email, get_all_users_with_admin_role, login_user, owner, register_user, update_role, whoami, update_user_details, deleteUser, changePassword } from "../controllers/user.controller";
+import { get_user_by_email, get_all_users_with_admin_role, login_user, register_user, update_role, whoami, update_user_details, deleteUser, changePassword } from "../controllers/user.controller";
 import { changePasswordSchema, detail_schema, login_schema, register_schema, role_schema, send_money_schema } from "../schema/user.schema";
 import { validation_middle_ware } from "../validation/validation.middleware";
 import { authentication } from "../validation/authentication";
@@ -22,7 +22,6 @@ user_router.put("/update-role", authentication, autherize([ROLE.ADMIN]), role_sc
 user_router.put("/update-profile", authentication, updateProfileSchema, validation_middle_ware, update_profile);
 user_router.put("/update-details", authentication, detail_schema, validation_middle_ware, update_user_details);
 user_router.get("/list-admins", get_all_users_with_admin_role);
-user_router.get("/owner", owner);
 user_router.post("/send-money-by-zaad", authentication, send_money_schema, validation_middle_ware, send_money_by_zaad);
 user_router.post("/send-money-by-edahab", authentication, send_money_schema, validation_middle_ware, send_money_by_edahab); 
 user_router.get("/list-my-credit-balance", authentication, get_my_credit_balance);

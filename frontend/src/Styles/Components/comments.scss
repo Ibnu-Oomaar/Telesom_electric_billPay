@@ -4,8 +4,9 @@
         width: 80%;
         margin: auto;
         display: flex;
+        gap: 1rem;
         .left_side {
-            width: 70%;
+            width: 60%;
             display: flex;
             flex-direction: column;
             gap: 2rem;
@@ -159,57 +160,18 @@
             }
         }
         .right_side {
-            width: 30%;
+            width: 40%;
             height: 100vh;
-            .owner {
-                display: grid;
-                gap: 1rem;
-                padding: 50px;
-                h2 {
-                    font-weight: bold;
-                    color: gray;
-                    text-align: center;
-                }
-                .profile {
-                    width: 70px;
-                    height: 70px;
-                    border-radius: 30rem;
-                    margin: auto;
-                    overflow: hidden;
-                    img {
-                        width: 100%;
-                        height: 100%;
-                        object-fit: cover;
-                    }
-                }
-                .detail {
-                    display: grid;
-                    margin: auto;
-                    .name {
-                        display: flex;
-                        justify-content: center;
-                        align-items: center;
-                        margin: auto;
-                        gap: 0.3rem;
-                        .role {
-                            position: relative;
-                            bottom: 0.5rem;
-                            width: 1rem;
-                            height: 1rem;
-                            background: #4fd0ed;
-                            border-radius: 30rem;
-                            color: #fff;
-                            margin: 0 1rem 0 0.3rem;
-                        }
-                    }
-                }
-                button {
+            .faceback {
+                width: 100%;
+                height: 80%;
+                border-radius: 10px;
+                overflow: hidden;
+                user-select: none;
+                img {
                     width: 100%;
-                    height: 40px;
-                    font-size: 1.2rem;
-                    border-radius: 30rem;
-                    display: flex;
-                    align-items: center;
+                    height: 100%;
+                    object-fit: cover;
                 }
             }
         }

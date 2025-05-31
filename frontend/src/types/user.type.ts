@@ -157,6 +157,7 @@ export interface Owner {
     phone_number: string;
     email:        string;
     profile:      string;
+    bio: string;
     last_login:   Date;
     role:         string;
 }
