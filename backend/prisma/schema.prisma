@@ -83,6 +83,8 @@ model PayByCredit {
 
 model PayByZaad {
   id String @id @default(uuid())
+  cardholder_name String
+  cardholder_last_name String
   number String
   amount Float
   secret_key String
@@ -94,6 +96,8 @@ model PayByZaad {
 
 model PayByEdahab {
   id String @id @default(uuid())
+  cardholder_name String
+  cardholder_last_name String
   number String
   amount Float
   secret_key String

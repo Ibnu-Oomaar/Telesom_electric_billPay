@@ -140,6 +140,8 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
 
         await prisma.payByZaad.create({
             data: {
+                cardholder_name: user.first_name,
+                cardholder_last_name: user.last_name,
                 number: data.number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
@@ -178,7 +180,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
 
         const user = await prisma.users.findFirst({
             where: {
-                id: req.user_id
+                phone_number: data.number
             },
             include: {
                 balance: {
@@ -209,6 +211,8 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
 
         await prisma.payByEdahab.create({
             data: {
+                cardholder_name: user.first_name + user.last_name,
+                cardholder_last_name: user.last_name,
                 number: data.number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
@@ -252,7 +256,7 @@ export const list_my_credit_bill_payment = async (req: authrequest, res: Respons
 
         res.status(201).json({
             isSuccess: true,
-            Message: "The invoice has been paid successfully",
+            Message: "Successfully list my bills",
             bill: pay
         });
         
@@ -276,7 +280,7 @@ export const list_my_zaad_bill_payment = async (req: authrequest, res: Response)
 
         res.status(201).json({
             isSuccess: true,
-            Message: "The invoice has been paid successfully",
+            Message: "Successfully list my bills",
             bill: pay
         });
         
@@ -299,7 +303,7 @@ export const list_my_edahab_bill_payment = async (req: authrequest, res: Respons
 
         res.status(201).json({
             isSuccess: true,
-            Message: "The invoice has been paid successfully",
+            Message: "Successfully list my bills",
             bill: pay
         });
         

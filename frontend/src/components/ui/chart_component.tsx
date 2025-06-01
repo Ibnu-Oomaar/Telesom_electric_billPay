@@ -25,7 +25,13 @@ import {
 dayjs.extend(relativeTime)
 
 const useChartData = () => {
-  const bills = useSelector((state: RootState) => state.get_all_my_bill_slice.data?.bill || [])
+  const get_all_my_bill_state = useSelector((state: RootState) => state.get_all_my_bill_slice);
+  const get_all_my_bill_by_zaad_state = useSelector((state: RootState) => state.get_all_bills_by_zaad_slice);
+
+  const bills = [
+    ...(get_all_my_bill_state.data?.bill || []),
+    ...(get_all_my_bill_by_zaad_state.data?.bill || [])
+  ]
 
   const defaultChartData = [
     { month: "January", payment: 10, },

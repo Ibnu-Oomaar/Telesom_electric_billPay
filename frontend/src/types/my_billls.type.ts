@@ -23,6 +23,12 @@ export interface IPay_bill_response {
     Message:   string;
 }
 
+export interface IList_bill_by_zaad_response {
+    isSuccess: boolean;
+    Message:   string;
+    bill: [];
+}
+
 export interface IPay_bill_body {
     cardholder_name: string,
     cardholder_last_name: string,
