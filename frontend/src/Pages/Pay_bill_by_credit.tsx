@@ -63,10 +63,10 @@ function Pay_bill_by_credit() {
 
   useEffect(() => {
     if(payBillState.error) {
-      toast.error(payBillState.error)
+      toast.error(payBillState.error);
     }
     if(payBillState.data.isSuccess) {
-      toast.success(payBillState.data.Message)
+      toast.success(payBillState.data.Message);
       formik.resetForm();
     }
   }, [payBillState]);
