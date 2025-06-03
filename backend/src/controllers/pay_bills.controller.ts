@@ -211,7 +211,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
 
         await prisma.payByEdahab.create({
             data: {
-                cardholder_name: user.first_name + user.last_name,
+                cardholder_name: user.first_name,
                 cardholder_last_name: user.last_name,
                 number: data.number,
                 amount: parseFloat(data.amount),

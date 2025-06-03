@@ -15,6 +15,7 @@ import { get_all_my_bills_fn } from "@/redux/slice/my_bills.slice";
 import relativeTime from "dayjs/plugin/relativeTime"
 import dayjs from "dayjs";
 import { get_all_bills_by_zaadFn } from "@/redux/slice/list_bill_by_zaad.slice";
+import { get_all_bills_by_edahabFn } from "@/redux/slice/list_bill_by_edahab.slice";
   
 dayjs.extend(relativeTime);
 
@@ -23,6 +24,7 @@ function MyBills() {
   const dispatch = useDispatch<AppDispatch>();
   const get_all_my_bill_state = useSelector((state: RootState) => state.get_all_my_bill_slice);
   const get_all_my_bill_by_zaad_state = useSelector((state: RootState) => state.get_all_bills_by_zaad_slice);
+  const get_all_my_bill_by_edahab_state = useSelector((state: RootState) => state.get_all_bills_by_edahab_slice);
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const token = loginState.data.token || registerState.data.token;
@@ -30,11 +32,13 @@ function MyBills() {
   useEffect(() => {
     dispatch(get_all_my_bills_fn(token));
     dispatch(get_all_bills_by_zaadFn(token));
+    dispatch(get_all_bills_by_edahabFn(token));
   }, [dispatch])
 
   const allBills = [
     ...(get_all_my_bill_state.data?.bill || []),
-    ...(get_all_my_bill_by_zaad_state.data?.bill || [])
+    ...(get_all_my_bill_by_zaad_state.data?.bill || []),
+    ...(get_all_my_bill_by_edahab_state.data?.bill || [])
   ]
 
   return (

@@ -27,10 +27,12 @@ dayjs.extend(relativeTime)
 const useChartData = () => {
   const get_all_my_bill_state = useSelector((state: RootState) => state.get_all_my_bill_slice);
   const get_all_my_bill_by_zaad_state = useSelector((state: RootState) => state.get_all_bills_by_zaad_slice);
+  const get_all_my_bill_by_edahab_state = useSelector((state: RootState) => state.get_all_bills_by_edahab_slice);
 
   const bills = [
     ...(get_all_my_bill_state.data?.bill || []),
-    ...(get_all_my_bill_by_zaad_state.data?.bill || [])
+    ...(get_all_my_bill_by_zaad_state.data?.bill || []),
+    ...(get_all_my_bill_by_edahab_state.data?.bill || [])
   ]
 
   const defaultChartData = [
