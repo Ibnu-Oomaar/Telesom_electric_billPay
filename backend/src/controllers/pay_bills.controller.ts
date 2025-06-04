@@ -278,10 +278,12 @@ export const list_my_zaad_bill_payment = async (req: authrequest, res: Response)
             }
         });
 
+        const rest = pay.map(({number, secret_key, ...rest}) => rest)
+
         res.status(201).json({
             isSuccess: true,
             Message: "Successfully list my bills",
-            bill: pay
+            bill: rest
         });
         
     } catch (error) {
@@ -301,10 +303,12 @@ export const list_my_edahab_bill_payment = async (req: authrequest, res: Respons
             }
         });
 
+        const rest = pay.map(({number, secret_key, ...rest}) => rest)
+
         res.status(201).json({
             isSuccess: true,
             Message: "Successfully list my bills",
-            bill: pay
+            bill: rest
         });
         
     } catch (error) {
