@@ -9,6 +9,9 @@ import { get_my_credit_balanceFn } from "@/redux/slice/get_my_credit_balance.sli
 import { get_my_zaad_balanceFn } from "@/redux/slice/get_my_zaad_balance.slice";
 import { get_my_edahan_balanceFn } from "@/redux/slice/get_my_edahab_balance.slice";
 import CountUp from 'react-countup';
+import { get_all_my_bills_fn } from "@/redux/slice/my_bills.slice";
+import { get_all_bills_by_zaadFn } from "@/redux/slice/list_bill_by_zaad.slice";
+import { get_all_bills_by_edahabFn } from "@/redux/slice/list_bill_by_edahab.slice";
 
 
 function Dashboard_user_detail() {
@@ -19,11 +22,15 @@ function Dashboard_user_detail() {
   const creditBlance = useSelector((state: RootState) => state.get_my_credit_balance_slice);
   const zaadBlance = useSelector((state: RootState) => state.get_my_zaad_balance_slice);
   const edahabBlance = useSelector((state: RootState) => state.get_my_edahan_balance_slice);
+  const token = loginState.data.token || registerState.data.token;
 
   useEffect(() => {
-    dispatch(get_my_credit_balanceFn(loginState.data.token || registerState.data.token));
-    dispatch(get_my_zaad_balanceFn(loginState.data.token || registerState.data.token));
-    dispatch(get_my_edahan_balanceFn(loginState.data.token || registerState.data.token));
+    dispatch(get_my_credit_balanceFn(token));
+    dispatch(get_my_zaad_balanceFn(token));
+    dispatch(get_my_edahan_balanceFn(token));
+    dispatch(get_all_my_bills_fn(token));
+    dispatch(get_all_bills_by_zaadFn(token));
+    dispatch(get_all_bills_by_edahabFn(token));
   }, [dispatch])
 
   return (
