@@ -14,18 +14,18 @@ function Pay_bill_by_edahab() {
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
-  const payBillByEdahab = useSelector((state: RootState) => state.pay_bill_by_edahab_slice)
-  const amount = "28"
+  const payBillByEdahab = useSelector((state: RootState) => state.pay_bill_by_edahab_slice);
+  const amount = "28";
 
   const handleAddNumber = (num: string) => {
-    formik.setFieldValue("number", formik.values.number + num)
+    formik.setFieldValue("number", formik.values.number + num);
   }
   const handleDeleteLast = () => {
-    formik.setFieldValue("number", formik.values.number.slice(0, -1))
+    formik.setFieldValue("number", formik.values.number.slice(0, -1));
   }
 
   const handleClearAll = () => {
-    formik.setFieldValue("number", "")
+    formik.setFieldValue("number", "");
   }
 
   const formik = useFormik({
