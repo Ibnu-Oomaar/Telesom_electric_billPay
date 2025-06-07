@@ -189,16 +189,16 @@ function Settings() {
   }, [changePasswordState])
 
   const [hint, setHint] = useState(false);
-  const [isChecked, setIsChecked] = useState(false)
+  const [isChecked, setIsChecked] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("my-switch")
+    const saved = localStorage.getItem("my-switch");
     if (saved !== null) {
       setIsChecked(saved === "true")
     }
   }, [])
   const handleChange = (checked: boolean) => {
     setIsChecked(checked)
-    localStorage.setItem("my-switch", checked.toString())
+    localStorage.setItem("my-switch", checked.toString());
   }
 
 
@@ -206,12 +206,12 @@ function Settings() {
   useEffect(() => {
     const saved = localStorage.getItem("showAwakening");
     if(saved !== null) {
-      setShowAwakening(saved === "true")
+      setShowAwakening(saved === "true");
     }
   }, [])
   const handleShowAwakening = (checked: boolean) => {
     setShowAwakening(checked)
-    localStorage.setItem("showAwakening", checked.toString())
+    localStorage.setItem("showAwakening", checked.toString());
   }
 
   const [showEmail, setShowEmail] = useState(false);
