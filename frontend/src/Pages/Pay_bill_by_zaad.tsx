@@ -18,14 +18,14 @@ function Pay_bill_by_zaad() {
   const amount = "28"
 
   const handleAddNumber = (num: string) => {
-    formik.setFieldValue("number", formik.values.number + num)
+    formik.setFieldValue("number", formik.values.number + num);
   }
   const handleDeleteLast = () => {
-    formik.setFieldValue("number", formik.values.number.slice(0, -1))
+    formik.setFieldValue("number", formik.values.number.slice(0, -1));
   }
 
   const handleClearAll = () => {
-    formik.setFieldValue("number", "")
+    formik.setFieldValue("number", "");
   }
 
   const formik = useFormik({
@@ -42,7 +42,7 @@ function Pay_bill_by_zaad() {
         secret_key: values.secret_key,
         token: values.token
       }
-      dispatch(pay_bill_by_zaadFn(data))
+      dispatch(pay_bill_by_zaadFn(data));
     },
     validationSchema: yup.object({
       number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
