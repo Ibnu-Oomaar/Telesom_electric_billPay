@@ -22,12 +22,12 @@ function ResetPassword() {
 
     const [eye, setEye] = useState(false);
     const visibleEye = () => {
-        setEye((prev) => !prev)
+        setEye((prev) => !prev);
     }
     
     const [AnotherEye, AnotherSetEye] = useState(false);
     const AnotherVisibleEye = () => {
-        AnotherSetEye((prev) => !prev)
+        AnotherSetEye((prev) => !prev);
     }
 
     const formik = useFormik({
@@ -42,7 +42,7 @@ function ResetPassword() {
             new_password: value.new_password,
             confirm_password: value.confirm_password
           }
-          dispatch(reset_password_fn(data))
+          dispatch(reset_password_fn(data));
         },
         validationSchema: yup.object({
             new_password: yup.string().min(8, "New password must be at least 8 characters").required("New password is required"),
