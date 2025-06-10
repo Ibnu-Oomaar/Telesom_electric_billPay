@@ -156,13 +156,13 @@ function Settings() {
 
   useEffect(() => {
     if(updateProfileState.error) {
-      toast.error(updateProfileState.error)
+      toast.error(updateProfileState.error);
     }
   }, [updateProfileState])
 
   useEffect(() => {
     if(updateUserDetailState.error) {
-      toast.error(updateUserDetailState.error)
+      toast.error(updateUserDetailState.error);
     }
     if(updateUserDetailState.data.isSuccess) {
       formik.resetForm();
@@ -193,7 +193,7 @@ function Settings() {
   useEffect(() => {
     const saved = localStorage.getItem("my-switch");
     if (saved !== null) {
-      setIsChecked(saved === "true")
+      setIsChecked(saved === "true");
     }
   }, [])
   const handleChange = (checked: boolean) => {
