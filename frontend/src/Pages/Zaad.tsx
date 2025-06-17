@@ -56,7 +56,7 @@ function Zaad() {
 
   useEffect(() => {
     if(zaadState.data.isSuccess) {
-      toast.success(zaadState.data.Message)
+      toast.success(zaadState.data.Message);
       formik.resetForm();
     }
     if(zaadState.error) {
