@@ -60,7 +60,7 @@ function Zaad() {
       formik.resetForm();
     }
     if(zaadState.error) {
-      toast.error(zaadState.error)
+      toast.error(zaadState.error);
     }
   }, [zaadState])
 
