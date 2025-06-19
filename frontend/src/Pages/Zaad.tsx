@@ -18,7 +18,7 @@ function Zaad() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const zaadState = useSelector((state: RootState) => state.transfer_by_zaad_slice);
   const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
-  const user = list_user_by_phone_number.data?.user
+  const user = list_user_by_phone_number.data?.user;
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num);
