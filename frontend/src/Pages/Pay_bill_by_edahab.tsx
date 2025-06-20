@@ -42,7 +42,7 @@ function Pay_bill_by_edahab() {
         secret_key: values.secret_key,
         token: values.token
       }
-      dispatch(pay_bill_by_edahabFn(data))
+      dispatch(pay_bill_by_edahabFn(data));
     },
     validationSchema: yup.object({
       number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
