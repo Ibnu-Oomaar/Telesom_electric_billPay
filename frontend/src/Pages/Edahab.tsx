@@ -56,7 +56,7 @@ function Edahab() {
 
   useEffect(() => {
     if(edahabState.data.isSuccess) {
-      toast.success(edahabState.data.Message)
+      toast.success(edahabState.data.Message);
       formik.resetForm();
     }
     if(edahabState.error) {
