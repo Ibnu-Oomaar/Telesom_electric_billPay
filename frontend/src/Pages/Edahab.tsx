@@ -18,7 +18,7 @@ function Edahab() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const edahabState = useSelector((state: RootState) => state.transfer_by_edahab_slice);
   const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
-  const user = list_user_by_phone_number.data?.user
+  const user = list_user_by_phone_number.data?.user;
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num)
@@ -40,7 +40,7 @@ function Edahab() {
     },
     onSubmit(values) {
       const data = {
-        phone_number: values.phone_number,
+        number: values.phone_number,
         amount: values.amount,
         secret_key: values.secret_key,
         token: values.token
