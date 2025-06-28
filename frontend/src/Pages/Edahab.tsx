@@ -24,7 +24,7 @@ function Edahab() {
     formik.setFieldValue("phone_number", formik.values.phone_number + num);
   }
   const handleDeleteLast = () => {
-    formik.setFieldValue("phone_number", formik.values.phone_number.slice(0, -1))
+    formik.setFieldValue("phone_number", formik.values.phone_number.slice(0, -1));
   }
 
   const handleClearAll = () => {
