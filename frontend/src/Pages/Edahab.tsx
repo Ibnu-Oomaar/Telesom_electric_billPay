@@ -28,7 +28,7 @@ function Edahab() {
   }
 
   const handleClearAll = () => {
-    formik.setFieldValue("phone_number", "")
+    formik.setFieldValue("phone_number", "");
   }
 
   const formik = useFormik({
