@@ -45,7 +45,7 @@ function Edahab() {
         secret_key: values.secret_key,
         token: values.token
       }
-      dispatch(transfer_by_edahabFn(data))
+      dispatch(transfer_by_edahabFn(data));
     },
     validationSchema: yup.object({
       phone_number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
