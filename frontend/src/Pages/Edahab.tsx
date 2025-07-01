@@ -60,7 +60,7 @@ function Edahab() {
       formik.resetForm();
     }
     if(edahabState.error) {
-      toast.error(edahabState.error)
+      toast.error(edahabState.error);
     }
   }, [edahabState])
 
