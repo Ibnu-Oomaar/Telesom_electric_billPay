@@ -61,5 +61,5 @@ export const getAllMessages = async(req: authrequest, res: Response) => {
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
         });
-    }
+    };
 }
