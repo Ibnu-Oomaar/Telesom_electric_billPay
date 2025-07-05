@@ -15,7 +15,7 @@ function Pay_bill_by_zaad() {
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillByZaad = useSelector((state: RootState) => state.pay_bill_by_zaad_slice);
-  const amount = "28";
+  const amount = "50";
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("number", formik.values.number + num);
