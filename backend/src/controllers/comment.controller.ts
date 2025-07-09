@@ -86,7 +86,7 @@ export const get_all_comments  = async (req: Request, res: Response) => {
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
         });
-    }
+    };
 }
 
 
