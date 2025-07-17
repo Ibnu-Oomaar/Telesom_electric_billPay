@@ -41,7 +41,7 @@ export const get_my_credit_balance = async (req: authrequest, res: Response) => 
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
         });
-    }
+    };
 }
 
 export const get_my_zaad_balance = async (req: authrequest, res: Response) => {
