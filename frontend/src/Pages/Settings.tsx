@@ -59,6 +59,7 @@ import { change_passwordFn } from "@/redux/slice/chnage_password.slice";
 import { IoMdEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
 import { cloud_name, upload_preset } from "@/Helpers/cloudinary";
+import { TiTick } from "react-icons/ti";
 
 
 function Settings() {
@@ -228,7 +229,7 @@ function Settings() {
             <div className="name">
               <div className="top">
               <h2>
-              {details.user?.first_name && details.user?.last_name ? <h2>{details.user.first_name} {details.user.last_name}</h2>: loginState.data?.user?.first_name && loginState.data?.user?.last_name ? <h2>{loginState.data.user.first_name} {loginState.data.user.last_name}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.last_name ? <h2>{registerState.data.user.first_name} {registerState.data.user.last_name}</h2>: null}
+              {details.user?.first_name && details.user?.last_name ? <h2 className="flex gap-2">{details.user.first_name} {details.user.last_name} {details.user?.role === "ADMIN" ? <div className="role w-4 h-4 bg-[#4fd0ed] rounded-full text-white"><TiTick /></div>: null}</h2>: loginState.data?.user?.first_name && loginState.data?.user?.last_name ? <h2 className="flex gap-2">{loginState.data.user.first_name} {loginState.data.user.last_name} {loginState.data?.user?.role === "ADMIN" ? <div className="role w-4 h-4 bg-[#4fd0ed] rounded-full text-white"><TiTick /></div>: null}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.last_name ? <h2 className="flex gap-2">{registerState.data.user.first_name} {registerState.data.user.last_name} {registerState.data?.user?.role === "ADMIN" ? <div className="role w-4 h-4 bg-[#4fd0ed] rounded-full text-white"><TiTick /></div>: null}</h2>: null}
               </h2>
               <h2 className="text-gray-400">#ERD246534</h2>
               </div>

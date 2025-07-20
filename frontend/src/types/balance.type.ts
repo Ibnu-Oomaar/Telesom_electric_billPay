@@ -19,7 +19,7 @@ export interface User {
 }
 
 export interface Sim_body {
-    number: string;
+    phone_number: string;
     amount: string;
     secret_key: string;
     token: string;

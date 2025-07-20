@@ -13,6 +13,7 @@ import dayjs from "dayjs";
 import { MdElectricBolt } from "react-icons/md";
 import { MdOutlineAttachMoney } from "react-icons/md";
 import {motion} from "framer-motion"
+import { TiTick } from "react-icons/ti";
 
 dayjs.extend(relativeTime);
 
@@ -96,7 +97,7 @@ function Window() {
         </div>
         </div>
         <div className="name">
-          <div>{loginState.data?.user?.first_name && loginState.data?.user ? <h2>{loginState.data.user.first_name} {loginState.data.user.last_name}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name} {registerState.data.user.last_name}</h2>: null}</div>
+          <div className="flex gap-2">{loginState.data?.user?.first_name && loginState.data?.user ? <h2>{loginState.data.user.first_name} {loginState.data.user.last_name}</h2>: registerState.data?.user?.first_name && registerState.data?.user?.first_name ? <h2>{registerState.data.user.first_name} {registerState.data.user.last_name}</h2>: null} {loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? <div className="role w-4 h-4 bg-[#4fd0ed] rounded-full text-white"><TiTick /></div>: null}</div>
           <h2 className="font-bold"><small>{loginState.data?.user?.role === "ADMIN" ? "Member": "Customer"}</small></h2>
         </div>
       </div>

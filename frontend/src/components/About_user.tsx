@@ -44,6 +44,7 @@ import { IoMdSettings } from "react-icons/io";
 import { Textarea } from "./ui/textarea";
 import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
 import { regout } from "@/redux/slice/auth/register.slice";
+import { TiTick } from "react-icons/ti";
   
 
 function About_user() {
@@ -176,7 +177,7 @@ function About_user() {
               {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2 className="text-[5rem] font-bold">{getAllUsersState.data?.user.first_name[0]?.toUpperCase()}</h2>}
               </div>
               <div className="name text-center grid gap-1">
-                  <h2 className="font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name}</h2>
+                  <h2 className="flex m-auto gap-2 font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name} {login?.role === "ADMIN" ? <div className="role w-4 h-4 bg-[#4fd0ed] rounded-full text-white"><TiTick /></div>: null}</h2>
                   <p>{getAllUsersState.data?.user?.email}</p>
               </div>
               </div>: <img className="w-[70%] " src="/404.png" />}

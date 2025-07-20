@@ -14,6 +14,7 @@ export interface Bill {
     security_code:        number;
     amount:               string;
     is_payed:             boolean;
+    method:               string;
     user_id:              string;
     payed_At:             Date;
 }

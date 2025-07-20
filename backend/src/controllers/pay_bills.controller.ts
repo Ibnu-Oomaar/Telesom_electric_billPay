@@ -59,7 +59,7 @@ export const pay_bill_by_credit = async (req: authrequest, res: Response) => {
                 expiration_year: data.expiration_year,
                 security_code: data.security_code,
                 amount: parseFloat(data.amount),
-                status: "Credit card",
+                method: "Credit card",
                 is_payed: true,
                 user_id: req.user_id!
             }
@@ -146,7 +146,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
                 number: data.number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
-                status: "Zaad",
+                method: "Zaad",
                 is_payed: true,
                 user_id: user.id
             }
@@ -218,7 +218,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
                 number: data.number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
-                status: "Edahab",
+                method: "Edahab",
                 is_payed: true,
                 user_id: req.user_id!
             }
