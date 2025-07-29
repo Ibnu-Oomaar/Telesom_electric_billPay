@@ -110,7 +110,7 @@ export const verifyCode = async (req: Request, res: Response) => {
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
         });
-    }
+    };
 }
 
 
