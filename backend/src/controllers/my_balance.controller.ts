@@ -123,5 +123,5 @@ export const get_my_edahab_balance = async (req: authrequest, res: Response) => 
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
         });
-    }
+    };
 }
