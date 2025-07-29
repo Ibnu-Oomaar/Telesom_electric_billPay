@@ -200,4 +200,4 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
             Message: "Opps! Something went wrong with the server!"
         });
     }
-}
+};
