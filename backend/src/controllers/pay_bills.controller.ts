@@ -244,7 +244,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
         });
-    }
+    };
 }
 
 
