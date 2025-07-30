@@ -3,6 +3,7 @@
     .close_to {
         width: 80%;
         display: flex;
+        justify-content: space-between;
         gap: 3rem;
         margin: 5rem auto 10rem auto;
         .problem {

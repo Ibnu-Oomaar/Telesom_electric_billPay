@@ -15,8 +15,8 @@ user_router.post("/register", register_schema, validation_middle_ware, register_
 user_router.post("/login", login_schema, validation_middle_ware, login_user);
 user_router.put("/change-password", authentication, changePasswordSchema, validation_middle_ware, changePassword);
 user_router.delete("/delete", authentication, deleteUser);
-user_router.get("/list-by-email/:email", authentication, autherize([ROLE.ADMIN]), get_user_by_email);
-user_router.get("/list-by-phoneNumber/:phone_number", authentication, get_user_by_phone_number);
+user_router.post("/list-by-email", authentication, autherize([ROLE.ADMIN]), get_user_by_email);
+user_router.post("/list-by-phoneNumber", authentication, get_user_by_phone_number);
 user_router.get("/whoami", authentication, whoami);
 user_router.put("/update-role", authentication, autherize([ROLE.ADMIN]), role_schema, validation_middle_ware, update_role);
 user_router.put("/update-profile", authentication, updateProfileSchema, validation_middle_ware, update_profile);

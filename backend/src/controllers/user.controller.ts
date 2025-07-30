@@ -254,7 +254,7 @@ export const update_user_details = async (req: authrequest, res: Response) => {
 export const get_user_by_email = async (req: authrequest, res: Response) => {
     try {
 
-        const email = req.params.email;
+        const email = req.body.email;
 
         if(!email) {
             res.status(400).json({

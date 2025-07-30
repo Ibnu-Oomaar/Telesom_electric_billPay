@@ -10,10 +10,10 @@ const initialState = {
     error: ""
 }
 
-export const list_user_by_email_Fn = createAsyncThunk("list users", async(data: {email: string, token: string},{rejectWithValue}) => {
+export const list_user_by_email_Fn = createAsyncThunk("list users by email", async(data: {email: string, token: string},{rejectWithValue}) => {
     try {
 
-        const res = await axios.get(`${BASE_API_URL}/users/list-by-email/${data.email}`, {
+        const res = await axios.post(`${BASE_API_URL}/users/list-by-email`, data, {
             headers: {
                 Authorization: `Brear ${data.token}`
             }
@@ -30,7 +30,7 @@ export const list_user_by_email_Fn = createAsyncThunk("list users", async(data: 
 });
 
 export const list_user_by_email_Slice = createSlice({
-    name: "list users",
+    name: "list users by email",
     initialState,
     reducers: {},
     extraReducers(builder) {

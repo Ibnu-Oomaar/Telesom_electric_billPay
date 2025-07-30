@@ -148,7 +148,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
                 secret_key: data.secret_key,
                 method: "Zaad",
                 is_payed: true,
-                user_id: user.id
+                user_id: req.user_id!
             }
         });
 

@@ -7,7 +7,7 @@ const prisma = new PrismaClient();
 export const get_user_by_phone_number = async (req: authrequest, res: Response) => {
     try {
 
-        const phone_number = req.params.phone_number;
+        const phone_number = req.body.phone_number;
 
         if(!phone_number) {
             res.status(404).json({
