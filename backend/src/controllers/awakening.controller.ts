@@ -2,37 +2,72 @@ import { PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 import { Response } from "express";
 import { ICreateMessageAwakening } from "../types/awakening.type";
+import nodemailer from "nodemailer";
 const prisma = new PrismaClient();
 
 
+const transporter = nodemailer.createTransport({
+  service: "gmail",
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 
 export const createMessage = async(req: authrequest, res: Response) => {
-    try {
+  try {
+    const data: ICreateMessageAwakening = req.body;
 
-        const data: ICreateMessageAwakening = req.body;
+    const message = await prisma.awakening.create({
+      data: {
+        message: data.text,
+        link: data.link,
+        user_id: req.user_id!,
+      },
+    });
 
-        const message = await prisma.awakening.create({
-            data: {
-                message: data.text,
-                link: data.link,
-                user_id: req.user_id!
-            }
-        });
+    const users = await prisma.users.findMany({
+      where: { 
+        email: {
+            not: ""
+        }
+    },
+    select: { 
+        email: true,
+        first_name: true
+    },
+    });
 
-        res.status(201).json({
-            isSuccess: true,
-            Message: "Awakening send successfully",
-            content: message
-        });
-        
-    } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    };
-}
+    const sendEmailPromises = users.map((user) =>
+      transporter.sendMail({
+        from: `"Electricity Bills" <${process.env.EMAIL_USER}>`,
+        to: user.email,
+        subject: "Electricity Bill Payment Reminder",
+        html: `
+          <p>Hello ${user.first_name || "Valued User"},</p>
+          <p>${data.text}</p>
+          ${data.link ? `<p><a href="${data.link}">More details</a></p>` : ""}
+          <p>Thank you for using our service.</p>
+        `,
+      })
+    );
+
+    await Promise.all(sendEmailPromises);
+
+    res.status(201).json({
+      isSuccess: true,
+      Message: "Awakening sent successfully by message and email",
+      content: message,
+    });
+
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({
+      isSuccess: false,
+      Message: "Oops! Something went wrong with the server!",
+    });
+  }
+};
 
 
 export const getAllMessages = async(req: authrequest, res: Response) => {
