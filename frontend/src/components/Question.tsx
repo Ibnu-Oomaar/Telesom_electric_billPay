@@ -45,7 +45,7 @@ function Question() {
       <AccordionItem value="item-4">
         <AccordionTrigger>What payment methods are available?</AccordionTrigger>
         <AccordionContent>
-        You can pay using credit/debit cards, digital wallets, or bank transfers.
+        You can pay using credit cards, Zaad, and Edahab.
         </AccordionContent>
       </AccordionItem>
 
@@ -81,13 +81,6 @@ function Question() {
         </AccordionContent>
       </AccordionItem>
 
-      <AccordionItem value="item-9">
-        <AccordionTrigger>Can I get a refund if I paid the wrong bill?</AccordionTrigger>
-        <AccordionContent>
-        You can track your payment status through your dashboard or email notifications.
-        </AccordionContent>
-      </AccordionItem>
-
       <div className="dash mt-8 text-lg font-bold text-[1.5rem]">
       User Accounts & Support:
       </div>
@@ -104,7 +97,7 @@ function Question() {
       <AccordionItem value="item-11">
         <AccordionTrigger>I forgot my password. How can I reset it?</AccordionTrigger>
         <AccordionContent>
-        Click on "Forgot Password" on the login page and follow the instructions to reset it via your registered email
+        Click on "Forgot Password" on the login page and follow the instructions to reset it via your registered email.
         </AccordionContent>
       </AccordionItem>
 

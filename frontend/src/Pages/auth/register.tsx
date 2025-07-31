@@ -68,7 +68,6 @@ function Register() {
                 profile: img
             }
             dispatch(registerFn(data));
-            navigate("/");
         },
         validationSchema: yup.object({
             first_name: yup.string().min(3, "First name must be at least 3 characters").required("First name is required"),
@@ -111,6 +110,7 @@ function Register() {
         if(registerState.data.isSuccess) {
             toast.success(registerState.data.Message);
             formik.resetForm();
+            navigate("/");
         }
         if(registerState.error) {
             toast.error(registerState.error);

@@ -190,18 +190,6 @@ function Settings() {
   }, [changePasswordState])
 
   const [hint, setHint] = useState(false);
-  const [isChecked, setIsChecked] = useState(false);
-  useEffect(() => {
-    const saved = localStorage.getItem("my-switch");
-    if (saved !== null) {
-      setIsChecked(saved === "true");
-    }
-  }, [])
-  const handleChange = (checked: boolean) => {
-    setIsChecked(checked)
-    localStorage.setItem("my-switch", checked.toString());
-  }
-
 
   const [showAwakening, setShowAwakening] = useState(true);
   useEffect(() => {
@@ -286,10 +274,7 @@ function Settings() {
           <div className="account">
             <h1>Payment information:</h1>
             <div className="flex justify-between">
-              Automatically bill payment <Switch checked={isChecked} onCheckedChange={handleChange} />
-            </div>
-            <div className="flex justify-between">
-              Notifications <Switch checked={showAwakening} onCheckedChange={handleShowAwakening} />
+              Notifications icon <Switch checked={showAwakening} onCheckedChange={handleShowAwakening} />
             </div>
           </div>
           <div className="account">
