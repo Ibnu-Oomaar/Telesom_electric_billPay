@@ -34,7 +34,7 @@ function Admins() {
                 </div>
             </div>
             </div>
-            <small>{e.bio}</small>
+            <small>{e.email === "mustafasmart671st@gmail.com" ? "Founder and full-stack developer behind the Electric Bill Payment platform. Mustafa built this service with a vision to simplify utility payments for everyone. Committed to innovation, reliability, and customer trust.": e.email === "nimcaan@gmail.com" ? "An expert in backend monitoring and technical oversight, Nimcaan makes sure the platform runs securely and efficiently at all times. Always ready to resolve issues before they reach our users.": e.email === "yoonis@gmail.com" ? "With a strong background in customer service and operations, Yoonis ensures that every user receives timely support and assistance. Dedicated to making the bill payment experience smooth and hassle-free.": ""}</small>
         </div>
         )}
         </div>

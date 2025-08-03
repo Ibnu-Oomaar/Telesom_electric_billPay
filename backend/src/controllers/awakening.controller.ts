@@ -48,6 +48,8 @@ export const createMessage = async(req: authrequest, res: Response) => {
           <p>${data.text}</p>
           ${data.link ? `<p><a href="${data.link}">More details</a></p>` : ""}
           <p>Thank you for using our service.</p>
+          <p>Best regards,.</p>
+          <p>TelesomPay Team.</p>
         `,
       })
     );

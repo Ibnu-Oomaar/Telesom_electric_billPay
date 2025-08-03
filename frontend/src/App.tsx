@@ -3,10 +3,17 @@ import router from "./router"
 import axiosInstance from "./constant/referesh_token";
 
 const loginData = localStorage.getItem("loginData");
+const registerData = localStorage.getItem("registerData");
 if (loginData) {
-  const token = JSON.parse(loginData).token;
-  if (token) {
-    axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${token}`;
+  const logintoken = JSON.parse(loginData).token;
+  if (logintoken) {
+    axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${logintoken}`;
+  }
+}
+if (registerData) {
+  const registertoken = JSON.parse(registerData).token;
+  if (registertoken) {
+    axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${registertoken}`;
   }
 }
 

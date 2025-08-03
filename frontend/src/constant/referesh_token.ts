@@ -6,16 +6,12 @@ const axiosInstance = axios.create({
   withCredentials: true, 
 });
 
-axiosInstance.interceptors.response.use(
-  response => response,
-  async (error) => {
+axiosInstance.interceptors.response.use( response => response, async (error) => {
+
     const originalRequest = error.config;
 
-    if (
-      error.response?.status === 401 &&
-      !originalRequest._retry &&
-      !originalRequest.url.includes("/users/refresh-token")
-    ) {
+    if (error.response?.status === 401 && !originalRequest._retry && !originalRequest.url.includes("/users/refresh-token")) {
+      
       originalRequest._retry = true;
 
       try {
@@ -23,8 +19,11 @@ axiosInstance.interceptors.response.use(
         const newToken = response.data.accessToken;
 
         const loginData = JSON.parse(localStorage.getItem("loginData") || "{}");
+        const registerData = JSON.parse(localStorage.getItem("registerData") || "{}");
         loginData.token = newToken;
+        registerData.token = newToken;
         localStorage.setItem("loginData", JSON.stringify(loginData));
+        localStorage.setItem("registerData", JSON.stringify(registerData));
 
         axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${newToken}`;
         originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
