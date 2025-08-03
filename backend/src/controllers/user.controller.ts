@@ -68,8 +68,8 @@ export const register_user = async (req: Request, res: Response) => {
 
         res.cookie("refreshToken", refresh_token, {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: true,
+            sameSite: "strict",
             maxAge: 7 * 24 * 60 * 60 * 1000 
          });
 
@@ -137,8 +137,8 @@ export const login_user = async (req: Request, res: Response) => {
 
         res.cookie("refreshToken", refresh_token, {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax",
+            secure: true,
+            sameSite: "strict",
             maxAge: 7 * 24 * 60 * 60 * 1000 
          });
 
@@ -167,28 +167,43 @@ export const refreshToken =  async(req: Request, res: Response) => {
         return;
     };
 
-    jwt.verify(token, refresh_key, (err: any, payload: any) => {
-        if (err) {
-            res.status(403).json({
-                isSuccess: false
-            });
-            return;
-        };
+   const result =  jwt.verify(token, refresh_key) as {user_id: string};
 
-        const user_id = (payload as any).user_id;
-        const new_access_token = generate_access_token(user_id);
-        res.json({ accessToken: new_access_token });
-    });
+   if (!result) {
+        res.status(403).json({
+            isSuccess: false,
+            Message: "validation error (you must login)"
+        });
+        return;
+    };
+
+    const user_id = result.user_id;
+    const new_access_token = generate_access_token(user_id);
+    res.json({ accessToken: new_access_token });
 };
 
 export const logout = (req: Request, res: Response) => {
-  res.clearCookie("refreshToken", {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-  });
 
-  res.json({ isSuccess: true, message: "Logout successful" });
+  try {
+
+    res.clearCookie("refreshToken", {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production",
+    });
+
+    res.json({ 
+        isSuccess: true,
+        Message: "User logout successfully"
+    });
+    
+  } catch (error) {
+    console.log(error)
+    res.status(500).json({
+        isSuccess: false,
+        Message: "Opps! Something went wrong with the server!"
+    });
+  }
 };
 
 
