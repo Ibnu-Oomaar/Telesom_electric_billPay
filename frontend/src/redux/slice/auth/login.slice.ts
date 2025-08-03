@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { ILogin_user_response, ILogin_user_body } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 const DAFAULT_USER_DATA = localStorage.getItem("loginData") ? JSON.parse(localStorage.getItem("loginData")!) : {}
 
@@ -14,7 +15,9 @@ const initialState = {
 export const loginFn = createAsyncThunk("login", async (data: ILogin_user_body, {rejectWithValue}) => {
     try {
 
-        const res = await axios.post(`${BASE_API_URL}/users/login`, data);
+        const res = await axiosInstance.post(`${BASE_API_URL}/users/login`, data);
+
+        axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${res.data.token}`;
 
         return res.data
         

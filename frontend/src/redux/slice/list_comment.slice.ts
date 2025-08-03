@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IList_comments_response } from "@/types/comments.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 
 const initialState = {
@@ -13,7 +14,7 @@ const initialState = {
 export const list_comment_Fn = createAsyncThunk("list comments", async(size: number, {rejectWithValue}) => {
     try {
         
-        const res = await axios.get(`${BASE_API_URL}/comment/list?page=1&size=${size}`);
+        const res = await axiosInstance.get(`${BASE_API_URL}/comment/list?page=1&size=${size}`);
 
         return res.data;
         

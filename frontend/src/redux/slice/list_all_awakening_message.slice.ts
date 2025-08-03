@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IReceived_Awakening_Response } from "@/types/awakening.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 
 const initialState = {
@@ -13,9 +14,9 @@ const initialState = {
 export const get_all_awakeningFn = createAsyncThunk("list Awakening", async(token: string,{rejectWithValue}) => {
     try {
 
-        const res = await axios.get(`${BASE_API_URL}/message/list`, {
+        const res = await axiosInstance.get(`${BASE_API_URL}/message/list`, {
             headers: {
-                Authorization: `Barear ${token}`
+                Authorization: `Bearer ${token}`
             }
         });
         

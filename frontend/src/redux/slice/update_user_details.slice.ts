@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IUpdate_user_details_body, IUpdate_user_details_responce } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 
 const initialState = {
@@ -13,9 +14,9 @@ const initialState = {
 export const update_user_details_fn = createAsyncThunk("update user details", async(data: IUpdate_user_details_body, {rejectWithValue}) => {
     try {
 
-        const res = await axios.put(`${BASE_API_URL}/users/update-details`, data, {
+        const res = await axiosInstance.put(`${BASE_API_URL}/users/update-details`, data, {
             headers: {
-                Authorization: `Barear ${data.token}`
+                Authorization: `Bearer ${data.token}`
             }
         });
 

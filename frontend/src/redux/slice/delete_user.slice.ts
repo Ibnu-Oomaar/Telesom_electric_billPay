@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IDelete_user_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 const initialState = {
     loading: false,
@@ -12,9 +13,9 @@ const initialState = {
 export const delete_userFn = createAsyncThunk("delete user", async(token: string, {rejectWithValue}) => {
     try {
 
-        const res = await axios.delete(`${BASE_API_URL}/users/delete`, {
+        const res = await axiosInstance.delete(`${BASE_API_URL}/users/delete`, {
             headers: {
-                Authorization: `Barear ${token}`
+                Authorization: `Bearer ${token}`
             }
         });
 

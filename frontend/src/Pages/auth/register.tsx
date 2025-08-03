@@ -3,7 +3,7 @@ import "../../Styles/Pages/auth/register.scss"
 import { Link, useNavigate } from "react-router-dom"
 import { FaPlus } from "react-icons/fa6";
 import { useEffect, useRef, useState } from "react";
-import axios from "axios"
+import axios from "axios";
 import Spinner from "@/components/Spinner";
 import { IoPerson } from "react-icons/io5";
 import { MdEmail } from "react-icons/md";

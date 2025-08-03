@@ -6,7 +6,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
-import axios from "axios";
+import axiosInstance from "@/constant/referesh_token";;
 import { updateProfileFn } from "@/redux/slice/profile.slice";
 import Spinner from "@/components/Spinner";
 import { toast } from "sonner";
@@ -87,7 +87,7 @@ function Settings() {
               data.append("file", file[0]);
               data.append("upload_preset", `${upload_preset}`);
               data.append("cloud_name", `${cloud_name}`);
-              const res = await axios.post(`https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`, data);
+              const res = await axiosInstance.post(`https://api.cloudinary.com/v1_1/${cloud_name}/image/upload`, data);
   
               if(res.data.secure_url) {
                   setLoading(false);

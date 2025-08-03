@@ -1,10 +1,13 @@
 import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
 import { IChange_password_pyload, ILogin_user_pyload, IRegister_user_pyload, IUpdate_user_details_pyload, Role } from "../types/user.type";
-const prisma = new PrismaClient();
 import argon2 from "argon2"
-import { generate_token } from "../helpers/jwt";
 import { authrequest } from "../types/request";
+import { generate_access_token, generate_refresh_token } from "../helpers/jwt";
+import jwt from "jsonwebtoken"
+const prisma = new PrismaClient();
+const refresh_key = process.env.JWT_REFRESH_SECRET_KEY as string;
+
 
 
 export const register_user = async (req: Request, res: Response) => {
@@ -60,14 +63,23 @@ export const register_user = async (req: Request, res: Response) => {
             }
         });
 
-        const token = generate_token(user.id);
+        const access_token = generate_access_token(user.id);
+        const refresh_token = generate_refresh_token(user.id);
+
+        res.cookie("refreshToken", refresh_token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000 
+         });
+
         const {password, ...rest} = user
 
         res.status(201).json({
             isSuccess: true,
             Message: "User register successfully",
             user: rest,
-            token: token
+            token: access_token
         });
 
     } catch (error) {
@@ -84,7 +96,7 @@ export const login_user = async (req: Request, res: Response) => {
 
         const data: ILogin_user_pyload = req.body;
 
-        const fing_user = await prisma.users.findUnique({
+        const find_user = await prisma.users.findUnique({
             where: {
                 email: data.email.toLowerCase()
             },
@@ -99,7 +111,7 @@ export const login_user = async (req: Request, res: Response) => {
             }
         });
 
-        if(!fing_user) {
+        if(!find_user) {
             res.status(400).json({
                 isSuccess: false,
                 Message: "Incorrect email or password"
@@ -108,7 +120,7 @@ export const login_user = async (req: Request, res: Response) => {
             return;
         }
 
-        const check_password = await argon2.verify(fing_user.password, data.password);
+        const check_password = await argon2.verify(find_user.password, data.password);
 
         if(!check_password) {
             res.status(400).json({
@@ -119,8 +131,16 @@ export const login_user = async (req: Request, res: Response) => {
             return;
         }
 
-        const {password, ...rest} = fing_user;
-        const token = generate_token(fing_user.id);
+        const {password, ...rest} = find_user;
+        const token = generate_access_token(find_user.id);
+        const refresh_token = generate_refresh_token(find_user.id);
+
+        res.cookie("refreshToken", refresh_token, {
+            httpOnly: true,
+            secure: false,
+            sameSite: "lax",
+            maxAge: 7 * 24 * 60 * 60 * 1000 
+         });
 
         res.status(200).json({
             isSuccess: true,
@@ -137,6 +157,40 @@ export const login_user = async (req: Request, res: Response) => {
         });
     }
 }
+
+export const refreshToken =  async(req: Request, res: Response) => {
+    const token = req.cookies.refreshToken;
+    if (!token) {
+        res.status(401).json({
+            isSuccess: false
+        });
+        return;
+    };
+
+    jwt.verify(token, refresh_key, (err: any, payload: any) => {
+        if (err) {
+            res.status(403).json({
+                isSuccess: false
+            });
+            return;
+        };
+
+        const user_id = (payload as any).user_id;
+        const new_access_token = generate_access_token(user_id);
+        res.json({ accessToken: new_access_token });
+    });
+};
+
+export const logout = (req: Request, res: Response) => {
+  res.clearCookie("refreshToken", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+  });
+
+  res.json({ isSuccess: true, message: "Logout successful" });
+};
+
 
 export const changePassword = async (req: authrequest, res: Response) => {
     try {

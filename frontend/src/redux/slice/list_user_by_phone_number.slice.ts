@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IList_all_users_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 
 const initialState = {
@@ -13,9 +14,9 @@ const initialState = {
 export const list_user_by_phoneNumberFn = createAsyncThunk("list users by phone number", async(data: {phone_number: string, token: string},{rejectWithValue}) => {
     try {
 
-        const res = await axios.post(`${BASE_API_URL}/users/list-by-phoneNumber`, data, {
+        const res = await axiosInstance.post(`${BASE_API_URL}/users/list-by-phoneNumber`, data, {
             headers: {
-                Authorization: `Brear ${data.token}`
+                Authorization: `Bearer ${data.token}`
             }
         });
         

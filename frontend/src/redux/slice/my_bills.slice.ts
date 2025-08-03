@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IList_bill_response } from "@/types/my_billls.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 
 const initialState = {
@@ -13,9 +14,9 @@ const initialState = {
 export const get_all_my_bills_fn = createAsyncThunk("list my bills", async(token: string,{rejectWithValue}) => {
     try {
 
-        const res = await axios.get(`${BASE_API_URL}/bill/list-by-credit`, {
+        const res = await axiosInstance.get(`${BASE_API_URL}/bill/list-by-credit`, {
             headers: {
-                Authorization: `Barear ${token}`
+                Authorization: `Bearer ${token}`
             }
         });
         

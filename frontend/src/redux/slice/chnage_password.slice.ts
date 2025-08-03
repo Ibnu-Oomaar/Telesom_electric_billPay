@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IChange_password_body, IChange_password_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 const initialState = {
     loading: false,
@@ -12,9 +13,9 @@ const initialState = {
 export const change_passwordFn = createAsyncThunk("change password", async(data: IChange_password_body, {rejectWithValue}) => {
     try {
 
-        const res = await axios.put(`${BASE_API_URL}/users/change-password`, data , {
+        const res = await axiosInstance.put(`${BASE_API_URL}/users/change-password`, data , {
             headers: {
-                Authorization: `Barear ${data.token}`
+                Authorization: `Bearer ${data.token}`
             }
         });
 

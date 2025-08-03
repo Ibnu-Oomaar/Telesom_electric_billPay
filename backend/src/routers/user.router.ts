@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { get_user_by_email, get_all_users_with_admin_role, login_user, register_user, update_role, whoami, update_user_details, deleteUser, changePassword } from "../controllers/user.controller";
+import { get_user_by_email, get_all_users_with_admin_role, login_user, register_user, update_role, whoami, update_user_details, deleteUser, changePassword, refreshToken, logout } from "../controllers/user.controller";
 import { changePasswordSchema, detail_schema, login_schema, register_schema, role_schema, send_money_schema } from "../schema/user.schema";
 import { validation_middle_ware } from "../validation/validation.middleware";
 import { authentication } from "../validation/authentication";
@@ -13,6 +13,8 @@ const user_router = Router();
 
 user_router.post("/register", register_schema, validation_middle_ware, register_user);
 user_router.post("/login", login_schema, validation_middle_ware, login_user);
+user_router.post("/refresh-token", refreshToken);
+user_router.post("/logout", logout);
 user_router.put("/change-password", authentication, changePasswordSchema, validation_middle_ware, changePassword);
 user_router.delete("/delete", authentication, deleteUser);
 user_router.post("/list-by-email", authentication, autherize([ROLE.ADMIN]), get_user_by_email);

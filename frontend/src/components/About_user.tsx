@@ -45,6 +45,7 @@ import { Textarea } from "./ui/textarea";
 import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
 import { regout } from "@/redux/slice/auth/register.slice";
 import { TiTick } from "react-icons/ti";
+import { logoutFn } from "@/redux/slice/auth/logout.slice";
   
 
 function About_user() {
@@ -214,7 +215,7 @@ function About_user() {
                 </AlertDialogContent>
               </AlertDialog>
           <Button onClick={() => navigate("/settings")} className="rounded-full flex justify-start"><IoMdSettings />Setting</Button>
-          {loginState.data.isSuccess ? <Button variant={"destructive"} className="mt-12 h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), navigate("/")}}><HiLogout />Logout</Button>: registerState.data.isSuccess && <Button variant={"destructive"} className="mt-12 h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(regout()), navigate("/")}}><HiLogout />Logout</Button>}
+          {loginState.data.isSuccess ? <Button variant={"destructive"} className="mt-12 h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(logout()), dispatch(logoutFn()), navigate("/")}}><HiLogout />Logout</Button>: registerState.data.isSuccess && <Button variant={"destructive"} className="mt-12 h-[45px] rounded-full text-[1.2rem]" onClick={() =>{ dispatch(regout()), dispatch(logoutFn()), navigate("/")}}><HiLogout />Logout</Button>}
           </div>
           </PopoverContent>
         </Popover>

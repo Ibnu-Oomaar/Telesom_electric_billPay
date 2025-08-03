@@ -18,6 +18,13 @@ export interface User {
     role:       string;
 }
 
+export interface ITransfer_money_body {
+    phone_number: string;
+    amount: string;
+    secret_key: string;
+    token: string;
+}
+
 export interface Sim_body {
     phone_number: string;
     amount: string;

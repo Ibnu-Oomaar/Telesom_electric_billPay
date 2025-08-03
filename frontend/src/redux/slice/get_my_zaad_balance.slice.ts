@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IList_my_balance_response } from "@/types/balance.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 
 const initialState = {
@@ -13,9 +14,9 @@ const initialState = {
 export const get_my_zaad_balanceFn = createAsyncThunk("list my zaad balance", async(token: string,{rejectWithValue}) => {
     try {
 
-        const res = await axios.get(`${BASE_API_URL}/users/list-my-zaad-balance`, {
+        const res = await axiosInstance.get(`${BASE_API_URL}/users/list-my-zaad-balance`, {
             headers: {
-                Authorization: `Barear ${token}`
+                Authorization: `Bearer ${token}`
             }
         });
         

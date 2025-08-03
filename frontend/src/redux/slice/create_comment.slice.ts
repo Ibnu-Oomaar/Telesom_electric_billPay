@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { ICreate_comments_body, ICreate_comments_response } from "@/types/comments.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 
 const initialState = {
@@ -13,9 +14,9 @@ const initialState = {
 export const create_comment_Fn = createAsyncThunk("create comment", async(data: ICreate_comments_body, {rejectWithValue}) => {
     try {
         
-        const res = await axios.post(`${BASE_API_URL}/comment/create`, data, {
+        const res = await axiosInstance.post(`${BASE_API_URL}/comment/create`, data, {
             headers: {
-                Authorization: `Barear ${data.token}`
+                Authorization: `Bearer ${data.token}`
             }
         });
 

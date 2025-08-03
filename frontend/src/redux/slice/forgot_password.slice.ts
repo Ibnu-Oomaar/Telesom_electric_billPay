@@ -1,7 +1,8 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IForget_password_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
+import axiosInstance from "@/constant/referesh_token";
 
 const initialState = {
     loading: false,
@@ -12,7 +13,7 @@ const initialState = {
 export const forgot_password_fn = createAsyncThunk("forgot password", async (email: string, {rejectWithValue}) => {
     try {
 
-        const res = await axios.post(`${BASE_API_URL}/code/send-code`, {email});
+        const res = await axiosInstance.post(`${BASE_API_URL}/code/send-code`, {email});
 
         return res.data;
         
