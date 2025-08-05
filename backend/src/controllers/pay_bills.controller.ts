@@ -108,7 +108,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
 
         const data: IPay_bill_Pay_SIM = req.body;
 
-        if(!data.number.startsWith("063")) {
+        if(!data.phone_number.startsWith("063")) {
             res.status(400).json({
                 isSuccess: false,
                 Message: "Please enter a valid Zaad number that starts with 063"
@@ -119,7 +119,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
 
         const user = await prisma.users.findFirst({
             where: {
-                phone_number: data.number
+                phone_number: data.phone_number
             },
             include: {
                 balance: {
@@ -152,7 +152,7 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
             data: {
                 cardholder_name: user.first_name,
                 cardholder_last_name: user.last_name,
-                number: data.number,
+                number: data.phone_number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
                 method: "Zaad",
@@ -189,7 +189,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
 
         const data: IPay_bill_Pay_SIM = req.body;
 
-        if(!data.number.startsWith("065")) {
+        if(!data.phone_number.startsWith("065")) {
             res.status(400).json({
                 isSuccess: false,
                 Message: "Please enter a valid Edahab number that starts with 065"
@@ -200,7 +200,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
 
         const user = await prisma.users.findFirst({
             where: {
-                phone_number: data.number
+                phone_number: data.phone_number
             },
             include: {
                 balance: {
@@ -233,7 +233,7 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
             data: {
                 cardholder_name: user.first_name,
                 cardholder_last_name: user.last_name,
-                number: data.number,
+                number: data.phone_number,
                 amount: parseFloat(data.amount),
                 secret_key: data.secret_key,
                 method: "Edahab",

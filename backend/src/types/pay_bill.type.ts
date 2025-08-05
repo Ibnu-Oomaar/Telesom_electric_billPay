@@ -9,7 +9,7 @@ export interface IPay_bill_payload {
 }
 
 export interface IPay_bill_Pay_SIM {
-  number: string;
+  phone_number: string;
   amount: string;
   secret_key: string;
   user_id: string;
