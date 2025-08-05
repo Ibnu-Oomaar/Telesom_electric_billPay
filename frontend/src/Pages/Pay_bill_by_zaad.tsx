@@ -37,7 +37,7 @@ function Pay_bill_by_zaad() {
     },
     onSubmit(values) {
       const data = {
-        number: values.number,
+        phone_number: values.number,
         amount: values.amount,
         secret_key: values.secret_key,
         token: values.token

@@ -49,8 +49,8 @@ function Zaad() {
     },
     validationSchema: yup.object({
       phone_number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
-      amount: yup.string().min(1, "You can only send money between $1 --- $99").max(2, "You can only send money between $1 --- $99").required("Amount is required!"),
-      secret_key: yup.string().min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
+      amount: yup.string().matches(/^\d+$/, "Amount must be a valid digit").min(1, "You can only send money between $1 --- $99").max(2, "You can only send money between $1 --- $99").required("Amount is required!"),
+      secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
   });
 

@@ -37,7 +37,7 @@ function Pay_bill_by_edahab() {
     },
     onSubmit(values) {
       const data = {
-        number: values.number,
+        phone_number: values.number,
         amount: values.amount,
         secret_key: values.secret_key,
         token: values.token
@@ -46,7 +46,7 @@ function Pay_bill_by_edahab() {
     },
     validationSchema: yup.object({
       number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
-      secret_key: yup.string().min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
+      secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
   });
 
