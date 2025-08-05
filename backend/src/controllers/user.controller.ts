@@ -24,17 +24,40 @@ export const register_user = async (req: Request, res: Response) => {
             return;
         }
 
-        const find_user = await prisma.users.findUnique({
+        const email = await prisma.users.findUnique({
             where: {
-                phone_number: data.phone_number,
                 email: data.email.toLowerCase()
             }
         });
 
-        if(find_user) {
+        const phone_number = await prisma.users.findUnique({
+            where: {
+                phone_number: data.phone_number
+            }
+        });
+
+        if(email && phone_number) {
             res.status(400).json({
                 isSuccess: false,
-                Message: "user already exist!"
+                Message: "User with this email and phone_number already exist!"
+            });
+            
+            return;
+        }
+        
+        if(email) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "User with this email already exist!"
+            });
+
+            return;
+        }
+
+        if(phone_number) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "User with this phone_number already exist!"
             });
 
             return;
@@ -290,6 +313,51 @@ export const update_user_details = async (req: authrequest, res: Response) => {
     try {
 
         const data: IUpdate_user_details_pyload = req.body;
+        
+        const email = await prisma.users.findUnique({
+            where: {
+                email: data.email.toLowerCase(),
+                NOT: {
+                    id: req.user_id
+                }
+            }
+        });
+
+        const phone_number = await prisma.users.findUnique({
+            where: {
+                phone_number: data.phone_number,
+                NOT: {
+                    id: req.user_id
+                }
+            }
+        });
+
+        if(email && phone_number) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "User with this email and phone_number already exist!"
+            });
+            
+            return;
+        }
+        
+        if(email) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "User with this email already exist!"
+            });
+
+            return;
+        }
+
+        if(phone_number) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "User with this phone_number already exist!"
+            });
+
+            return;
+        }
 
         const update = await prisma.users.update({
             where: {

@@ -109,7 +109,7 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
             }
         });
 
-        const {password, last_login, state, email, id, ...rest} = user;
+        const {password, last_login, state, email, id, profile, role, bio, ...rest} = user;
 
         res.status(201).json({
             isSuccess: true,
@@ -185,7 +185,7 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
             }
         });
 
-        const {password, last_login, state, email, id, ...rest} = user;
+        const {password, last_login, state, email, id, profile, role, bio, ...rest} = user;
 
         res.status(201).json({
             isSuccess: true,

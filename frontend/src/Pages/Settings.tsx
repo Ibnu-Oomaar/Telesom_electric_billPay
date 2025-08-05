@@ -131,7 +131,8 @@ function Settings() {
               last_name: yup.string().min(3, "Last name must be at least 3 characters").required("Last name is required"),
               state: yup.string().required("State is required"),
               phone_number: yup.string().required("phone number is required and must be a number"),
-              email: yup.string().email("Please enter a valid email").required("Email is required")
+              email: yup.string().email("Please enter a valid email").required("Email is required"),
+              bio: yup.string().required("Bio is required")
           }),
       });
 
@@ -357,6 +358,7 @@ function Settings() {
                 </div>
                 <div className="input-box">
                   <Textarea className="h-[80px]" onBlur={formik.handleBlur} onChange={formik.handleChange} name="bio" value={formik.values.bio} placeholder="Bio" />
+                  <p className="text-red-500 font-bold">{formik.touched.bio && formik.errors.bio}</p>
                 </div>
             </CardDescription>
           </CardHeader>

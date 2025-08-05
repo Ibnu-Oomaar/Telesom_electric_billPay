@@ -128,7 +128,7 @@ function Comments() {
                             <div className="contentAndDelete">
                             <h2>{text.text}</h2>
                             <AlertDialog>
-                              <AlertDialogTrigger>{text.user_id === loginState.data?.user?.id || text.user_id === registerState.data?.user?.id ? <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer" />: null}</AlertDialogTrigger>
+                              <AlertDialogTrigger>{text.user_id === loginState.data?.user?.id || text.user_id === registerState.data?.user?.id ? <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer ml-20" />: null}</AlertDialogTrigger>
                               <AlertDialogContent>
                                 <AlertDialogHeader>
                                   <AlertDialogTitle>Delete comment</AlertDialogTitle>

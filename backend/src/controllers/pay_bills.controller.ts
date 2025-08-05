@@ -108,6 +108,15 @@ export const pay_bill_by_zaad = async (req: authrequest, res: Response) => {
 
         const data: IPay_bill_Pay_SIM = req.body;
 
+        if(!data.number.startsWith("063")) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Please enter a valid Zaad number that starts with 063"
+            });
+
+            return;
+        }
+
         const user = await prisma.users.findFirst({
             where: {
                 phone_number: data.number
@@ -179,6 +188,15 @@ export const pay_bill_by_edahab = async (req: authrequest, res: Response) => {
     try {
 
         const data: IPay_bill_Pay_SIM = req.body;
+
+        if(!data.number.startsWith("065")) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Please enter a valid Edahab number that starts with 065"
+            });
+
+            return;
+        }
 
         const user = await prisma.users.findFirst({
             where: {
