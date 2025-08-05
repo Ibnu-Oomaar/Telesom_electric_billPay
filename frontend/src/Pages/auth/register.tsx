@@ -73,7 +73,7 @@ function Register() {
             first_name: yup.string().min(3, "First name must be at least 3 characters").required("First name is required"),
             last_name: yup.string().min(3, "Last name must be at least 3 characters").required("Last name is required"),
             state: yup.string().required("State is required"),
-            phone_number: yup.string().required("Phone number is required and must be a number"),
+            phone_number: yup.string().matches(/^\d{10}$/, "Phone number must be 10 characters").required("Phone number is required"),
             email: yup.string().email("Please enter a valid email").required("Email is required"),
             password: yup.string().min(8, "Password must be at least 8 characters").required("Password is required"),
             confirm_password: yup.string().oneOf([yup.ref("password")], "Passwords must match").min(8, "Confirm password must be at least 8 characters").required("Confirm password is required")
@@ -136,14 +136,14 @@ function Register() {
             <input value={formik.values.first_name} onBlur={formik.handleBlur} type="text" onChange={formik.handleChange} name="first_name" placeholder="First name" />
             <div className="icon"><IoPerson /></div>
         </div>
-        <p className="text-red-500 font-bold absolute">{formik.touched.first_name && formik.errors.first_name}</p>
+        <p className="text-red-500 font-bold">{formik.touched.first_name && formik.errors.first_name}</p>
         </div>
         <div className="catch">
         <div className="input-box">
             <input onChange={formik.handleChange} onBlur={formik.handleBlur} value={formik.values.last_name} name="last_name" type="text" placeholder="Last name" />
             <div className="icon"><IoPerson /></div>
         </div>
-        <p className="text-red-500 font-bold absolute">{formik.touched.last_name && formik.errors.last_name}</p>
+        <p className="text-red-500 font-bold">{formik.touched.last_name && formik.errors.last_name}</p>
         </div>
         <div className="catch">
         <div className="input-box">
@@ -164,14 +164,14 @@ function Register() {
             </SelectContent>
         </Select>
         </div>
-        <p className="text-red-500 font-bold absolute">{formik.touched.state && formik.errors.state}</p>
+        <p className="text-red-500 font-bold">{formik.touched.state && formik.errors.state}</p>
         </div>
         <div className="catch">
         <div className="input-box">
             <input type="text" onChange={formik.handleChange} onBlur={formik.handleBlur} name="phone_number" value={formik.values.phone_number} placeholder="phone number" />
             <div className="icon"><MdLocalPhone /></div>
         </div>
-        <p className="text-red-500 font-bold absolute">{formik.touched.phone_number && formik.errors.phone_number}</p>
+        <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
         </div>
         </div>
         <div className="catch">
@@ -179,21 +179,21 @@ function Register() {
             <input value={formik.values.email} onBlur={formik.handleBlur} type="email" onChange={formik.handleChange} name="email" placeholder="Email" />
             <div className="icon"><MdEmail /></div>
         </div>
-        <p className="text-red-500 font-bold absolute">{formik.touched.email && formik.errors.email}</p>
+        <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
         </div>
         <div className="catch">
         <div className="input-box">
             <input value={formik.values.password} onBlur={formik.handleBlur} type={`${eye ? "text": "password"}`} onChange={formik.handleChange} name="password" placeholder="Password" />
             <div className="icon cursor-pointer" onClick={visibleEye}>{eye ? <FaEye className="text-[1.3rem]" />: <IoMdEyeOff className="text-[1.3rem]" />}</div>
         </div>
-        <p className="text-red-500 font-bold absolute">{formik.touched.password && formik.errors.password}</p>
+        <p className="text-red-500 font-bold">{formik.touched.password && formik.errors.password}</p>
         </div>
         <div className="catch">
         <div className="input-box">
             <input value={formik.values.confirm_password} onBlur={formik.handleBlur} type={`${AnotherEye ? "text": "password"}`} onChange={formik.handleChange} name="confirm_password" placeholder="confirm password" />
             <div className="icon cursor-pointer" onClick={AnotherVisibleEye}>{AnotherEye ? <FaEye className="text-[1.3rem]" />: <IoMdEyeOff className="text-[1.3rem]" />}</div>
         </div>
-        <p className="text-red-500 font-bold absolute">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
+        <p className="text-red-500 font-bold">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
         </div>
         <Button className="h-[40px] text-[1rem] bg-black dark:bg-white text-white dark:text-black" type="submit">{registerState.loading ? "Loading...": "Sign up"}</Button>
         <div className="form_footer">
