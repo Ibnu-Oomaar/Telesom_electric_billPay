@@ -36,7 +36,7 @@ function VerifyCode() {
       navigate("/auth/reset_password");
     },
     validationSchema: yup.object({
-      code: yup.string().length(6, "Code must be 6 digits").required("Code is required!")})
+      code: yup.string().matches(/^\d+$/, "Code must be a valid digit").length(6, "Code must be 6 digits").required("Code is required!")})
   });
 
   useEffect(() => {

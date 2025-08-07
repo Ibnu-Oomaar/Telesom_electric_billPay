@@ -1,12 +1,12 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
-import { IForget_password_response, IVerify_code_body } from "@/types/user.type";
+import { IVerify_code_response, IVerify_code_body } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
 
 const initialState = {
     loading: false,
-    data: {} as IForget_password_response,
+    data: {} as IVerify_code_response,
     error: ""
 }
 
@@ -32,17 +32,17 @@ export const verify_code_slice = createSlice({
     extraReducers(builder) {
         builder.addCase(verify_code_fn.pending, (state) => {
             state.loading = true;
-            state.data = {} as IForget_password_response;
+            state.data = {} as IVerify_code_response;
             state.error = "";
         });
         builder.addCase(verify_code_fn.fulfilled, (state, action) => {
             state.loading = false;
-            state.data = action.payload as IForget_password_response;
+            state.data = action.payload as IVerify_code_response;
             state.error = "";
         });
         builder.addCase(verify_code_fn.rejected, (state, action) => {
             state.loading = false;
-            state.data = {} as IForget_password_response;
+            state.data = {} as IVerify_code_response;
             state.error = action.payload as string;
         });
     }

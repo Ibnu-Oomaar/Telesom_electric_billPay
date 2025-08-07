@@ -20,14 +20,17 @@ export const get_user_by_phone_number = async (req: authrequest, res: Response) 
 
         const user = await prisma.users.findUnique({
             where: {
-                phone_number: phone_number
+                phone_number: phone_number,
+                NOT: {
+                    id: req.user_id
+                }
             }
         });
         
         if(!user) {
             res.status(404).json({
                 isSuccess: false,
-                Message: "User not found!"
+                Message: "User not found! & (you can't send money to your self!)"
             });
 
             return;

@@ -48,7 +48,7 @@ function Zaad() {
       dispatch(transfer_by_zaadFn(data));
     },
     validationSchema: yup.object({
-      phone_number: yup.string().min(7, "Phone number must have at least 7 characters").max(14, "Phone number must have at most 14 characters").required("Phone number is required!"),
+      phone_number: yup.string().min(10, "Phone number must be 10 characters").max(10, "Phone number must have be 10 characters").required("Phone number is required!"),
       amount: yup.string().matches(/^\d+$/, "Amount must be a valid digit").min(1, "You can only send money between $1 --- $99").max(2, "You can only send money between $1 --- $99").required("Amount is required!"),
       secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
@@ -63,6 +63,15 @@ function Zaad() {
       toast.error(zaadState.error);
     }
   }, [zaadState])
+
+  useEffect(() => {
+    if(list_user_by_phone_number.data.isSuccess) {
+      toast.success(list_user_by_phone_number.data.Message);
+    }
+    if(list_user_by_phone_number.error) {
+      toast.error(list_user_by_phone_number.error);
+    }
+  }, [list_user_by_phone_number])
 
   return (
     <div className="zaad">

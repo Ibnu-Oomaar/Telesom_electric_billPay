@@ -95,6 +95,10 @@ export interface CodeUser {
     email:      string;
 }
 
+export interface IVerify_code_response {
+    isSuccess: boolean;
+    Message: string;
+}
 
 export interface IVerify_code_body {
     email: string;
