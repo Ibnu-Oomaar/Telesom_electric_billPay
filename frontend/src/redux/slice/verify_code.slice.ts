@@ -10,7 +10,7 @@ const initialState = {
     error: ""
 }
 
-export const verify_code_fn = createAsyncThunk("forgot password", async (data: IVerify_code_body, {rejectWithValue}) => {
+export const verify_code_fn = createAsyncThunk("verify code", async (data: IVerify_code_body, {rejectWithValue}) => {
     try {
 
         const res = await axiosInstance.post(`${BASE_API_URL}/code/verify-code`, data);
@@ -26,7 +26,7 @@ export const verify_code_fn = createAsyncThunk("forgot password", async (data: I
 });
 
 export const verify_code_slice = createSlice({
-    name: "forgot password",
+    name: "verify code",
     initialState,
     reducers: {},
     extraReducers(builder) {
