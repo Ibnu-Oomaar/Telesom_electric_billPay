@@ -57,7 +57,7 @@ export interface User {
     email:        string;
     profile:      string;
     bio: string;
-    last_login:   Date;
+    created_At:   Date;
     role: string;
 }
 
@@ -125,7 +125,7 @@ export interface Admin {
     phone_number: string;
     email:        string;
     profile:      null | string;
-    last_login:   Date;
+    created_At:   Date;
     role:         string;
     bio: string;
 }
@@ -162,7 +162,7 @@ export interface Owner {
     email:        string;
     profile:      string;
     bio: string;
-    last_login:   Date;
+    created_At:   Date;
     role:         string;
 }
 

@@ -12,7 +12,7 @@ export interface Profile {
     phone_number: string;
     email:        string;
     profile:      string;
-    last_login:   Date;
+    created_At:   Date;
 }
 
 export interface IUpdateProfileBody {

@@ -154,7 +154,7 @@ export const login_user = async (req: Request, res: Response) => {
             return;
         }
 
-        const {password, ...rest} = find_user;
+        const {password, created_At, ...rest} = find_user;
         const token = generate_access_token(find_user.id);
         const refresh_token = generate_refresh_token(find_user.id);
 
@@ -182,6 +182,7 @@ export const login_user = async (req: Request, res: Response) => {
 }
 
 export const refreshToken =  async(req: Request, res: Response) => {
+    
     const token = req.cookies.refreshToken;
     if (!token) {
         res.status(401).json({
