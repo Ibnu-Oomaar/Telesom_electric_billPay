@@ -128,20 +128,19 @@ function Comments() {
                             <div className="contentAndDelete">
                             <h2>{text.text}</h2>
                             <AlertDialog>
-                              <AlertDialogTrigger>{text.user_id === loginState.data?.user?.id || text.user_id === registerState.data?.user?.id ? <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer ml-20" />: null}</AlertDialogTrigger>
+                              <AlertDialogTrigger>{loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer ml-20" />: text.user_id === loginState.data?.user?.id || text.user_id === registerState.data?.user?.id ? <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer ml-20" />: null}</AlertDialogTrigger>
                               <AlertDialogContent>
                                 <AlertDialogHeader>
                                   <AlertDialogTitle>Delete comment</AlertDialogTitle>
                                   <AlertDialogDescription>
-                                    Are you absolutely sure to delete your comment?
+                                    {loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? <div>Are you absolutely sure to delete this comment?</div>: <div>Are you absolutely sure to delete your comment?</div>}
                                   </AlertDialogDescription>
                                 </AlertDialogHeader>
                                 <AlertDialogFooter>
                                   <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                  <AlertDialogAction className="bg-red-500 hover:bg-red-600 text-white">{text.user_id === loginState.data?.user?.id || registerState.data?.user?.id ? <div onClick={() => dispatch(delete_my_commentFn({
-                                ID: text.id,
-                                token: loginState.data.token || registerState.data.token
-                            }))}>Delete</div>: null}</AlertDialogAction>
+                                  <AlertDialogAction className="bg-red-500 hover:bg-red-600 text-white">
+                                    {loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" || text.user_id === loginState.data?.user?.id || text.user_id === registerState.data?.user?.id ? <div onClick={() => dispatch(delete_my_commentFn({ID: text.id,token: loginState.data?.token || registerState.data?.token}))}>Delete</div>: null}
+                                  </AlertDialogAction>
                                 </AlertDialogFooter>
                               </AlertDialogContent>
                             </AlertDialog>

@@ -88,7 +88,7 @@ export const getAllMessages = async(req: authrequest, res: Response) => {
 
         res.status(201).json({
             isSuccess: true,
-            Message: "Awakening received successfully",
+            Message: "Messages received successfully",
             content: message
         });
         
