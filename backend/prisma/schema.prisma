@@ -26,11 +26,11 @@ model Users {
   role ROLE @default(USER)
   comment Comments[]
   awakening Awakening[]
-  paybycredit PayByCredit[]
-  paybyzaad PayByZaad[]
-  paybyedahab PayByEdahab[]
   balance Balance?
   verificationCode VerificationCode?
+
+  houses House[]      
+  payments Payment[]
 }
 
 model Balance {
@@ -48,7 +48,7 @@ model VerificationCode {
   expiresAt DateTime
   user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
- 
+
 model Comments {
   id String @id @default(uuid())
   text String
@@ -66,46 +66,42 @@ model Awakening {
   user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
-model PayByCredit {
-  id String @id @default(uuid())
-  cardholder_name String
-  cardholder_last_name String
-  card_number String
-  expiration_month String
-  expiration_year String
-  security_code String
-  amount Float
-  method String
-  is_payed Boolean @default(false)
-  user_id String 
-  payed_At DateTime @default(now())
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+model House {
+  id           String   @id @default(uuid())
+  meterNumber  String   @unique
+  address      String
+  houseNumber  String?
+  floors       Int?
+  status       String   @default("Active")
+  
+  owner        Users?   @relation(fields: [ownerId], references: [id])
+  ownerId      String?
+
+  bills        Bill[]
+  createdAt    DateTime @default(now())
 }
 
-model PayByZaad {
-  id String @id @default(uuid())
-  cardholder_name String
-  cardholder_last_name String
-  number String
-  amount Float
-  secret_key String
-  method String
-  is_payed Boolean @default(false)
-  payed_At DateTime @default(now())
-  user_id String
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+model Bill {
+  id             String    @id @default(uuid())
+  house          House     @relation(fields: [houseId], references: [id])
+  houseId        String
+  period         DateTime
+  amount         Float
+  status         String    @default("Unpaid")
+  dueDate        DateTime
+  paidDate       DateTime?
+  payments       Payment[]
+  createdAt      DateTime  @default(now())
 }
 
-model PayByEdahab {
-  id String @id @default(uuid())
-  cardholder_name String
-  cardholder_last_name String
-  number String
-  amount Float
-  secret_key String
-  method  String
-  is_payed Boolean @default(false)
-  payed_At DateTime @default(now())
-  user_id String
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+model Payment {
+  id            String    @id @default(uuid())
+  bill          Bill      @relation(fields: [billId], references: [id])
+  billId        String
+  user          Users     @relation(fields: [userId], references: [id])
+  userId        String
+  amount        Float
+  method        String  
+  paymentDate   DateTime  @default(now())
+  reference     String?
 }

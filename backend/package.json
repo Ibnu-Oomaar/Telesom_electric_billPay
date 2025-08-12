@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.ts",
     "migrate": "npx prisma migrate dev",
+    "generate": "npx prisma generate",
     "studio": "npx prisma studio",
     "reset": "npx prisma migrate reset"
   },

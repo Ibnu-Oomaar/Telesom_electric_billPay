@@ -1,11 +1,8 @@
 import { body } from "express-validator";
 
-export const pay_schema = ([
-    body("cardholder_name").isString().isLength({min: 3, max: 14}).withMessage("cardholder_name is required! and must be between 3 & 14 characters"),
-    body("cardholder_last_name").isString().isLength({min: 3, max: 14}).withMessage("cardholder_last_name is required! and must be between 3 & 14 characters"),
-    body("card_number").isString().isLength({min: 19, max: 19}).withMessage("card_number is required! and must be 16 characters"),
-    body("expiration_month").isString().isLength({min: 2, max: 2}).withMessage("expiration_month is required! and must be 2 characters"),
-    body("expiration_year").isString().isLength({min: 4, max: 4}).withMessage("expiration_year is required! and must be 4 characters"),
-    body("security_code").isString().isLength({min: 3, max: 3}).withMessage("security_code is required! and must be 3 characters"),
-    body("amount").isString().isLength({min: 2, max: 2}).withMessage("amount is required!"),
-]);
+export const pay_schema = [
+  body("billId").exists().withMessage("billId is required").isUUID().withMessage("billId must be a valid UUID"),
+  body("amount").exists().withMessage("amount is required").isFloat({ gt: 0 }).withMessage("amount must be a number greater than 0"),
+  body("method").exists().withMessage("method is required").isIn(["Credit card", "Zaad", "Edahab", "Cash"]).withMessage("method must be one of Credit card, Zaad, Edahab, Cash"),
+  body("reference").optional().isString().withMessage("reference must be a string if provided"),
+];
