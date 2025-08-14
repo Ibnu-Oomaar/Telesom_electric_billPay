@@ -38,9 +38,8 @@ function ResetPassword() {
         },
         onSubmit(value) {
           const data = {
-            email: email!,
-            new_password: value.new_password,
-            confirm_password: value.confirm_password
+            ...value,
+            email: email!
           }
           dispatch(reset_password_fn(data));
         },

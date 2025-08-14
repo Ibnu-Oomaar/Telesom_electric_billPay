@@ -23,7 +23,7 @@ function Forgot_password() {
         },
         onSubmit(value) {
             const data = {
-                email: value.email
+                ...value
             }
             dispatch(forgot_password_fn(data.email.toLowerCase()));
         },

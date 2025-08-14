@@ -15,7 +15,7 @@ const initialState = {
 export const pay_bill_by_zaadFn = createAsyncThunk("pay by zaad", async(data: Sim_body,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-by-zaad`, data, {
+        const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-bill`, data, {
             headers: {
                 Authorization: `Bearer ${data.token}`
                 

@@ -26,14 +26,6 @@ dayjs.extend(relativeTime)
 
 const useChartData = () => {
   const get_all_my_bill_state = useSelector((state: RootState) => state.get_all_my_bill_slice);
-  const get_all_my_bill_by_zaad_state = useSelector((state: RootState) => state.get_all_bills_by_zaad_slice);
-  const get_all_my_bill_by_edahab_state = useSelector((state: RootState) => state.get_all_bills_by_edahab_slice);
-
-  const bills = [
-    ...(get_all_my_bill_state.data?.bill || []),
-    ...(get_all_my_bill_by_zaad_state.data?.bill || []),
-    ...(get_all_my_bill_by_edahab_state.data?.bill || [])
-  ]
 
   const defaultChartData = [
     { month: "January", payment: 10, },
@@ -51,11 +43,9 @@ const useChartData = () => {
   ]
   
   const chartData =
-  bills.length > 0
-    ? bills
-        .map((bill) => ({
-          monthNumber: dayjs(bill.payed_At).month(),
-          month: dayjs(bill.payed_At).format("MMMM"),
+  get_all_my_bill_state.data?.bill?.length > 0 ? get_all_my_bill_state.data?.bill?.map((bill) => ({
+          monthNumber: dayjs(bill.paidDate).month(),
+          month: dayjs(bill.paidDate).format("MMMM"),
           payment: Number(bill.amount),
         }))
         .sort((a, b) => a.monthNumber - b.monthNumber)

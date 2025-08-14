@@ -29,8 +29,8 @@ function VerifyCode() {
     },
     onSubmit(value) {
       const data = {
+        ...value,
         email: email!,
-        code: value.code
       }
       dispatch(verify_code_fn(data));
       navigate("/auth/reset_password");

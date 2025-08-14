@@ -29,5 +29,8 @@ export interface Sim_body {
     phone_number: string;
     amount: string;
     secret_key: string;
+    billId: string;
+    method: string;
+    reference?: string;
     token: string;
 }

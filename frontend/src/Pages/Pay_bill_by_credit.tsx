@@ -35,19 +35,14 @@ function Pay_bill_by_credit() {
       expiration_month: "",
       expiration_year: "",
       security_code: "",
+      billId: "",
+      method: "Credit_card",
       amount: payment_amount,
       token: loginState.data.token || registerState.data.token
     },
     onSubmit(value) {
       const data = {
-        cardholder_name: value.cardholder_name,
-        cardholder_last_name: value.cardholder_last_name,
-        card_number: value.card_number,
-        expiration_month: value.expiration_month,
-        expiration_year: value.expiration_year,
-        security_code: value.security_code,
-        amount: value.amount,
-        token: value.token
+        ...value
       }
       dispatch(pay_bill_fn(data))
     },

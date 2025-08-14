@@ -14,8 +14,6 @@ import { useEffect } from "react";
 import { get_all_my_bills_fn } from "@/redux/slice/my_bills.slice";
 import relativeTime from "dayjs/plugin/relativeTime"
 import dayjs from "dayjs";
-import { get_all_bills_by_zaadFn } from "@/redux/slice/list_bill_by_zaad.slice";
-import { get_all_bills_by_edahabFn } from "@/redux/slice/list_bill_by_edahab.slice";
   
 dayjs.extend(relativeTime);
 
@@ -23,23 +21,16 @@ function MyBills() {
 
   const dispatch = useDispatch<AppDispatch>();
   const get_all_my_bill_state = useSelector((state: RootState) => state.get_all_my_bill_slice);
-  const get_all_my_bill_by_zaad_state = useSelector((state: RootState) => state.get_all_bills_by_zaad_slice);
-  const get_all_my_bill_by_edahab_state = useSelector((state: RootState) => state.get_all_bills_by_edahab_slice);
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const token = loginState.data.token || registerState.data.token;
 
+  const first_name = get_all_my_bill_state.data?.user?.first_name;
+  const last_name = get_all_my_bill_state.data?.user?.last_name;
+
   useEffect(() => {
     dispatch(get_all_my_bills_fn(token));
-    dispatch(get_all_bills_by_zaadFn(token));
-    dispatch(get_all_bills_by_edahabFn(token));
   }, [dispatch])
-
-  const allBills = [
-    ...(get_all_my_bill_state.data?.bill || []),
-    ...(get_all_my_bill_by_zaad_state.data?.bill || []),
-    ...(get_all_my_bill_by_edahab_state.data?.bill || [])
-  ]
 
   return (
     <div className="my_bills bg-white dark:bg-gray-900">
@@ -54,14 +45,14 @@ function MyBills() {
               <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
-        {allBills.reverse().map((bill, index) => (
+        {get_all_my_bill_state.data?.bill?.reverse().map((bill, index) => (
           <TableBody key={index}>
             <TableRow>
-              <TableCell className="font-medium">{bill.cardholder_name} {bill.cardholder_last_name}</TableCell>
-              <TableCell>{bill.is_payed ? <div className="w-[60px] h-[30px] text-black flex justify-center items-center rounded-full bg-gray-100">Paid</div>: <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>}</TableCell>
-              <TableCell>{bill.method}</TableCell>
-              <TableCell>{dayjs(bill.payed_At).format("MMMM")}</TableCell>
-              <TableCell className="text-right">${bill.amount}</TableCell>
+              <TableCell className="font-medium">{first_name} {last_name}</TableCell>
+              <TableCell>{bill.status === "Paid" ? <div className="w-[60px] h-[30px] text-black flex justify-center items-center rounded-full bg-gray-100">Paid</div>: bill.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: bill.status === "PartiallyPaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
+              <TableCell>{bill.payment.method}</TableCell>
+              <TableCell>{dayjs(bill.paidDate).format("MMMM")}</TableCell>
+              <TableCell className="text-right">${bill.payment.amount}</TableCell>
             </TableRow>
           </TableBody>
         ))}

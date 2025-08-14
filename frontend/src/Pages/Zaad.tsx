@@ -40,10 +40,7 @@ function Zaad() {
     },
     onSubmit(values) {
       const data = {
-        phone_number: values.phone_number,
-        amount: values.amount,
-        secret_key: values.secret_key,
-        token: values.token
+        ...values
       }
       dispatch(transfer_by_zaadFn(data));
     },

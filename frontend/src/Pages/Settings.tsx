@@ -116,13 +116,7 @@ function Settings() {
           },
           onSubmit(values) {
               const data = {
-                  first_name: values.first_name,
-                  last_name: values.last_name,
-                  state: values.state,
-                  phone_number: values.phone_number,
-                  email: values.email,
-                  bio: values.bio,
-                  token: values.token
+                  ...values
               }
               dispatch(update_user_details_fn(data));
           },
@@ -144,9 +138,7 @@ function Settings() {
           },
           onSubmit(values) {
               const data = {
-                  CurrentPassword: values.CurrentPassword,
-                  NewPassword: values.NewPassword,
-                  token: values.token
+                  ...values
               }
               dispatch(change_passwordFn(data));
           },

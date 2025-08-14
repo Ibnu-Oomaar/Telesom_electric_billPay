@@ -71,9 +71,7 @@ function About_user() {
       },
       onSubmit(value) {
         const data = {
-          email: value.email,
-          role: value.role,
-          token: value.token
+          ...value
         }
         dispatch(update_role_Fn(data));
       },
@@ -91,9 +89,7 @@ function About_user() {
       },
       onSubmit(value) {
         const data = {
-          text: value.text,
-          link: value.link,
-          token: value.token
+          ...value
         }
         dispatch(create_awakeningFn(data));
         localStorage.setItem("lastMessage", JSON.stringify(data));

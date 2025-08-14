@@ -58,13 +58,7 @@ function Register() {
         },
         onSubmit(values) {
             const data = {
-                first_name: values.first_name,
-                last_name: values.last_name,
-                state: values.state,
-                phone_number: values.phone_number,
-                email: values.email,
-                password: values.password,
-                confirm_password: values.confirm_password,
+                ...values,
                 profile: img
             }
             dispatch(registerFn(data));

@@ -57,8 +57,7 @@ function Comments() {
         },
         onSubmit(value) {
             const data = {
-                text: value.text,
-                token: value.token
+                ...value
             }
             dispatch(create_comment_Fn(data));
         },

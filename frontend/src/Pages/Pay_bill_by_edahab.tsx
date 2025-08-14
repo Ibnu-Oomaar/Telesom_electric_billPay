@@ -18,29 +18,28 @@ function Pay_bill_by_edahab() {
   const amount = "28";
 
   const handleAddNumber = (num: string) => {
-    formik.setFieldValue("number", formik.values.number + num);
+    formik.setFieldValue("phone_number", formik.values.phone_number + num);
   }
   const handleDeleteLast = () => {
-    formik.setFieldValue("number", formik.values.number.slice(0, -1));
+    formik.setFieldValue("phone_number", formik.values.phone_number.slice(0, -1));
   }
 
   const handleClearAll = () => {
-    formik.setFieldValue("number", "");
+    formik.setFieldValue("phone_number", "");
   }
 
   const formik = useFormik({
     initialValues: {
-      number: "",
+      phone_number: "",
       amount: amount,
       secret_key: "",
+      billId: "",
+      method: "Edahab",
       token: loginState.data.token || registerState.data.token
     },
     onSubmit(values) {
       const data = {
-        phone_number: values.number,
-        amount: values.amount,
-        secret_key: values.secret_key,
-        token: values.token
+        ...values
       }
       dispatch(pay_bill_by_edahabFn(data));
     },
@@ -67,9 +66,9 @@ function Pay_bill_by_edahab() {
           <div className="input-box bg-white dark:bg-black">
             Phone number
             <div className="flex gap-8">
-            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="number" value={formik.values.number} readOnly />
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} placeholder="Enter user phone number" name="phone_number" value={formik.values.phone_number} readOnly />
             </div>
-            <p className="text-red-500 font-bold">{formik.touched.number && formik.errors.number}</p>
+            <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
             <div className="input-box">
               Secret key
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />

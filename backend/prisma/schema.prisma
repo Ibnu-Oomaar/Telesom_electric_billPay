@@ -12,6 +12,12 @@ enum ROLE {
   ADMIN
 }
 
+enum BillAction {
+  Paid
+  Unpaid
+  PartiallyPaid
+}
+
 model Users {
   id String @id @default(uuid())
   first_name String
@@ -87,7 +93,8 @@ model Bill {
   houseId        String
   period         DateTime
   amount         Float
-  status         String    @default("Unpaid")
+  status         BillAction @default(Unpaid)
+  isDebt     Boolean   @default(false)
   dueDate        DateTime
   paidDate       DateTime?
   payments       Payment[]

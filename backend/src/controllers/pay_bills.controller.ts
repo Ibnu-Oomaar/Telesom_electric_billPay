@@ -1,14 +1,15 @@
 import { PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 import { Response } from "express";
+import { IPay_bill_payload } from "../types/pay_bill.type";
 
 const prisma = new PrismaClient();
 
 export const payBill = async (req: authrequest, res: Response) => {
   try {
-    const { billId, amount, method, reference } = req.body;
+    const data: IPay_bill_payload = req.body;
 
-    const parsedAmount = parseFloat(amount);
+    const parsedAmount = parseFloat(data.amount);
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
         res.status(400).json({
             isSuccess: false,
@@ -33,7 +34,7 @@ export const payBill = async (req: authrequest, res: Response) => {
     }
 
     const bill = await prisma.bill.findUnique({
-      where: { id: billId },
+      where: { id: data.billId },
       include: { payments: true },
     });
 
@@ -66,7 +67,7 @@ export const payBill = async (req: authrequest, res: Response) => {
         return;
     }
 
-    if (method === "Credit card") {
+    if (data.method === "Credit card") {
       if (!user.balance || user.balance.credit_balance < parsedAmount) {
             res.status(400).json({
                 isSuccess: false,
@@ -75,7 +76,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
             return;
       }
-    } else if (method === "Zaad") {
+    } else if (data.method === "Zaad") {
       if (!user.balance || user.balance.zaad_balance < parsedAmount) {
             res.status(400).json({
                 isSuccess: false,
@@ -84,7 +85,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
             return;
       }
-    } else if (method === "Edahab") {
+    } else if (data.method === "Edahab") {
       if (!user.balance || user.balance.edahab_balance < parsedAmount) {
             res.status(400).json({
                 isSuccess: false,
@@ -97,29 +98,29 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     await prisma.payment.create({
       data: {
-        billId,
+        billId: data.billId,
         userId: user.id,
         amount: parsedAmount,
-        method,
-        reference,
+        method: data.method,
+        reference: data.reference,
       },
     });
 
-    if (method === "Credit card") {
+    if (data.method === "Credit card") {
       await prisma.balance.update({
         where: { user_id: user.id },
         data: {
           credit_balance: { decrement: parsedAmount },
         },
       });
-    } else if (method === "Zaad") {
+    } else if (data.method === "Zaad") {
       await prisma.balance.update({
         where: { user_id: user.id },
         data: {
           zaad_balance: { decrement: parsedAmount },
         },
       });
-    } else if (method === "Edahab") {
+    } else if (data.method === "Edahab") {
       await prisma.balance.update({
         where: { user_id: user.id },
         data: {
@@ -130,7 +131,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     if (totalPaid + parsedAmount === bill.amount) {
       await prisma.bill.update({
-        where: { id: billId },
+        where: { id: data.billId },
         data: {
           status: "Paid",
           paidDate: new Date(),
@@ -138,7 +139,7 @@ export const payBill = async (req: authrequest, res: Response) => {
       });
     } else {
       await prisma.bill.update({
-        where: { id: billId },
+        where: { id: data.billId },
         data: {
           status: "PartiallyPaid",
         },
@@ -152,9 +153,58 @@ export const payBill = async (req: authrequest, res: Response) => {
 
   } catch (error) {
     console.error(error);
-    return res.status(500).json({
+    res.status(500).json({
       isSuccess: false,
       Message: "Oops! Something went wrong with the server!",
     });
   }
 };
+
+export const listAllBills = async (req: authrequest, res: Response) => {
+  try {
+
+    const user = await prisma.users.findFirst({
+      where: {
+        id: req.user_id
+      },
+      select: {
+        first_name: true,
+        last_name: true
+      }
+    });
+
+    if(!user) {
+      res.status(404).json({
+        isSuccess: false,
+        Message: "User not found!!"
+      });
+
+      return;
+    }
+
+    const bills = await prisma.bill.findMany({
+      include: {
+        payments: {
+          select: {
+            method: true,
+            amount: true
+          }
+        }
+      }
+    });
+
+    res.status(200).json({
+      isSuccess: true,
+      Message: "Bills list successfully",
+      bill: bills,
+      user: user
+    });
+    
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      isSuccess: false,
+      Message: "Oops! Something went wrong with the server!",
+    });
+  }
+}

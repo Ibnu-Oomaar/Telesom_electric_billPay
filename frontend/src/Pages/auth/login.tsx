@@ -30,8 +30,7 @@ function Login() {
     },
     onSubmit(value) {
       const data = {
-        email: value.email,
-        password: value.password
+        ...value
       }
       dispatch(loginFn(data));
     },

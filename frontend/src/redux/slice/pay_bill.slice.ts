@@ -14,7 +14,7 @@ const initialState = {
 export const pay_bill_fn = createAsyncThunk("pay by credit", async(data: IPay_bill_body,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-by-credit`, data, {
+        const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-bill`, data, {
             headers: {
                 Authorization: `Bearer ${data.token}`
                 
