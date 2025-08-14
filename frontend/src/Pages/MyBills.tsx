@@ -5,6 +5,7 @@ import {
     TableBody,
     TableCaption,
     TableCell,
+    TableFooter,
     TableHead,
     TableHeader,
     TableRow,
@@ -25,8 +26,8 @@ function MyBills() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const token = loginState.data.token || registerState.data.token;
 
-  const first_name = get_all_my_bill_state.data?.user?.first_name;
-  const last_name = get_all_my_bill_state.data?.user?.last_name;
+  const totalPaid = get_all_my_bill_state.data?.bill?.flatMap(bill => bill.payment)?.reduce((sum, p) => sum + p.amount, 0) || 0;
+
 
   useEffect(() => {
     dispatch(get_all_my_bills_fn(token));
@@ -36,29 +37,33 @@ function MyBills() {
     <div className="my_bills bg-white dark:bg-gray-900">
         <div className="table">
           <Table>
+          <TableCaption>A list of your recent invoices.</TableCaption>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[150px]">Cardholder Name</TableHead>
+              <TableHead className="w-[150px]">Invoice</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Method</TableHead>
-              <TableHead>Payed at</TableHead>
               <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
-        {get_all_my_bill_state.data?.bill?.reverse().map((bill, index) => (
-          <TableBody key={index}>
+        {get_all_my_bill_state.data?.bill?.reverse().map((bill) => (
+          <TableBody key={bill.id}>
             <TableRow>
-              <TableCell className="font-medium">{first_name} {last_name}</TableCell>
+              <TableCell className="font-medium"></TableCell>
               <TableCell>{bill.status === "Paid" ? <div className="w-[60px] h-[30px] text-black flex justify-center items-center rounded-full bg-gray-100">Paid</div>: bill.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: bill.status === "PartiallyPaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
               <TableCell>{bill.payment.method}</TableCell>
-              <TableCell>{dayjs(bill.paidDate).format("MMMM")}</TableCell>
               <TableCell className="text-right">${bill.payment.amount}</TableCell>
             </TableRow>
           </TableBody>
         ))}
+        <TableFooter>
+        <TableRow>
+          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell className="text-right">${totalPaid}</TableCell>
+        </TableRow>
+      </TableFooter>
         </Table>
         </div>
-        <TableCaption>A list of your recent invoices.</TableCaption>
     </div>
   )
 }

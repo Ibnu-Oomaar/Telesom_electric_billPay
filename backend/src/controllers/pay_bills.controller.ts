@@ -163,25 +163,6 @@ export const payBill = async (req: authrequest, res: Response) => {
 export const listAllBills = async (req: authrequest, res: Response) => {
   try {
 
-    const user = await prisma.users.findFirst({
-      where: {
-        id: req.user_id
-      },
-      select: {
-        first_name: true,
-        last_name: true
-      }
-    });
-
-    if(!user) {
-      res.status(404).json({
-        isSuccess: false,
-        Message: "User not found!!"
-      });
-
-      return;
-    }
-
     const bills = await prisma.bill.findMany({
       include: {
         payments: {
@@ -196,8 +177,7 @@ export const listAllBills = async (req: authrequest, res: Response) => {
     res.status(200).json({
       isSuccess: true,
       Message: "Bills list successfully",
-      bill: bills,
-      user: user
+      bill: bills
     });
     
   } catch (error) {

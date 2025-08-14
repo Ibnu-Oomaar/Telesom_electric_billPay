@@ -2,12 +2,6 @@ export interface IList_bill_response {
     isSuccess: boolean;
     Message:   string;
     bill:      Bill[];
-    user:      User;
-}
-
-export interface User {
-    first_name: string;
-    last_name: string;
 }
 
 export interface Bill {

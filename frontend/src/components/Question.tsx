@@ -27,14 +27,14 @@ function Question() {
       <AccordionItem value="item-2">
         <AccordionTrigger>How does the website work?</AccordionTrigger>
         <AccordionContent>
-        Simply enter your bill details, choose a payment method, and complete the transaction in just a few steps.
+        Simply enter your Dashboard, choose a payment method, and complete the transaction in just a few steps.
         </AccordionContent>
       </AccordionItem>
 
       <AccordionItem value="item-3">
         <AccordionTrigger>Can I pay bills for any electricity company?</AccordionTrigger>
         <AccordionContent>
-        Yes, we support payments for multiple electricity providers. Check our supported companies list.
+        No, we only support payments for one company electricity providers.
         </AccordionContent>
       </AccordionItem>
 
@@ -50,20 +50,13 @@ function Question() {
       </AccordionItem>
 
       <AccordionItem value="item-5">
-        <AccordionTrigger>Can I pay bills for any electricity company?</AccordionTrigger>
-        <AccordionContent>
-        Yes, we support payments for multiple electricity providers. Check our supported companies list.
-        </AccordionContent>
-      </AccordionItem>
-
-      <AccordionItem value="item-6">
         <AccordionTrigger>How long does it take for my payment to be processed?</AccordionTrigger>
         <AccordionContent>
         Payments are confirmed instantly, but some transactions may take up to 24 hours to process.
         </AccordionContent>
       </AccordionItem>
 
-      <AccordionItem value="item-7">
+      <AccordionItem value="item-6">
         <AccordionTrigger>How can I check my bill status after payment?</AccordionTrigger>
         <AccordionContent>
         You can track your payment status through your dashboard or email notifications.
@@ -74,7 +67,7 @@ function Question() {
       Security & Privacy:
       </div>
 
-      <AccordionItem value="item-8">
+      <AccordionItem value="item-7">
         <AccordionTrigger>Is my payment information secure?</AccordionTrigger>
         <AccordionContent>
         Yes, we use advanced encryption technology to protect your data.
@@ -85,7 +78,7 @@ function Question() {
       User Accounts & Support:
       </div>
 
-      <AccordionItem value="item-10">
+      <AccordionItem value="item-8">
         <AccordionTrigger>Do I need to create an account to use the website?</AccordionTrigger>
         <AccordionContent>
         Yes, you need to create an account to use our services. Without an account,
@@ -94,7 +87,7 @@ function Question() {
         </AccordionContent>
       </AccordionItem>
 
-      <AccordionItem value="item-11">
+      <AccordionItem value="item-9">
         <AccordionTrigger>I forgot my password. How can I reset it?</AccordionTrigger>
         <AccordionContent>
         Click on "Forgot Password" on the login page and follow the instructions to reset it via your registered email.
