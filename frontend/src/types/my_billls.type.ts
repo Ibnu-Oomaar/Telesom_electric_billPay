@@ -18,8 +18,8 @@ export interface Bill {
 }
 
 export interface Payment {
-    method: string,
-    amount: number
+    method: string;
+    amount: number;
 }
 
 export interface IPay_bill_response {

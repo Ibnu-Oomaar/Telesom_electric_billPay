@@ -1,8 +1,8 @@
 import { PrismaClient } from "@prisma/client";
-import { authrequest } from "../types/request";
 import { Response } from "express";
-import { ICreateMessageAwakening } from "../types/awakening.type";
 import nodemailer from "nodemailer";
+import { authrequest } from "../../types/request";
+import { ICreateMessageAwakening } from "../../types/awakening.type";
 const prisma = new PrismaClient();
 
 

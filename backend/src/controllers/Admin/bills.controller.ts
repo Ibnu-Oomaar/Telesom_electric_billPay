@@ -1,0 +1,252 @@
+import { PrismaClient } from "@prisma/client";
+import { authrequest } from "../../types/request";
+import { Response } from "express";
+import { ICreate_bill_cash_payload, ICreate_bill_payload, IUpdate_bill_payload } from "../../types/bills.type";
+
+const prisma = new PrismaClient();
+
+export const createBill = async (req: authrequest, res: Response) => {
+    try {
+
+        const data: ICreate_bill_payload = req.body;
+        const houses = await prisma.house.findMany({
+                where: {
+                    status: "Active"
+            }
+        });
+        
+        const bill: any[] = [];
+
+        for(let house of houses) {
+            const billHouse = await prisma.bill.create({
+                data: {
+                    houseId: house.id,
+                    amount: data.amount,
+                    dueDate: data.dueDate,
+                    period: new Date(),
+                    status: "Unpaid"
+                }
+            }); 
+            
+            bill.push(billHouse);
+        }
+
+        const overdueBills = await prisma.bill.findMany({
+            where: {
+                dueDate: { 
+                lt: new Date()},
+                status: { 
+                    not: "Paid" 
+                },
+            },
+        });
+        
+        for (const bill of overdueBills) {
+            await prisma.bill.update({
+                where: { 
+                    id: bill.id
+                },
+                data: { 
+                    isDebt: true 
+                },
+            });
+        }
+            
+        
+        res.json({
+            isSuccess: true, 
+            Message: `Created bills for ${houses.length} houses. and Marked ${overdueBills.length} bills as debts.`,
+            data: bill
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const createBillCash = async (req: authrequest, res: Response) => {
+    try {
+
+        const data: ICreate_bill_cash_payload = req.body;
+
+        const user = await prisma.users.findUnique({
+            where: {
+                phone_number: data.phone_number
+            },
+            include: {
+                houses: true
+            }
+        });
+
+        if(!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "Owner not found!!"
+            });
+
+            return;
+        }
+
+        const house = await prisma.house.findFirst({
+            where: {
+                id: data.houseId
+            }
+        });
+
+        if(!house) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "House not found for this owner!"
+            });
+
+            return;
+        }
+        
+        const bill = await prisma.bill.create({
+            data: {
+                houseId: house?.id,
+                amount: data.amount,
+                dueDate: data.dueDate,
+                period: new Date(),
+                status: data.status
+            }
+        }); 
+            
+        
+        res.json({
+            isSuccess: true, 
+            Message: `Successfully pay by cash`,
+            data: bill
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const getAllBills = async (req: authrequest, res: Response) => {
+    try {
+
+        const page = req.query.page as string;
+        const size = req.query.size as string;
+        const skip = (+page - 1) * +size
+
+        const bills = await prisma.bill.findMany({ 
+            include: { 
+                house: true,
+                payments: true 
+            }, 
+            skip: skip,
+            take: +size
+        });
+
+        res.json({
+            isSuccess: true,
+            Message: "Successfully list all bills",
+            data: bills
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const updateBill = async (req: authrequest, res: Response) => {
+  try {
+
+    const { id } = req.params;
+    const data: IUpdate_bill_payload = req.body;
+
+    const bill = await prisma.bill.findUnique({ 
+        where: {
+            id: +id 
+        } 
+    });
+
+    if (!bill) {
+        res.status(404).json({ 
+            isSuccess: false,
+            Message: "Bill not found!" 
+        });
+
+        return;
+    }
+
+    const updatedBill = await prisma.bill.update({
+        where: { 
+            id: +id 
+    },
+        data: { 
+            amount: data.amount,
+            status: data.status,
+            dueDate: data.dueDate,
+            isDebt: data.isDebt,
+            houseId: data.houseId 
+        },
+    });
+
+    res.status(200).json({ 
+        isSuccess: true,
+        data: updatedBill 
+    });
+
+  } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const deleteBill = async (req: authrequest, res: Response) => {
+  try {
+
+    const { id } = req.params;
+
+    const bill = await prisma.bill.findUnique({ 
+        where: { 
+            id: +id 
+        } 
+    });
+
+    if (!bill) {
+        res.status(404).json({ 
+            isSuccess: false,
+            Message: "Bill not found!" 
+        });
+
+        return;
+    }
+
+    await prisma.bill.delete({ 
+        where: { 
+            id: +id 
+        } 
+    });
+
+    res.status(200).json({ 
+        isSuccess: true,
+        Message: "Bill deleted successfully!" 
+    });
+
+  } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};

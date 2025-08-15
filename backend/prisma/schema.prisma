@@ -18,6 +18,13 @@ enum BillAction {
   PartiallyPaid
 }
 
+enum HouseAction {
+  Active
+  Inactive
+  UnderMaintenance
+  Archived
+}
+
 model Users {
   id String @id @default(uuid())
   first_name String
@@ -78,7 +85,7 @@ model House {
   address      String
   houseNumber  String?
   floors       Int?
-  status       String   @default("Active")
+  status       HouseAction   @default(Active)
   
   owner        Users?   @relation(fields: [ownerId], references: [id])
   ownerId      String?
@@ -88,7 +95,7 @@ model House {
 }
 
 model Bill {
-  id             String    @id @default(uuid())
+  id             BigInt    @id @default(autoincrement())
   house          House     @relation(fields: [houseId], references: [id])
   houseId        String
   period         DateTime
@@ -104,7 +111,7 @@ model Bill {
 model Payment {
   id            String    @id @default(uuid())
   bill          Bill      @relation(fields: [billId], references: [id])
-  billId        String
+  billId        BigInt
   user          Users     @relation(fields: [userId], references: [id])
   userId        String
   amount        Float

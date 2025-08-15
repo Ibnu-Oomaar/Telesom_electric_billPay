@@ -34,7 +34,7 @@ export const payBill = async (req: authrequest, res: Response) => {
     }
 
     const bill = await prisma.bill.findUnique({
-      where: { id: data.billId },
+      where: { id: +data.billId },
       include: { payments: true },
     });
 
@@ -98,7 +98,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     await prisma.payment.create({
       data: {
-        billId: data.billId,
+        billId: +data.billId,
         userId: user.id,
         amount: parsedAmount,
         method: data.method,
@@ -131,7 +131,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     if (totalPaid + parsedAmount === bill.amount) {
       await prisma.bill.update({
-        where: { id: data.billId },
+        where: { id: +data.billId },
         data: {
           status: "Paid",
           paidDate: new Date(),
@@ -139,7 +139,7 @@ export const payBill = async (req: authrequest, res: Response) => {
       });
     } else {
       await prisma.bill.update({
-        where: { id: data.billId },
+        where: { id: +data.billId },
         data: {
           status: "PartiallyPaid",
         },
@@ -160,10 +160,22 @@ export const payBill = async (req: authrequest, res: Response) => {
   }
 };
 
-export const listAllBills = async (req: authrequest, res: Response) => {
+export const listMyAllBills = async (req: authrequest, res: Response) => {
   try {
 
-    const bills = await prisma.bill.findMany({
+    const houseOwner = await prisma.house.findMany({
+      where: {
+        ownerId: req.user_id
+      }
+    });
+
+    const bills: any[] = [];
+
+    for(let house of houseOwner) {
+      const houseBills = await prisma.bill.findMany({
+      where: {
+        houseId: house.id
+      },
       include: {
         payments: {
           select: {
@@ -173,6 +185,9 @@ export const listAllBills = async (req: authrequest, res: Response) => {
         }
       }
     });
+
+    bills.push(...houseBills);
+    }
 
     res.status(200).json({
       isSuccess: true,

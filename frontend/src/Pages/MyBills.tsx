@@ -49,7 +49,7 @@ function MyBills() {
         {get_all_my_bill_state.data?.bill?.reverse().map((bill) => (
           <TableBody key={bill.id}>
             <TableRow>
-              <TableCell className="font-medium"></TableCell>
+              <TableCell>{bill.id}</TableCell>
               <TableCell>{bill.status === "Paid" ? <div className="w-[60px] h-[30px] text-black flex justify-center items-center rounded-full bg-gray-100">Paid</div>: bill.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: bill.status === "PartiallyPaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
               <TableCell>{bill.payment.method}</TableCell>
               <TableCell className="text-right">${bill.payment.amount}</TableCell>

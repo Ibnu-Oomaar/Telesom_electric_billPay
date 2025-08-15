@@ -1,0 +1,161 @@
+import { PrismaClient } from "@prisma/client";
+import { Response } from "express";
+import { ICreate_house_payload, IUpdate_house_payload } from "../../types/house.type";
+import { authrequest } from "../../types/request";
+
+const prisma = new PrismaClient();
+
+export const getAllHouses = async (req: authrequest, res: Response) => {
+
+    try {
+
+        const page = req.query.page as string;
+        const size = req.query.size as string;
+        const skip = (+page - 1) * +size
+
+        const houses = await prisma.house.findMany({ 
+            include: { 
+                owner: true,
+                bills: true
+            }, 
+            skip: skip,
+            take: +size
+        });
+
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfuly list all houses",
+            data: houses,
+            page,
+            size
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const createHouse = async (req: authrequest, res: Response) => {
+    try {
+
+        const data: ICreate_house_payload = req.body;
+    
+        const owner = await prisma.users.findUnique({
+            where: {
+                phone_number: data.phone_number
+            }
+        });
+    
+        const house = await prisma.house.create({
+            data: { 
+                meterNumber: data.meterNumber,
+                address: data.address,
+                ownerId: owner?.id 
+            }
+        });
+
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfully created a new house",
+            data: house
+        });
+        
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const updateHouse = async (req: authrequest, res: Response) => {
+  try {
+
+    const { id } = req.params;
+    const data: IUpdate_house_payload = req.body;
+
+    const house = await prisma.house.findUnique({ 
+        where: { 
+            id: id 
+        } 
+    });
+
+    if (!house) {
+        res.status(404).json({ 
+            isSuccess: false,
+            Message: "House not found!"
+        });
+
+        return;
+    }
+
+    const updatedHouse = await prisma.house.update({
+      where: { id },
+        data: { 
+            meterNumber: data.meterNumber,
+            address: data.address,
+            houseNumber: data.houseNumber,
+            floors: data.floors,
+            status: data.status,
+            ownerId: data.ownerId 
+        },
+    });
+
+    res.status(200).json({
+        isSuccess: true,
+        Message: "House detail updated successfully",
+    });
+
+  } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const deleteHouse = async (req: authrequest, res: Response) => {
+  try {
+
+    const { id } = req.params;
+
+    const house = await prisma.house.findUnique({ 
+        where: { 
+            id: id 
+        } 
+    });
+
+    if (!house) {
+        res.status(404).json({
+            isSuccess: false,
+            Message: "House not found!" 
+        });
+
+        return;
+    }
+
+    await prisma.house.delete({ 
+        where: { 
+            id: id 
+        }
+    });
+
+    res.status(200).json({ 
+        isSuccess: true,
+        Message: "House deleted successfully!"
+    });
+
+  } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};

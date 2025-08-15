@@ -1,0 +1,62 @@
+import { PrismaClient } from "@prisma/client";
+import { authrequest } from "../../types/request";
+import { Response } from "express";
+
+const prisma = new PrismaClient();
+
+export const getAllUsers = async (req: authrequest, res: Response) => {
+    try {
+
+        const page = req.query.page as string;
+        const size = req.query.size as string;
+        const skip = (+page - 1) * +size
+    
+        const users = await prisma.users.findMany({
+            include: {
+                balance: true 
+            }, 
+            skip: skip,
+            take: +size
+        });
+    
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfully list all users",
+            data: users,
+            page,
+            size
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const deleteUser = async (req: authrequest, res: Response) => {
+    try {
+
+        const { id } = req.params;
+    
+        await prisma.users.delete({
+            where: {
+                id: id
+            }
+        });
+
+        res.json({ 
+            isSuccess: true,
+            Message: "User deleted successfully"
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};

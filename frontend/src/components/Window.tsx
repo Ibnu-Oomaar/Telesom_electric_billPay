@@ -14,6 +14,9 @@ import { MdElectricBolt } from "react-icons/md";
 import { MdOutlineAttachMoney } from "react-icons/md";
 import {motion} from "framer-motion"
 import { TiTick } from "react-icons/ti";
+import { JSX } from "react";
+import { FaHouseUser } from "react-icons/fa";
+import { HiShoppingCart } from "react-icons/hi";
 
 dayjs.extend(relativeTime);
 
@@ -48,7 +51,17 @@ function Window() {
     visible: {opacity: 1, x: 0}
   }
 
-  const options = [
+  interface Option {
+  path: string;
+  icon: JSX.Element;
+  title: string;
+  subtitle?: string | null;
+  hasAlert?: boolean;
+  showDate?: boolean;
+  matchPath?: (path: string) => boolean;
+};
+
+  const userOptions: Option[]  = [
     {
       path: "/dash_board",
       icon: <MdSpaceDashboard />,
@@ -85,6 +98,44 @@ function Window() {
       title: "Learn more",
     },
   ];
+
+  const adminOptions: Option[] = [
+  {
+    path: "/dash_board",
+    icon: <MdSpaceDashboard />,
+    title: "Dashboard",
+  },
+  {
+    path: "/dash_board/notifications",
+    icon: <MdNotificationsActive />,
+    title: "Notifications",
+    subtitle: shortLine,
+    hasAlert: !!alertLastMessage,
+    showDate: true,
+  },
+  {
+    path: "/dash_board/manage_houses",
+    icon: <FaHouseUser />,
+    title: "Manage Houses",
+  },
+  {
+    path: "/dash_board/manage_bills",
+    icon: <HiShoppingCart />,
+    title: "Manage Bills",
+  },
+  {
+    path: "/dash_board/manage_users",
+    icon: <IoPerson />,
+    title: "Manage Users",
+  },
+  {
+    path: "/dash_board/settings",
+    icon: <MdElectricBolt />,
+    title: "Settings",
+  },
+];
+
+const options = loginState.data?.user?.role === "ADMIN" ? adminOptions : userOptions;
 
 
   return (
