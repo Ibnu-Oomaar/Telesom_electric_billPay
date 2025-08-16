@@ -10,11 +10,11 @@ import { useEffect, useState } from "react";
 import { list_comment_Fn } from "@/redux/slice/list_comment.slice";
 import dayjs from 'dayjs'
 import relativeTime from "dayjs/plugin/relativeTime"
-import { create_comment_Fn } from "@/redux/slice/create_comment.slice";
+import { create_comment_Fn, resetComment } from "@/redux/slice/create_comment.slice";
 import { TiTick } from "react-icons/ti";
 import { FaArrowDownLong } from "react-icons/fa6";
 import { MdDelete } from "react-icons/md";
-import { delete_my_commentFn } from "@/redux/slice/delete_comment.slice";
+import { delete_my_commentFn, resetDeleteComment } from "@/redux/slice/delete_comment.slice";
 import {
     AlertDialog,
     AlertDialogAction,
@@ -27,6 +27,7 @@ import {
     AlertDialogTrigger,
   } from "@/components/ui/alert-dialog"  
 import Spinner from "./Spinner";
+import { toast } from "sonner";
 
 dayjs.extend(relativeTime);
 
@@ -71,11 +72,21 @@ function Comments() {
     }, []);
 
     useEffect(() => {
-        if(create_comment_state.data.isSuccess || deleteCommentState.data.isSuccess) {
-            dispatch(list_comment_Fn(more));
+        if(create_comment_state.data.isSuccess) {
+            toast.success(create_comment_state.data.Message);
             formik.resetForm();
+            dispatch(list_comment_Fn(more));
+            dispatch(resetComment());
         }
-    }, [create_comment_state, deleteCommentState]);
+    }, [create_comment_state]);
+
+    useEffect(() => {
+        if(deleteCommentState.data.isSuccess) {
+            toast.success(deleteCommentState.data.Message);
+            dispatch(list_comment_Fn(more));
+            dispatch(resetDeleteComment());
+        }
+    }, [deleteCommentState]);
     
   return (
     <div className="comments_page" id="comments">

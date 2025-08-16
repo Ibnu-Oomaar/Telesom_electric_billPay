@@ -33,7 +33,13 @@ export const list_user_by_phoneNumberFn = createAsyncThunk("list users by phone 
 export const list_user_by_phoneNumber_Slice = createSlice({
     name: "list users by phone number",
     initialState,
-    reducers: {},
+    reducers: {
+        resetListUserByPhoneNumber(builder) {
+            builder.loading = false;
+            builder.data = {} as IList_all_users_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(list_user_by_phoneNumberFn.pending, (state) => {
             state.loading = true;
@@ -52,3 +58,5 @@ export const list_user_by_phoneNumber_Slice = createSlice({
         });
     }
 });
+
+export const { resetListUserByPhoneNumber } = list_user_by_phoneNumber_Slice.actions;

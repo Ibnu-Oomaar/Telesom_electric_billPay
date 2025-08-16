@@ -32,7 +32,13 @@ export const delete_my_commentFn = createAsyncThunk("delete comment", async({ID,
 export const delete_comment_slice = createSlice({
     name: "delete comment",
     initialState,
-    reducers:{},
+    reducers:{
+        resetDeleteComment(builder) {
+            builder.loading = false;
+            builder.data = {} as IDelete_comments_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(delete_my_commentFn.pending, (state) => {
             state.loading = true;
@@ -51,3 +57,5 @@ export const delete_comment_slice = createSlice({
         });
     }
 });
+
+export const { resetDeleteComment } = delete_comment_slice.actions;

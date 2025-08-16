@@ -9,7 +9,7 @@ import { transfer_by_zaadFn } from "@/redux/slice/transfer_by_zaad.slice"
 import { toast } from "sonner"
 import * as yup from "yup"
 import Spinner from "@/components/Spinner"
-import { list_user_by_phoneNumberFn } from "@/redux/slice/list_user_by_phone_number.slice"
+import { list_user_by_phoneNumberFn, resetListUserByPhoneNumber } from "@/redux/slice/list_user_by_phone_number.slice"
 
 function Zaad() {
 
@@ -55,6 +55,7 @@ function Zaad() {
     if(zaadState.data.isSuccess) {
       toast.success(zaadState.data.Message);
       formik.resetForm();
+      dispatch(resetListUserByPhoneNumber());
     }
     if(zaadState.error) {
       toast.error(zaadState.error);

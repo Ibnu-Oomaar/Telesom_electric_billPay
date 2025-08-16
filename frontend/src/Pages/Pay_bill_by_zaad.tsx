@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store"
 import * as yup from "yup"
 import Spinner from "@/components/Spinner"
-import { pay_bill_by_zaadFn } from "@/redux/slice/pay_bill_by_zaad.slice"
+import { pay_bill_by_zaadFn, resetPayBillByZaad } from "@/redux/slice/pay_bill_by_zaad.slice"
 import { useEffect } from "react"
 import { toast } from "sonner"
 
@@ -44,7 +44,7 @@ function Pay_bill_by_zaad() {
       dispatch(pay_bill_by_zaadFn(data));
     },
     validationSchema: yup.object({
-      number: yup.string().min(10, "Phone number must be 10 characters").max(10, "Phone number must be 10 characters").required("Phone number is required!"),
+      phone_number: yup.string().min(10, "Phone number must be 10 characters").max(10, "Phone number must be 10 characters").required("Phone number is required!"),
       secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
   });
@@ -52,6 +52,8 @@ function Pay_bill_by_zaad() {
   useEffect(() => {
     if(payBillByZaad.data.isSuccess) {
       toast.success(payBillByZaad.data.Message);
+      formik.resetForm();
+      dispatch(resetPayBillByZaad());
     }
     if(payBillByZaad.error) {
       toast.error(payBillByZaad.error);
@@ -80,7 +82,7 @@ function Pay_bill_by_zaad() {
 
           <div className="number_value bg-white dark:bg-black">
             <div className="center_form">
-            {["1", "2", "3", "4", "5", "6", "10", "8", "9"].map((num) => (
+            {["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((num) => (
             <Button key={num} type="button" className="font-bold" onClick={() => handleAddNumber(num)}>{num}</Button>
             ))}
             <Button type="button" onClick={handleDeleteLast}>back</Button>

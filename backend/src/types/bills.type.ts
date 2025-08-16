@@ -11,6 +11,7 @@ export interface ICreate_bill_cash_payload {
     phone_number: string;
     status: BillAction;
     houseId: string;
+    billId: number;
 }
 
 export interface IUpdate_bill_payload {

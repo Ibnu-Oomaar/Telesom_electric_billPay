@@ -12,7 +12,7 @@ const initialState = {
     error: ""
 }
 
-export const pay_bill_by_edahabFn = createAsyncThunk("pay by edahab", async(data: Sim_body,{rejectWithValue}) => {
+export const pay_bill_by_edahabFn = createAsyncThunk("pay by edahab", async(data: Sim_body, {rejectWithValue}) => {
     try {
 
         const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-bill`, data, {
@@ -35,7 +35,13 @@ export const pay_bill_by_edahabFn = createAsyncThunk("pay by edahab", async(data
 export const pay_bill_by_edahab_slice = createSlice({
     name: "pay by edahab",
     initialState,
-    reducers: {},
+    reducers: {
+        resetPayBillByEdahab(builder) {
+            builder.loading = false;
+            builder.data = {} as IPay_bill_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(pay_bill_by_edahabFn.pending, (state) => {
             state.loading = true;
@@ -54,3 +60,5 @@ export const pay_bill_by_edahab_slice = createSlice({
         });
     }
 });
+
+export const { resetPayBillByEdahab } = pay_bill_by_edahab_slice.actions;

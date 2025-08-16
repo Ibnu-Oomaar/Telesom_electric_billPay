@@ -34,7 +34,13 @@ export const create_comment_Fn = createAsyncThunk("create comment", async(data: 
 export const create_comment_Slice = createSlice({
     name: "create comment",
     initialState,
-    reducers:{},
+    reducers:{
+        resetComment(builder) {
+            builder.loading = false;
+            builder.data = {} as ICreate_comments_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(create_comment_Fn.pending, (state) => {
             state.loading = true;
@@ -53,3 +59,5 @@ export const create_comment_Slice = createSlice({
         });
     }
 });
+
+export const { resetComment } = create_comment_Slice.actions;

@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import * as yup from "yup"
 import { useFormik } from "formik";
 import { useDispatch, useSelector } from "react-redux";
-import { pay_bill_fn } from "@/redux/slice/pay_bill.slice";
+import { pay_bill_fn, resetPayBill } from "@/redux/slice/pay_bill.slice";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useEffect } from "react";
 import { toast } from "sonner";
@@ -19,13 +19,8 @@ function Pay_bill_by_credit() {
 
   const payment_amount = "50"
   const formatCardNumber = (value: string) => {
-    return value
-      .replace(/\D/g, "")
-      .slice(0, 16)
-      .replace(/(.{4})/g, "$1 ")
-      .trim();
+    return value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
   };
-  
 
   const formik = useFormik({
     initialValues: {
@@ -36,7 +31,7 @@ function Pay_bill_by_credit() {
       expiration_year: "",
       security_code: "",
       billId: "",
-      method: "Credit_card",
+      method: "Credit card",
       amount: payment_amount,
       token: loginState.data.token || registerState.data.token
     },
@@ -57,12 +52,13 @@ function Pay_bill_by_credit() {
   });
 
   useEffect(() => {
-    if(payBillState.error) {
-      toast.error(payBillState.error);
-    }
     if(payBillState.data.isSuccess) {
       toast.success(payBillState.data.Message);
       formik.resetForm();
+      dispatch(resetPayBill());
+    }
+    if(payBillState.error) {
+      toast.error(payBillState.error);
     }
   }, [payBillState]);
   

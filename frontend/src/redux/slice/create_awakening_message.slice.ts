@@ -34,7 +34,13 @@ export const create_awakeningFn = createAsyncThunk("create Awakening", async(dat
 export const create_awakening_slice = createSlice({
     name: "create Awakening",
     initialState,
-    reducers: {},
+    reducers: {
+        resetAwakening(builder) {
+            builder.loading = false;
+            builder.data = {} as ICreate_Awakening_Response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(create_awakeningFn.pending, (state) => {
             state.loading = true;
@@ -53,3 +59,5 @@ export const create_awakening_slice = createSlice({
         });
     }
 });
+
+export const { resetAwakening } = create_awakening_slice.actions;

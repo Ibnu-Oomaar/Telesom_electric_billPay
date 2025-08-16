@@ -7,7 +7,7 @@ import * as yup from "yup"
 import Spinner from "@/components/Spinner"
 import { useEffect } from "react"
 import { toast } from "sonner"
-import { pay_bill_by_edahabFn } from "@/redux/slice/pay_bill_by_edahab.slice"
+import { pay_bill_by_edahabFn, resetPayBillByEdahab } from "@/redux/slice/pay_bill_by_edahab.slice"
 
 function Pay_bill_by_edahab() {
 
@@ -44,7 +44,7 @@ function Pay_bill_by_edahab() {
       dispatch(pay_bill_by_edahabFn(data));
     },
     validationSchema: yup.object({
-      number: yup.string().min(10, "Phone number must be 10 characters").max(10, "Phone number must be 10 characters").required("Phone number is required!"),
+      phone_number: yup.string().min(10, "Phone number must be 10 characters").max(10, "Phone number must be 10 characters").required("Phone number is required!"),
       secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })
   });
@@ -52,6 +52,8 @@ function Pay_bill_by_edahab() {
   useEffect(() => {
     if(payBillByEdahab.data.isSuccess) {
       toast.success(payBillByEdahab.data.Message);
+      formik.resetForm();
+      dispatch(resetPayBillByEdahab());
     }
     if(payBillByEdahab.error) {
       toast.error(payBillByEdahab.error);

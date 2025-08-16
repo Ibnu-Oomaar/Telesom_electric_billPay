@@ -34,7 +34,13 @@ export const update_role_Fn = createAsyncThunk("update role", async(data: IUpdat
 export const update_role_Slice = createSlice({
     name: "update role",
     initialState,
-    reducers:{},
+    reducers:{
+        resetUpdateRole(builder) {
+            builder.loading = false;
+            builder.data = {} as IUpdate_role_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(update_role_Fn.pending, (state) => {
             state.loading = true;
@@ -53,3 +59,5 @@ export const update_role_Slice = createSlice({
         });
     }
 });
+
+export const { resetUpdateRole } = update_role_Slice.actions;

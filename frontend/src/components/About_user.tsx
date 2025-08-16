@@ -36,13 +36,13 @@ import { toast } from "sonner";
 import { Input } from "./ui/input";
 import { useFormik } from "formik";
 import * as yup from "yup"
-import { update_role_Fn } from "@/redux/slice/update_role.slice";
-import { list_user_by_email_Fn } from "@/redux/slice/list_user_by_email.slice";
+import { resetUpdateRole, update_role_Fn } from "@/redux/slice/update_role.slice";
+import { list_user_by_email_Fn, resetListUserByEmail } from "@/redux/slice/list_user_by_email.slice";
 import { MdNotificationsActive } from "react-icons/md";
 import { FcInvite } from "react-icons/fc";
 import { IoMdSettings } from "react-icons/io";
 import { Textarea } from "./ui/textarea";
-import { create_awakeningFn } from "@/redux/slice/create_awakening_message.slice";
+import { create_awakeningFn, resetAwakening } from "@/redux/slice/create_awakening_message.slice";
 import { regout } from "@/redux/slice/auth/register.slice";
 import { TiTick } from "react-icons/ti";
 import { logoutFn } from "@/redux/slice/auth/logout.slice";
@@ -57,6 +57,7 @@ function About_user() {
     const updateRoleState = useSelector((state: RootState) => state.update_role_Slice);
     const getAllUsersState = useSelector((state: RootState) => state.list_user_by_email_Slice);
     const createAwakeningState = useSelector((state: RootState) => state.create_awakening_slice);
+    const listUserByEmail = useSelector((state: RootState) => state.list_user_by_email_Slice);
     const localImg = localStorage.getItem("profileImg");
     const login = loginState.data?.user
     const register = registerState.data?.user
@@ -101,7 +102,9 @@ function About_user() {
 
     useEffect(() => {
       if(createAwakeningState.data.isSuccess) {
+        toast.success(createAwakeningState.data.Message);
         Awakening.resetForm();
+        dispatch(resetAwakening());
       }
     }, [createAwakeningState.data.isSuccess])
 
@@ -115,11 +118,22 @@ function About_user() {
       if(updateRoleState.data.isSuccess) {
         toast.success(updateRoleState.data.Message);
         formik.resetForm();
+        dispatch(resetListUserByEmail());
+        dispatch(resetUpdateRole());
       }
       if(updateRoleState.error) {
         toast.error(updateRoleState.error);
       }
     }, [updateRoleState.data.isSuccess, updateRoleState.error])
+
+    useEffect(() => {
+      if(listUserByEmail.data.isSuccess) {
+        toast.success(listUserByEmail.data.Message);
+      }
+      if(listUserByEmail.error) {
+        toast.error(listUserByEmail.error);
+      }
+    }, [listUserByEmail.data.isSuccess, listUserByEmail.error])
 
   return (
     <div className="about_user">

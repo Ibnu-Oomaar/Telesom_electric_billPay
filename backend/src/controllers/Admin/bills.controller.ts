@@ -105,8 +105,26 @@ export const createBillCash = async (req: authrequest, res: Response) => {
 
             return;
         }
+
+        const findbill = await prisma.bill.findFirst({
+            where: {
+                id: data.billId
+            }
+        });
+
+        if(!findbill) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "bill not found!!"
+            });
+
+            return;
+        }
         
-        const bill = await prisma.bill.create({
+        const bill = await prisma.bill.update({
+            where: {
+                id: findbill.id
+            },
             data: {
                 houseId: house?.id,
                 amount: data.amount,
@@ -115,12 +133,20 @@ export const createBillCash = async (req: authrequest, res: Response) => {
                 status: data.status
             }
         }); 
+
+        const payment = await prisma.payment.create({
+            data: {
+                billId: bill.id,
+                amount: data.amount,
+                method: "Cash",
+                userId: user.id
+            }
+        }); 
             
         
         res.json({
             isSuccess: true, 
-            Message: `Successfully pay by cash`,
-            data: bill
+            Message: `Successfully pay by cash`
         });
 
     } catch (error) {

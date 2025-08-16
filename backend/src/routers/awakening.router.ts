@@ -8,6 +8,6 @@ import { createMessage, getAllMessages } from "../controllers/Admin/awakening.co
 const awakening_router = Router();
 
 awakening_router.post("/create", authentication, autherize([ROLE.ADMIN]), AwakeningSchema, validation_middle_ware, createMessage);
-awakening_router.get("/list", authentication, autherize([ROLE.ADMIN]), getAllMessages);
+awakening_router.get("/list", authentication, getAllMessages);
 
 export default awakening_router;

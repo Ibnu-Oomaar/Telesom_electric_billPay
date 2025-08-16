@@ -23,6 +23,7 @@ import Settings from "./Pages/Settings";
 import Pay_bill_by_zaad from "./Pages/Pay_bill_by_zaad";
 import Pay_bill_by_edahab from "./Pages/Pay_bill_by_edahab";
 import Pay_bill_by_credit from "./Pages/Pay_bill_by_credit";
+import Manage_users from "./Pages/admin/Manage_users";
 
 const router = createBrowserRouter([
     {
@@ -62,6 +63,10 @@ const router = createBrowserRouter([
             {
                 path: "notifications",
                 element: <Awakening />
+            },
+            {
+                path: "manage_users",
+                element: <Manage_users />
             },
             {
                 path: "pay_bill",

@@ -12,7 +12,7 @@ const initialState = {
     error: ""
 }
 
-export const pay_bill_by_zaadFn = createAsyncThunk("pay by zaad", async(data: Sim_body,{rejectWithValue}) => {
+export const pay_bill_by_zaadFn = createAsyncThunk("pay by zaad", async(data: Sim_body, {rejectWithValue}) => {
     try {
 
         const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-bill`, data, {
@@ -26,16 +26,22 @@ export const pay_bill_by_zaadFn = createAsyncThunk("pay by zaad", async(data: Si
         
     } catch (error) {
         if(error instanceof AxiosError) {
-            return rejectWithValue(error.response?.data.Message || DEFAULT_ERROR_MESSAGE)
+            return rejectWithValue(error.response?.data.Message || DEFAULT_ERROR_MESSAGE);
         }
-        return rejectWithValue(DEFAULT_ERROR_MESSAGE)
+        return rejectWithValue(DEFAULT_ERROR_MESSAGE);
     }
 });
 
 export const pay_bill_by_zaad_slice = createSlice({
     name: "pay by zaad",
     initialState,
-    reducers: {},
+    reducers: {
+        resetPayBillByZaad(builder) {
+            builder.loading = false;
+            builder.data = {} as IPay_bill_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(pay_bill_by_zaadFn.pending, (state) => {
             state.loading = true;
@@ -54,3 +60,5 @@ export const pay_bill_by_zaad_slice = createSlice({
         });
     }
 });
+
+export const { resetPayBillByZaad } = pay_bill_by_zaad_slice.actions;

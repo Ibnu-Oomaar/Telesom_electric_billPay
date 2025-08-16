@@ -33,7 +33,13 @@ export const list_user_by_email_Fn = createAsyncThunk("list users by email", asy
 export const list_user_by_email_Slice = createSlice({
     name: "list users by email",
     initialState,
-    reducers: {},
+    reducers: {
+        resetListUserByEmail(builder) {
+            builder.loading = false;
+            builder.data = {} as IList_all_users_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(list_user_by_email_Fn.pending, (state) => {
             state.loading = true;
@@ -52,3 +58,5 @@ export const list_user_by_email_Slice = createSlice({
         });
     }
 });
+
+export const { resetListUserByEmail } = list_user_by_email_Slice.actions

@@ -11,7 +11,7 @@ const initialState = {
     error: ""
 }
 
-export const pay_bill_fn = createAsyncThunk("pay by credit", async(data: IPay_bill_body,{rejectWithValue}) => {
+export const pay_bill_fn = createAsyncThunk("pay by credit", async(data: IPay_bill_body, {rejectWithValue}) => {
     try {
 
         const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-bill`, data, {
@@ -34,7 +34,13 @@ export const pay_bill_fn = createAsyncThunk("pay by credit", async(data: IPay_bi
 export const pay_bill_slice = createSlice({
     name: "pay by credit",
     initialState,
-    reducers: {},
+    reducers: {
+        resetPayBill(builder) {
+            builder.loading = false;
+            builder.data = {} as IPay_bill_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(pay_bill_fn.pending, (state) => {
             state.loading = true;
@@ -53,3 +59,5 @@ export const pay_bill_slice = createSlice({
         });
     }
 });
+
+export const { resetPayBill } = pay_bill_slice.actions;
