@@ -1,23 +1,27 @@
 import { Router } from "express";
-import { getAllUsers } from "../controllers/Admin/user.controller";
-import { deleteUser } from "../controllers/user.controller";
 import { createHouse, deleteHouse, getAllHouses, updateHouse } from "../controllers/Admin/houses.controller";
 import { createBill, createBillCash, deleteBill, getAllBills, updateBill } from "../controllers/Admin/bills.controller";
+import { authentication } from "../validation/authentication";
+import { autherize } from "../validation/autherize";
+import { ROLE } from "@prisma/client";
+import { createHouseValidation, updateHouseValidation } from "../schema/admin/manage_house.shema";
+import { validation_middle_ware } from "../validation/validation.middleware";
+import { adminDeleteUser, adminGetAllUsers } from "../controllers/Admin/user.controller";
 
 const adminRouter = Router();
 
-adminRouter.get("/users", getAllUsers);
-adminRouter.delete("/users/:id", deleteUser);
+adminRouter.get("/listUsers", authentication, autherize([ROLE.ADMIN]), adminGetAllUsers);
+adminRouter.delete("/deleteUser/:id", authentication, autherize([ROLE.ADMIN]), adminDeleteUser);
 
-adminRouter.get("/houses", getAllHouses);
-adminRouter.post("/houses", createHouse);
-adminRouter.put("/houses/:id", updateHouse);
-adminRouter.delete("/houses/:id", deleteHouse);
+adminRouter.post("/createHouses", authentication, autherize([ROLE.ADMIN]), createHouseValidation, validation_middle_ware, createHouse);
+adminRouter.get("/listHouses", authentication, autherize([ROLE.ADMIN]), getAllHouses);
+adminRouter.put("/updateHouses/:id", authentication, autherize([ROLE.ADMIN]), updateHouseValidation, validation_middle_ware, updateHouse);
+adminRouter.delete("/deleteHouses/:id", authentication, autherize([ROLE.ADMIN]), deleteHouse);
 
-adminRouter.post("/bills", createBill);
-adminRouter.post("/cash", createBillCash);
-adminRouter.get("/list-all-bills", getAllBills);
-adminRouter.put("/bills/:id", updateBill);
-adminRouter.delete("/bills/:id", deleteBill);
+adminRouter.post("/createBills", authentication, autherize([ROLE.ADMIN]), createBill);
+adminRouter.post("/payCash", authentication, autherize([ROLE.ADMIN]), createBillCash);
+adminRouter.get("/listBills", authentication, autherize([ROLE.ADMIN]), getAllBills);
+adminRouter.put("/updateBills/:id", authentication, autherize([ROLE.ADMIN]), updateBill);
+adminRouter.delete("/deleteBills/:id", authentication, autherize([ROLE.ADMIN]), deleteBill);
 
 export default adminRouter;

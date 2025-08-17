@@ -21,7 +21,7 @@ app.use(cookieParser());
 app.use("/api/users", user_router);
 app.use("/api/comment", comment_router);
 app.use("/api/message", awakening_router);
-app.use("/api/admins", adminRouter);
+app.use("/api/manage", adminRouter);
 app.use("/api/code", code);
 app.use("/api/bill", pay);
 
