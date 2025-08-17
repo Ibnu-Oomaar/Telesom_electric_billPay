@@ -10,7 +10,7 @@ import { useFormik } from "formik"
 import * as yup from "yup"
 import { useDispatch, useSelector } from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store"
-import { verify_code_fn } from "@/redux/slice/verify_code.slice"
+import { resetVerifyCode, verify_code_fn } from "@/redux/slice/verify_code.slice"
 import { useEffect } from "react"
 import { toast } from "sonner"
 import { useNavigate } from "react-router-dom"
@@ -33,19 +33,20 @@ function VerifyCode() {
         email: email!,
       }
       dispatch(verify_code_fn(data));
-      navigate("/auth/reset_password");
     },
     validationSchema: yup.object({
       code: yup.string().matches(/^\d+$/, "Code must be a valid digit").length(6, "Code must be 6 digits").required("Code is required!")})
-  });
-
-  useEffect(() => {
-    if(verifyCodeState.error) {
-      toast.error(verifyCodeState.error);
-    }
-    if(verifyCodeState.data.isSuccess) {
-      toast.success(verifyCodeState.data.Message);
-      formik.resetForm();
+    });
+    
+    useEffect(() => {
+      if(verifyCodeState.error) {
+        toast.error(verifyCodeState.error);
+      }
+      if(verifyCodeState.data.isSuccess) {
+        toast.success(verifyCodeState.data.Message);
+        formik.resetForm();
+        dispatch(resetVerifyCode());
+        navigate("/auth/reset_password");
     }
   }, [verifyCodeState])
 

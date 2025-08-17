@@ -15,13 +15,47 @@ export const adminGetAllUsers = async (req: authrequest, res: Response) => {
             skip: skip,
             take: +size
         });
+
+        const rest = users.map(({password, ...rest}) => rest);
     
         res.json({ 
             isSuccess: true,
             Message: "Successfully list all users",
-            data: users,
+            data: rest,
             page,
             size
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+
+export const searchUser = async (req: authrequest, res: Response) => {
+    try {
+
+        const { phone_number } = req.params;
+
+        const users = await prisma.users.findMany({ 
+            where: {
+                phone_number: {
+                    contains: phone_number,
+                    mode: "insensitive"
+                }
+            }
+        });
+
+        const rest = users.map(({password, ...rest}) => rest);
+    
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfully list user search",
+            data: rest,
         });
 
     } catch (error) {

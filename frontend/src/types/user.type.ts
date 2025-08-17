@@ -85,7 +85,7 @@ export interface IDelete_user_response {
 export interface IForget_password_response {
     isSuccess: boolean;
     Message:   string;
-    user: CodeUser
+    user: CodeUser;
 }
 
 export interface CodeUser {

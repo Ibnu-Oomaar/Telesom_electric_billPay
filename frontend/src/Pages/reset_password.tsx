@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
 import { IoMdEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
-import { reset_password_fn } from "@/redux/slice/reset_password.slice";
+import { reset_password_fn, resetResetPassword } from "@/redux/slice/reset_password.slice";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import Spinner from "@/components/Spinner";
@@ -57,6 +57,7 @@ function ResetPassword() {
           toast.success(resetPasswordState.data.Message);
           formik.resetForm();
           localStorage.removeItem("verify");
+          dispatch(resetResetPassword());
           navigate("/auth/sign_in");
         }
       }, [resetPasswordState])

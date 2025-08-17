@@ -6,10 +6,11 @@ import { autherize } from "../validation/autherize";
 import { ROLE } from "@prisma/client";
 import { createHouseValidation, updateHouseValidation } from "../schema/admin/manage_house.shema";
 import { validation_middle_ware } from "../validation/validation.middleware";
-import { adminDeleteUser, adminGetAllUsers } from "../controllers/Admin/user.controller";
+import { adminDeleteUser, adminGetAllUsers, searchUser } from "../controllers/Admin/user.controller";
 
 const adminRouter = Router();
 
+adminRouter.post("/searchUser/:phone_number", authentication, autherize([ROLE.ADMIN]), searchUser);
 adminRouter.get("/listUsers", authentication, autherize([ROLE.ADMIN]), adminGetAllUsers);
 adminRouter.delete("/deleteUser/:id", authentication, autherize([ROLE.ADMIN]), adminDeleteUser);
 

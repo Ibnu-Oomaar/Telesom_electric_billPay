@@ -28,7 +28,13 @@ export const forgot_password_fn = createAsyncThunk("forgot password", async (ema
 export const forgot_password_slice = createSlice({
     name: "forgot password",
     initialState,
-    reducers: {},
+    reducers: {
+        resetForgotPassword(builder) {
+            builder.loading = false;
+            builder.data = {} as IForget_password_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(forgot_password_fn.pending, (state) => {
             state.loading = true;
@@ -49,3 +55,5 @@ export const forgot_password_slice = createSlice({
         });
     }
 });
+
+export const { resetForgotPassword } = forgot_password_slice.actions;

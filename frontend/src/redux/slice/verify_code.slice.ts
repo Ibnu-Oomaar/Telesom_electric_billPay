@@ -28,7 +28,13 @@ export const verify_code_fn = createAsyncThunk("verify code", async (data: IVeri
 export const verify_code_slice = createSlice({
     name: "verify code",
     initialState,
-    reducers: {},
+    reducers: {
+        resetVerifyCode(builder) {
+            builder.loading = false;
+            builder.data = {} as IVerify_code_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(verify_code_fn.pending, (state) => {
             state.loading = true;
@@ -47,3 +53,5 @@ export const verify_code_slice = createSlice({
         });
     }
 });
+
+export const { resetVerifyCode } = verify_code_slice.actions;

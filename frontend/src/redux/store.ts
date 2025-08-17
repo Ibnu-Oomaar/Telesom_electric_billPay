@@ -27,7 +27,8 @@ import { change_password_slice } from './slice/chnage_password.slice'
 import { pay_bill_by_zaad_slice } from './slice/pay_bill_by_zaad.slice'
 import { pay_bill_by_edahab_slice } from './slice/pay_bill_by_edahab.slice'
 import { managelistAllUsersSlice } from './slice/admin/manage_list_users.slice'
-import { manageDeleteUserSlice } from './slice/admin/delete_user.slice'
+import { manageDeleteUserSlice } from './slice/admin/manage_delete_user.slice'
+import { manageSearchUserSlice } from './slice/admin/manage_search_user.slice'
 
 export const store = configureStore({
   reducer: {
@@ -59,7 +60,8 @@ export const store = configureStore({
     transfer_by_zaad_slice: transfer_by_zaad_slice.reducer,
     transfer_by_edahab_slice: transfer_by_edahab_slice.reducer,
     managelistAllUsersSlice: managelistAllUsersSlice.reducer,
-    manageDeleteUserSlice: manageDeleteUserSlice.reducer
+    manageDeleteUserSlice: manageDeleteUserSlice.reducer,
+    manageSearchUserSlice: manageSearchUserSlice.reducer
   },
 })
 

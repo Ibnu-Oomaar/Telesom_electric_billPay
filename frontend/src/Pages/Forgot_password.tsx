@@ -5,7 +5,7 @@ import * as yup from "yup"
 import { Input } from "@/components/ui/input";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
-import { forgot_password_fn } from "@/redux/slice/forgot_password.slice";
+import { forgot_password_fn, resetForgotPassword } from "@/redux/slice/forgot_password.slice";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
@@ -39,6 +39,7 @@ function Forgot_password() {
         if(forgotPasswordState.data.isSuccess) {
             toast.success(forgotPasswordState.data.Message);
             formik.resetForm();
+            dispatch(resetForgotPassword());
             navigate("/auth/verify_code");
         }
     }, [forgotPasswordState])

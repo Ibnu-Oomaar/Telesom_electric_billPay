@@ -13,11 +13,21 @@ export interface Datum {
     state:        string;
     phone_number: string;
     email:        string;
-    password:     string;
     profile:      string;
     bio:          null | string;
     created_At:   Date;
     role:         string;
+}
+
+export interface IManageSearchUserBody {
+    phone_number: string;
+    token: string;
+}
+
+export interface IManageSearchUserResponse {
+    isSuccess: boolean;
+    Message:   string;
+    data:      Datum[];
 }
 
 export interface IManageListAllUsersBody {
@@ -25,8 +35,9 @@ export interface IManageListAllUsersBody {
     token: string;
 }
 
+
 export interface IManageDeleteUserResponse {
-    isSuccess: string;
+    isSuccess: boolean;
     Message: string;
 }
 

@@ -28,7 +28,13 @@ export const reset_password_fn = createAsyncThunk("reset password", async (data:
 export const reset_password_slice = createSlice({
     name: "reset password",
     initialState,
-    reducers: {},
+    reducers: {
+        resetResetPassword(builder) {
+            builder.loading = false;
+            builder.data = {} as IForget_password_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(reset_password_fn.pending, (state) => {
             state.loading = true;
@@ -47,3 +53,5 @@ export const reset_password_slice = createSlice({
         });
     }
 });
+
+export const { resetResetPassword } = reset_password_slice.actions;
