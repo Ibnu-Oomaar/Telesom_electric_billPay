@@ -37,9 +37,12 @@ import { Input } from "@/components/ui/input";
 import { manageSearchUserFn, resetManageSearchUser } from "@/redux/slice/admin/manage_search_user.slice";
 import { useFormik } from "formik";
 import * as yup from "yup"
+import { useNavigate } from "react-router-dom";
+import { resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
 
 function Manage_users() {
 
+    const navigate = useNavigate();
     const allUsers = useSelector((state: RootState) => state.managelistAllUsersSlice);
     const deleteUser = useSelector((state: RootState) => state.manageDeleteUserSlice);
     const dispatch = useDispatch<AppDispatch>();
@@ -84,6 +87,7 @@ function Manage_users() {
         page: page,
         token: token
       }));
+      dispatch(resetOwnerHouse());
     }, [dispatch])
 
     useEffect(() => {
@@ -175,8 +179,8 @@ function Manage_users() {
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
-                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View Payment Details</div >
-                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View House Details</div >
+                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View Bill Details</div >
+                        <div onClick={() => navigate(`/dash_board/manage_houses/${u.id}`)} className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View House Details</div >
                         </div>
                   </PopoverContent>
               </Popover>

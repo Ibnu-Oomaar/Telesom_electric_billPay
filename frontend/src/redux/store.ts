@@ -32,6 +32,7 @@ import { manageSearchUserSlice } from './slice/admin/manage_search_user.slice'
 import { managelistAllHousesSlice } from './slice/admin/manage_list_houses.slice'
 import { manageDeleteHouseSlice } from './slice/admin/manage_delete_house.slice'
 import { manageSearchHouseSlice } from './slice/admin/manage_srach_house.slice'
+import { manageOwnerHouseSlice } from './slice/admin/manage_list_owner_house.slice'
 
 export const store = configureStore({
   reducer: {
@@ -68,6 +69,7 @@ export const store = configureStore({
     managelistAllHousesSlice: managelistAllHousesSlice.reducer,
     manageDeleteHouseSlice: manageDeleteHouseSlice.reducer,
     manageSearchHouseSlice: manageSearchHouseSlice.reducer,
+    manageOwnerHouseSlice: manageOwnerHouseSlice.reducer,
   },
 })
 

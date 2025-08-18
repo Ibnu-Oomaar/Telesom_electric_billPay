@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { HouseAction, PrismaClient } from "@prisma/client";
 import { Response } from "express";
 import { ICreate_house_payload, IUpdate_house_payload } from "../../types/house.type";
 import { authrequest } from "../../types/request";
@@ -20,6 +20,7 @@ export const createHouse = async (req: authrequest, res: Response) => {
             data: { 
                 meterNumber: data.meterNumber,
                 address: data.address,
+                status: data.status,
                 ownerId: owner?.id 
             }
         });
@@ -47,7 +48,7 @@ export const getAllHouses = async (req: authrequest, res: Response) => {
 
         const page = req.query.page as string;
         const size = req.query.size as string;
-        const skip = (+page - 1) * +size
+        const skip = (+page - 1) * +size;
 
         const houses = await prisma.house.findMany({ 
             where: {
@@ -61,6 +62,43 @@ export const getAllHouses = async (req: authrequest, res: Response) => {
             isSuccess: true,
             Message: "Successfuly list all houses",
             data: houses,
+            page,
+            size
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+
+export const getOwnerHouse = async (req: authrequest, res: Response) => {
+
+    try {
+
+        const { status, id }: {status: HouseAction, id: string}  = req.body;
+
+        const page = req.query.page as string;
+        const size = req.query.size as string;
+        const skip = (+page - 1) * +size;
+
+        const ownerhouse = await prisma.house.findMany({
+            where: {
+                ownerId: id,
+                status: status
+            },
+            skip: skip,
+            take: +size
+        });
+
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfuly list all houses",
+            data: ownerhouse,
             page,
             size
         });

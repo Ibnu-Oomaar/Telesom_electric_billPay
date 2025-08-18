@@ -33,7 +33,13 @@ export const managelistAllHousesFn = createAsyncThunk("manage list all houses", 
 export const managelistAllHousesSlice = createSlice({
     name: "manage list all houses",
     initialState,
-    reducers: {},
+    reducers: {
+        resetListAllHouse(builder) {
+            builder.loading = false;
+            builder.data = {} as IManageListHousesResponse;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(managelistAllHousesFn.pending, (state) => {
             state.loading = true;
@@ -52,3 +58,5 @@ export const managelistAllHousesSlice = createSlice({
         });
     }
 });
+
+export const { resetListAllHouse } = managelistAllHousesSlice.actions;

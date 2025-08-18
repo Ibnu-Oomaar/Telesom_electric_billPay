@@ -22,6 +22,13 @@ export interface IManageListHousesBody {
     token: string;
 }
 
+export interface IManageOwnerHouseBody {
+    page: number;
+    id: string;
+    status: string;
+    token: string;
+}
+
 export interface IManageDeleteHouseResponse {
     isSuccess: boolean;
     Message: string;

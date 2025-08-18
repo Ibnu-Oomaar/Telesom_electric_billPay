@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { createHouse, deleteHouse, getAllHouses, searchHouse, updateHouse } from "../controllers/Admin/houses.controller";
+import { createHouse, deleteHouse, getAllHouses, getOwnerHouse, searchHouse, updateHouse } from "../controllers/Admin/houses.controller";
 import { createBill, createBillCash, deleteBill, getAllBills, updateBill } from "../controllers/Admin/bills.controller";
 import { authentication } from "../validation/authentication";
 import { autherize } from "../validation/autherize";
@@ -16,6 +16,7 @@ adminRouter.delete("/deleteUser/:id", authentication, autherize([ROLE.ADMIN]), a
 
 adminRouter.post("/createHouses", authentication, autherize([ROLE.ADMIN]), createHouseValidation, validation_middle_ware, createHouse);
 adminRouter.post("/listHouses", authentication, autherize([ROLE.ADMIN]), getAllHouses);
+adminRouter.post("/ownerHouse/:id", authentication, autherize([ROLE.ADMIN]), getOwnerHouse);
 adminRouter.post("/searchHouse/:meterNumber", authentication, autherize([ROLE.ADMIN]), searchHouse);
 adminRouter.put("/updateHouse/:id", authentication, autherize([ROLE.ADMIN]), updateHouseValidation, validation_middle_ware, updateHouse);
 adminRouter.delete("/deleteHouse/:id", authentication, autherize([ROLE.ADMIN]), deleteHouse);

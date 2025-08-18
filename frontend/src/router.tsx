@@ -70,6 +70,10 @@ const router = createBrowserRouter([
                 element: <Manage_users />
             },
             {
+                path: "manage_houses/:id",
+                element: <Manage_houses />
+            },
+            {
                 path: "manage_houses",
                 element: <Manage_houses />
             },

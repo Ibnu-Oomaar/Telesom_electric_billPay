@@ -48,23 +48,27 @@ import { manageDeleteHouseFn, resetManageDeleteHouse } from "@/redux/slice/admin
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime"
 import { manageSearchHouseFn, resetManageSearchHouse } from "@/redux/slice/admin/manage_srach_house.slice";
+import { useParams } from "react-router-dom";
+import { manageOwnerHouseFn, resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
 
 dayjs.extend(relativeTime);
 
 function Manage_houses() {
 
+    const { id } = useParams<{id: string}>();
     const AllHouses = useSelector((state: RootState) => state.managelistAllHousesSlice);
     const deleteHouse = useSelector((state: RootState) => state.manageDeleteHouseSlice);
     const dispatch = useDispatch<AppDispatch>();
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchHouseSlice);
+    const ownerHouse = useSelector((state: RootState) => state.manageOwnerHouseSlice);
 
     const [selected, setSelected] = useState("");
 
     const token = loginState.data.token || registerState.data.token;
 
-    const houses = searchState.data.data ? searchState.data?.data : AllHouses.data?.data || [];
+    const houses = searchState.data.data ? searchState.data?.data : ownerHouse.data.data ? ownerHouse.data?.data : AllHouses.data?.data || [];
 
     const formik = useFormik({
       initialValues: {
@@ -96,12 +100,25 @@ function Manage_houses() {
     }
 
     useEffect(() => {
-      dispatch(managelistAllHousesFn({
-        status: selected || "Active",
-        page: page,
-        token: token
-      }));
-    }, [selected])
+      if(!id) {
+          dispatch(managelistAllHousesFn({
+          status: selected || "Active",
+          page: page,
+          token: token
+        }));
+      }
+    }, [selected, page, id, token, dispatch])
+
+    useEffect(() => {
+        if(id) {
+          dispatch(manageOwnerHouseFn({
+          status: selected || "Active",
+          id: id,
+          page: page,
+          token: token
+        }));
+      }
+    }, [id, selected, page, token, dispatch])
 
     useEffect(() => {
       if(deleteHouse.data.isSuccess) {
@@ -146,7 +163,7 @@ function Manage_houses() {
 
   return (
     <div className="manage_users bg-white dark:bg-gray-900">
-      <form onSubmit={formik.handleSubmit} className="flex justify-between items-center">
+      <form onSubmit={formik.handleSubmit} className="form">
         <div className="div">
             <Input onChange={formik.handleChange} onBlur={formik.handleBlur} name="materNumber" value={formik.values.materNumber} className="w-[25rem] h-10 mb-5 border-2 dark:text-white rounded-full text-black focus:border-2 focus:border-blue-500" placeholder="Search by phone number"></Input>
         <p className="text-red-500 font-bold">{formik.touched.materNumber && formik.errors.materNumber}</p>
@@ -222,17 +239,17 @@ function Manage_houses() {
       <TableFooter className="tableFooter">
         <TableRow>
           <TableCell colSpan={3}><Button onClick={() => {setPage(1), dispatch(managelistAllHousesFn({
-            status: selected,
+            status: selected || "Active",
         page: 1,
         token: token
-      }))}}>Previous</Button></TableCell>
+      })), dispatch(resetOwnerHouse());}}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!AllHouses.data?.data?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
       </TableFooter>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total Houses</TableCell>
-          <TableCell className="text-right">{AllHouses.data?.data?.length || 0}</TableCell>
+          <TableCell className="text-right">{AllHouses.data?.data?.length || searchState.data?.data?.length || ownerHouse.data?.data?.length || 0}</TableCell>
         </TableRow>
       </TableFooter>
     </Table>
