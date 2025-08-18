@@ -1,4 +1,4 @@
-import "@/Styles/Pages/admin/manage_users.scss"
+import "@/Styles/Pages/admin/manage_user&house.scss"
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -48,14 +48,16 @@ import { manageDeleteHouseFn, resetManageDeleteHouse } from "@/redux/slice/admin
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime"
 import { manageSearchHouseFn, resetManageSearchHouse } from "@/redux/slice/admin/manage_srach_house.slice";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { manageOwnerHouseFn, resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
+import { FiEdit } from "react-icons/fi";
 
 dayjs.extend(relativeTime);
 
 function Manage_houses() {
 
     const { id } = useParams<{id: string}>();
+    const navigate = useNavigate();
     const AllHouses = useSelector((state: RootState) => state.managelistAllHousesSlice);
     const deleteHouse = useSelector((state: RootState) => state.manageDeleteHouseSlice);
     const dispatch = useDispatch<AppDispatch>();
@@ -153,7 +155,7 @@ function Manage_houses() {
         dispatch(resetManageSearchHouse());
         setPage(1);
         dispatch(managelistAllHousesFn({
-            status: selected || "Active", 
+          status: selected || "Active", 
           page: 1,
           token 
         }));
@@ -162,12 +164,16 @@ function Manage_houses() {
     
 
   return (
-    <div className="manage_users bg-white dark:bg-gray-900">
-      <form onSubmit={formik.handleSubmit} className="form">
+    <div className="manage bg-white dark:bg-gray-900">
+      <div className="form">
+        <form onSubmit={formik.handleSubmit}>
         <div className="div">
             <Input onChange={formik.handleChange} onBlur={formik.handleBlur} name="materNumber" value={formik.values.materNumber} className="w-[25rem] h-10 mb-5 border-2 dark:text-white rounded-full text-black focus:border-2 focus:border-blue-500" placeholder="Search by phone number"></Input>
         <p className="text-red-500 font-bold">{formik.touched.materNumber && formik.errors.materNumber}</p>
         </div>
+      </form>
+        <div className="side flex gap-4">
+          <Button onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>
         <Select onValueChange={(value) => setSelected(value)}>
       <SelectTrigger className="w-[180px] border-2">
         <SelectValue placeholder="Select a status" />
@@ -182,12 +188,13 @@ function Manage_houses() {
         </SelectGroup>
       </SelectContent>
     </Select>
-      </form>
+        </div>
+      </div>
       <Table>
       <TableCaption>A list of your recent houses.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Mater number</TableHead>
+          <TableHead>Mater number</TableHead>
           <TableHead>Address</TableHead>
           <TableHead>Created at</TableHead>
           <TableHead className="text-right">Actions</TableHead>
@@ -205,7 +212,7 @@ function Manage_houses() {
                   <PopoverContent>
                     <div className="grid gap-2">
                       <AlertDialog>
-                      <AlertDialogTrigger className="px-4 py-1 flex justify-center items-center duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                      <AlertDialogTrigger className="px-4 py-1 flex justify-start items-center duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
                         Delete house:
                         <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer ml-20" />
                         </AlertDialogTrigger>
@@ -227,8 +234,27 @@ function Manage_houses() {
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
-                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View Payment Details</div >
-                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View House Details</div >
+                      <AlertDialog>
+                      <AlertDialogTrigger className="px-4 py-1 flex justify-start items-center duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
+                        Update house:
+                        <FiEdit className="text-yellow-600 cursor-pointer ml-20" />
+                        </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Update House Details</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction className="bg-red-500 hover:bg-red-600 text-white">
+                                Save
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
+                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View Bill Details</div>
                         </div>
                   </PopoverContent>
               </Popover>
@@ -238,18 +264,14 @@ function Manage_houses() {
       </TableBody>
       <TableFooter className="tableFooter">
         <TableRow>
-          <TableCell colSpan={3}><Button onClick={() => {setPage(1), dispatch(managelistAllHousesFn({
-            status: selected || "Active",
-        page: 1,
-        token: token
-      })), dispatch(resetOwnerHouse());}}>Previous</Button></TableCell>
+          <TableCell colSpan={3}><Button onClick={() => {setPage(1), navigate("/dash_board/manage_houses"), dispatch(resetOwnerHouse());}}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!AllHouses.data?.data?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
       </TableFooter>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total Houses</TableCell>
-          <TableCell className="text-right">{AllHouses.data?.data?.length || searchState.data?.data?.length || ownerHouse.data?.data?.length || 0}</TableCell>
+          {id ? <TableCell className="text-right">{ownerHouse.data?.data?.length || 0}</TableCell>: <TableCell className="text-right">{AllHouses.data?.data?.length || searchState.data?.data?.length || 0}</TableCell>}
         </TableRow>
       </TableFooter>
     </Table>

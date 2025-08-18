@@ -16,9 +16,9 @@ adminRouter.delete("/deleteUser/:id", authentication, autherize([ROLE.ADMIN]), a
 
 adminRouter.post("/createHouses", authentication, autherize([ROLE.ADMIN]), createHouseValidation, validation_middle_ware, createHouse);
 adminRouter.post("/listHouses", authentication, autherize([ROLE.ADMIN]), getAllHouses);
-adminRouter.post("/ownerHouse/:id", authentication, autherize([ROLE.ADMIN]), getOwnerHouse);
+adminRouter.post("/ownerHouse", authentication, autherize([ROLE.ADMIN]), getOwnerHouse);
 adminRouter.post("/searchHouse/:meterNumber", authentication, autherize([ROLE.ADMIN]), searchHouse);
-adminRouter.put("/updateHouse/:id", authentication, autherize([ROLE.ADMIN]), updateHouseValidation, validation_middle_ware, updateHouse);
+adminRouter.put("/updateHouse", authentication, autherize([ROLE.ADMIN]), updateHouseValidation, validation_middle_ware, updateHouse);
 adminRouter.delete("/deleteHouse/:id", authentication, autherize([ROLE.ADMIN]), deleteHouse);
 
 adminRouter.post("/createBills", authentication, autherize([ROLE.ADMIN]), createBill);

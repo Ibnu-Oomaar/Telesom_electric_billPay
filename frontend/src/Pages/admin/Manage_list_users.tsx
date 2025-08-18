@@ -1,4 +1,4 @@
-import "@/Styles/Pages/admin/manage_users.scss"
+import "@/Styles/Pages/admin/manage_user&house.scss"
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -130,7 +130,7 @@ function Manage_users() {
     
 
   return (
-    <div className="manage_users bg-white dark:bg-gray-900">
+    <div className="manage bg-white dark:bg-gray-900">
       <form onSubmit={formik.handleSubmit}>
         <Input onChange={formik.handleChange} onBlur={formik.handleBlur} name="phone_number" value={formik.values.phone_number} className="w-[25rem] h-10 mb-5 border-2 dark:text-white rounded-full text-black focus:border-2 focus:border-blue-500" placeholder="Search by phone number"></Input>
         <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
@@ -139,7 +139,7 @@ function Manage_users() {
       <TableCaption>A list of your recent users.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[100px]">Profile</TableHead>
+          <TableHead >Profile</TableHead>
           <TableHead>Owner name</TableHead>
           <TableHead>Phone number</TableHead>
           <TableHead className="text-right">Actions</TableHead>
@@ -179,7 +179,6 @@ function Manage_users() {
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
-                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View Bill Details</div >
                         <div onClick={() => navigate(`/dash_board/manage_houses/${u.id}`)} className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View House Details</div >
                         </div>
                   </PopoverContent>

@@ -1,0 +1,45 @@
+.manage {
+    width: 100%;
+    min-height: 100vh;
+    border-radius: 20px;
+    padding: 3rem;
+    .form {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .houseImg {
+        position: relative;
+        width: 100%;
+        height: 50vh;
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+        .absoluteForm {
+            position: absolute;
+            width: 80vh;
+            z-index: 1;
+            top: 15rem;
+            left: 0;
+            right: 0;
+            margin: auto;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            display: grid;
+            gap: 1rem;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .manage {
+        .form {
+            display: grid;
+            justify-content: center;
+        }
+    }   
+}

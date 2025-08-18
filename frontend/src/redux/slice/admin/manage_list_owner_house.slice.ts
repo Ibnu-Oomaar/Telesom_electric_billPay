@@ -14,7 +14,7 @@ const initialState = {
 export const manageOwnerHouseFn = createAsyncThunk("manage owner houses", async(data: IManageOwnerHouseBody,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/manage/ownerHouse/${data.id}?page=${data.page}&size=10`, data, {
+        const res = await axiosInstance.post(`${BASE_API_URL}/manage/ownerHouse/?page=${data.page}&size=10`, data, {
             headers: {
                 Authorization: ` Bearer  ${data.token}`
             }

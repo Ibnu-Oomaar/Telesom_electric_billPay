@@ -1,4 +1,5 @@
-import {createBrowserRouter} from "react-router-dom"
+import { createBrowserRouter } from "react-router-dom"
+
 import Home from "./Pages/Home"
 import Login from "./Pages/auth/login";
 import Register from "./Pages/auth/register";
@@ -23,8 +24,9 @@ import Settings from "./Pages/Settings";
 import Pay_bill_by_zaad from "./Pages/Pay_bill_by_zaad";
 import Pay_bill_by_edahab from "./Pages/Pay_bill_by_edahab";
 import Pay_bill_by_credit from "./Pages/Pay_bill_by_credit";
-import Manage_users from "./Pages/admin/Manage_users";
-import Manage_houses from "./Pages/admin/Manage_house";
+import Manage_users from "./Pages/admin/Manage_list_users";
+import Manage_houses from "./Pages/admin/Manage_list_house";
+import Manage_add_new_house from "./Pages/admin/Manage_add_new_house";
 
 const router = createBrowserRouter([
     {
@@ -71,11 +73,15 @@ const router = createBrowserRouter([
             },
             {
                 path: "manage_houses/:id",
-                element: <Manage_houses />
+                element: <Manage_houses />,
             },
             {
                 path: "manage_houses",
-                element: <Manage_houses />
+                element: <Manage_houses />,
+            },
+             {
+                path: "add_new_house",
+                element: <Manage_add_new_house />
             },
             {
                 path: "pay_bill",

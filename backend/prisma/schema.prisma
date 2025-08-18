@@ -88,7 +88,7 @@ model House {
   status       HouseAction   @default(Active)
   
   owner        Users?   @relation(fields: [ownerId], references: [id])
-  ownerId      String?
+  ownerId      String
 
   bills        Bill[]
   createdAt    DateTime @default(now())
@@ -101,7 +101,7 @@ model Bill {
   period         DateTime
   amount         Float
   status         BillAction @default(Unpaid)
-  isDebt     Boolean   @default(false)
+  isDebt         Boolean   @default(false)
   dueDate        DateTime
   paidDate       DateTime?
   payments       Payment[]

@@ -39,6 +39,20 @@ export interface IManageDeleteHouseBody {
     token: string;
 }
 
+export interface IManageUpdateHouseResponse {
+    isSuccess: boolean;
+    Message: string;
+}
+export interface IManageUpdateHouseBody {
+  meterNumber: string;   
+  address: string;    
+  houseNumber?: string;  
+  floors?: number;       
+  status: string;        
+  ownerId?: string;
+  token: string;      
+}
+
 export interface IManageSearchHouseBody {
     materNumber: string;
     token: string;

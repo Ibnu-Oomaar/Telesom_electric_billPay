@@ -147,12 +147,11 @@ export const searchHouse = async (req: authrequest, res: Response) => {
 export const updateHouse = async (req: authrequest, res: Response) => {
   try {
 
-    const { id } = req.params;
     const data: IUpdate_house_payload = req.body;
 
     const house = await prisma.house.findUnique({ 
         where: { 
-            id: id 
+            meterNumber: data.meterNumber
         } 
     });
 
@@ -166,7 +165,9 @@ export const updateHouse = async (req: authrequest, res: Response) => {
     }
 
     const updatedHouse = await prisma.house.update({
-      where: { id },
+      where: { 
+        meterNumber: data.meterNumber
+       },
         data: { 
             meterNumber: data.meterNumber,
             address: data.address,
