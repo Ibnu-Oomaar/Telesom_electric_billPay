@@ -5,40 +5,6 @@ import { authrequest } from "../../types/request";
 
 const prisma = new PrismaClient();
 
-export const getAllHouses = async (req: authrequest, res: Response) => {
-
-    try {
-
-        const page = req.query.page as string;
-        const size = req.query.size as string;
-        const skip = (+page - 1) * +size
-
-        const houses = await prisma.house.findMany({ 
-            include: { 
-                owner: true,
-                bills: true
-            }, 
-            skip: skip,
-            take: +size
-        });
-
-        res.json({ 
-            isSuccess: true,
-            Message: "Successfuly list all houses",
-            data: houses,
-            page,
-            size
-        });
-
-    } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    }
-};
-
 export const createHouse = async (req: authrequest, res: Response) => {
     try {
 
@@ -72,6 +38,73 @@ export const createHouse = async (req: authrequest, res: Response) => {
         });
     }
 };
+
+export const getAllHouses = async (req: authrequest, res: Response) => {
+
+    try {
+
+        const { status }  = req.body;
+
+        const page = req.query.page as string;
+        const size = req.query.size as string;
+        const skip = (+page - 1) * +size
+
+        const houses = await prisma.house.findMany({ 
+            where: {
+                status: status
+            }, 
+            skip: skip,
+            take: +size
+        });
+
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfuly list all houses",
+            data: houses,
+            page,
+            size
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const searchHouse = async (req: authrequest, res: Response) => {
+    try {
+
+        const { meterNumber } = req.params;
+
+        const houses = await prisma.house.findMany({ 
+            where: {
+                meterNumber: {
+                    contains: meterNumber,
+                    mode: "insensitive"
+                }
+            }
+        });
+
+        const rest = houses.map(({ownerId, ...rest}) => rest);
+    
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfully list house search",
+            data: rest,
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
 
 export const updateHouse = async (req: authrequest, res: Response) => {
   try {

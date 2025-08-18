@@ -1,0 +1,44 @@
+export interface IManageListHousesResponse {
+    isSuccess: boolean;
+    Message:   string;
+    data:      Datum[];
+    page:      string;
+    size:      string;
+}
+
+export interface Datum {
+    id:          string;
+    meterNumber: string;
+    address:     string;
+    houseNumber: string | null;
+    floors:      string | null;
+    status:      string;
+    createdAt:   Date;
+}
+
+export interface IManageListHousesBody {
+    page: number;
+    status: string;
+    token: string;
+}
+
+export interface IManageDeleteHouseResponse {
+    isSuccess: boolean;
+    Message: string;
+}
+
+export interface IManageDeleteHouseBody {
+    id: string;
+    token: string;
+}
+
+export interface IManageSearchHouseBody {
+    materNumber: string;
+    token: string;
+}
+
+export interface IManageSearchHouseResponse {
+    isSuccess: boolean;
+    Message:   string;
+    data:      Datum[];
+}

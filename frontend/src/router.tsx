@@ -24,6 +24,7 @@ import Pay_bill_by_zaad from "./Pages/Pay_bill_by_zaad";
 import Pay_bill_by_edahab from "./Pages/Pay_bill_by_edahab";
 import Pay_bill_by_credit from "./Pages/Pay_bill_by_credit";
 import Manage_users from "./Pages/admin/Manage_users";
+import Manage_houses from "./Pages/admin/Manage_house";
 
 const router = createBrowserRouter([
     {
@@ -67,6 +68,10 @@ const router = createBrowserRouter([
             {
                 path: "manage_users",
                 element: <Manage_users />
+            },
+            {
+                path: "manage_houses",
+                element: <Manage_houses />
             },
             {
                 path: "pay_bill",

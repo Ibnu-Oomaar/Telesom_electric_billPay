@@ -29,6 +29,5 @@ export const autherize = (role: string[]) => {
             isSuccess: false,
             Message: "Unutherized!!"
         });
-
     }
 }
