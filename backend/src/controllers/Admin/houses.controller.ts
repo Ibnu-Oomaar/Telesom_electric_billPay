@@ -139,14 +139,11 @@ export const getOwnerHouse = async (req: authrequest, res: Response) => {
 export const searchHouse = async (req: authrequest, res: Response) => {
     try {
 
-        const { meterNumber } = req.params;
+        const { meterNumber } = req.body;
 
         const houses = await prisma.house.findMany({ 
             where: {
-                meterNumber: {
-                    contains: meterNumber,
-                    mode: "insensitive"
-                }
+                meterNumber: meterNumber
             }
         });
 

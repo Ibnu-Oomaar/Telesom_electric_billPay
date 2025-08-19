@@ -124,7 +124,7 @@ function Settings() {
               first_name: yup.string().min(3, "First name must be at least 3 characters").required("First name is required"),
               last_name: yup.string().min(3, "Last name must be at least 3 characters").required("Last name is required"),
               state: yup.string().required("State is required"),
-              phone_number: yup.string().required("phone number is required and must be a number"),
+              phone_number: yup.string().matches(/^\d{10}$/, "Phone number must be a valid digit & 10 characters").required("Phone number is required"),
               email: yup.string().email("Please enter a valid email").required("Email is required"),
               bio: yup.string().required("Bio is required")
           }),

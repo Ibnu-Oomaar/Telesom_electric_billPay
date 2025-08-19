@@ -39,14 +39,11 @@ export const adminGetAllUsers = async (req: authrequest, res: Response) => {
 export const searchUser = async (req: authrequest, res: Response) => {
     try {
 
-        const { phone_number } = req.params;
+        const { phone_number } = req.body;
 
         const users = await prisma.users.findMany({ 
             where: {
-                phone_number: {
-                    contains: phone_number,
-                    mode: "insensitive"
-                }
+                phone_number: phone_number
             }
         });
 

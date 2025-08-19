@@ -31,7 +31,7 @@ function MyBills() {
 
   useEffect(() => {
     dispatch(get_all_my_bills_fn(token));
-  }, [dispatch])
+  }, [])
 
   return (
     <div className="my_bills bg-white dark:bg-gray-900">

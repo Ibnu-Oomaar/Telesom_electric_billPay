@@ -24,9 +24,10 @@ import Settings from "./Pages/Settings";
 import Pay_bill_by_zaad from "./Pages/Pay_bill_by_zaad";
 import Pay_bill_by_edahab from "./Pages/Pay_bill_by_edahab";
 import Pay_bill_by_credit from "./Pages/Pay_bill_by_credit";
-import Manage_users from "./Pages/admin/Manage_list_users";
-import Manage_houses from "./Pages/admin/Manage_list_house";
 import Manage_add_new_house from "./Pages/admin/Manage_add_new_house";
+import Manage_list_users from "./Pages/admin/Manage_list_users";
+import Manage_list_houses from "./Pages/admin/Manage_list_house";
+import Manage_list_bills from "./Pages/admin/Manage_list_bills";
 
 const router = createBrowserRouter([
     {
@@ -69,17 +70,21 @@ const router = createBrowserRouter([
             },
             {
                 path: "manage_users",
-                element: <Manage_users />
-            },
-            {
-                path: "manage_houses/:id",
-                element: <Manage_houses />,
+                element: <Manage_list_users />
             },
             {
                 path: "manage_houses",
-                element: <Manage_houses />,
+                element: <Manage_list_houses />,
             },
-             {
+            {
+                path: "manage_houses/:id",
+                element: <Manage_list_houses />,
+            },
+            {
+                path: "manage_bills",
+                element: <Manage_list_bills />,
+            },
+            {
                 path: "add_new_house",
                 element: <Manage_add_new_house />
             },

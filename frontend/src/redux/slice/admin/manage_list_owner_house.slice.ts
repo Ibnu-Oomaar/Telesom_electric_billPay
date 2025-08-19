@@ -2,7 +2,7 @@ import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
-import { IManageOwnerHouseBody, IManageListHousesResponse } from "@/types/admin/manage_house";
+import { IManageOwnerHouseBody, IManageListHousesResponse } from "@/types/admin/manage_house.type";
 
 
 const initialState = {

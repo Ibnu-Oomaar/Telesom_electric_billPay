@@ -45,7 +45,7 @@ function Edahab() {
       dispatch(transfer_by_edahabFn(data));
     },
     validationSchema: yup.object({
-      phone_number: yup.string().min(10, "Phone number must be 10 characters").max(10, "Phone number must be 10 characters").required("Phone number is required!"),
+      phone_number: yup.string().matches(/^\d{10}$/, "Phone number must be a valid digit & 10 characters").required("Phone number is required"),
       amount: yup.string().matches(/^\d+$/, "Amount must be a valid digit").min(1, "You can only send money between $1 --- $99").max(2, "You can only send money between $1 --- $99").required("amount is required!"),
       secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
     })

@@ -14,7 +14,7 @@ const initialState = {
 export const manageSearchUserFn = createAsyncThunk("manage searching user", async(data: IManageSearchUserBody,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/manage/searchUser/${data.phone_number}`, {
+        const res = await axiosInstance.post(`${BASE_API_URL}/manage/searchUser/`, data, {
             headers: {
                 Authorization: ` Bearer  ${data.token}`
             }

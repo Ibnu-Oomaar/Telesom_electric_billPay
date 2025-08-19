@@ -54,7 +54,7 @@ import { FiEdit } from "react-icons/fi";
 
 dayjs.extend(relativeTime);
 
-function Manage_houses() {
+function Manage_list_houses() {
 
     const { id } = useParams<{id: string}>();
     const navigate = useNavigate();
@@ -109,7 +109,7 @@ function Manage_houses() {
           token: token
         }));
       }
-    }, [selected, page, id, token, dispatch])
+    }, [selected, page, id, token])
 
     useEffect(() => {
         if(id) {
@@ -120,7 +120,7 @@ function Manage_houses() {
           token: token
         }));
       }
-    }, [id, selected, page, token, dispatch])
+    }, [id, selected, page, token])
 
     useEffect(() => {
       if(deleteHouse.data.isSuccess) {
@@ -173,7 +173,7 @@ function Manage_houses() {
         </div>
       </form>
         <div className="side flex gap-4">
-          <Button onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>
+          <Button className="bg-green-500 hover:bg-green-600" onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>
         <Select onValueChange={(value) => setSelected(value)}>
       <SelectTrigger className="w-[180px] border-2">
         <SelectValue placeholder="Select a status" />
@@ -279,4 +279,4 @@ function Manage_houses() {
   )
 }
 
-export default Manage_houses
+export default Manage_list_houses

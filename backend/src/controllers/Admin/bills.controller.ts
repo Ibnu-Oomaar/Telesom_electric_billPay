@@ -1,7 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import { BillAction, PrismaClient } from "@prisma/client";
 import { authrequest } from "../../types/request";
 import { Response } from "express";
-import { ICreate_bill_cash_payload, ICreate_bill_payload, IUpdate_bill_payload } from "../../types/bills.type";
+import { ICreate_bill_cash_payload, ICreate_bill_payload, ICreate_bill_payload_push, IUpdate_bill_payload } from "../../types/bills.type";
 
 const prisma = new PrismaClient();
 
@@ -9,13 +9,14 @@ export const createBill = async (req: authrequest, res: Response) => {
     try {
 
         const data: ICreate_bill_payload = req.body;
+
         const houses = await prisma.house.findMany({
-                where: {
-                    status: "Active"
+            where: {
+                status: "Active"
             }
         });
         
-        const bill: any[] = [];
+        const bill: ICreate_bill_payload_push[] = [];
 
         for(let house of houses) {
             const billHouse = await prisma.bill.create({
@@ -34,11 +35,12 @@ export const createBill = async (req: authrequest, res: Response) => {
         const overdueBills = await prisma.bill.findMany({
             where: {
                 dueDate: { 
-                lt: new Date()},
+                    lt: new Date()
+                },
                 status: { 
                     not: "Paid" 
-                },
-            },
+                }
+            }
         });
         
         for (const bill of overdueBills) {
@@ -48,7 +50,7 @@ export const createBill = async (req: authrequest, res: Response) => {
                 },
                 data: { 
                     isDebt: true 
-                },
+                }
             });
         }
             
@@ -161,15 +163,15 @@ export const createBillCash = async (req: authrequest, res: Response) => {
 export const getAllBills = async (req: authrequest, res: Response) => {
     try {
 
+        const { status } = req.body;
         const page = req.query.page as string;
         const size = req.query.size as string;
         const skip = (+page - 1) * +size
 
-        const bills = await prisma.bill.findMany({ 
-            include: { 
-                house: true,
-                payments: true 
-            }, 
+        const bills = await prisma.bill.findMany({
+            where: {
+                status: status,
+            },
             skip: skip,
             take: +size
         });
@@ -189,15 +191,76 @@ export const getAllBills = async (req: authrequest, res: Response) => {
     }
 };
 
+export const getOwnerBill = async (req: authrequest, res: Response) => {
+
+    try {
+
+        const { status, id }: {status: BillAction, id: number}  = req.body;
+
+        const page = req.query.page as string;
+        const size = req.query.size as string;
+        const skip = (+page - 1) * +size;
+
+        const ownerBill = await prisma.bill.findMany({
+            where: {
+                id: id,
+                status: status
+            },
+            skip: skip,
+            take: +size
+        });
+
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfuly list all houses",
+            data: ownerBill,
+            page,
+            size
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
+export const searchBill = async (req: authrequest, res: Response) => {
+    try {
+
+        const { id } = req.params;
+
+        const bill = await prisma.bill.findMany({ 
+            where: {
+                id: BigInt(id)
+            }
+        });
+    
+        res.json({ 
+            isSuccess: true,
+            Message: "Successfully list house search",
+            data: bill,
+        });
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+    }
+};
+
 export const updateBill = async (req: authrequest, res: Response) => {
   try {
 
-    const { id } = req.params;
     const data: IUpdate_bill_payload = req.body;
 
     const bill = await prisma.bill.findUnique({ 
         where: {
-            id: +id 
+            id: data.id 
         } 
     });
 
@@ -212,7 +275,7 @@ export const updateBill = async (req: authrequest, res: Response) => {
 
     const updatedBill = await prisma.bill.update({
         where: { 
-            id: +id 
+            id: data.id 
     },
         data: { 
             amount: data.amount,
@@ -225,7 +288,7 @@ export const updateBill = async (req: authrequest, res: Response) => {
 
     res.status(200).json({ 
         isSuccess: true,
-        data: updatedBill 
+        Message: "bill updated successfully"
     });
 
   } catch (error) {

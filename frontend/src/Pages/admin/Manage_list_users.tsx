@@ -40,7 +40,7 @@ import * as yup from "yup"
 import { useNavigate } from "react-router-dom";
 import { resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
 
-function Manage_users() {
+function Manage_list_users() {
 
     const navigate = useNavigate();
     const allUsers = useSelector((state: RootState) => state.managelistAllUsersSlice);
@@ -88,7 +88,7 @@ function Manage_users() {
         token: token
       }));
       dispatch(resetOwnerHouse());
-    }, [dispatch])
+    }, [])
 
     useEffect(() => {
       if(deleteUser.data.isSuccess) {
@@ -207,4 +207,4 @@ function Manage_users() {
   )
 }
 
-export default Manage_users
+export default Manage_list_users

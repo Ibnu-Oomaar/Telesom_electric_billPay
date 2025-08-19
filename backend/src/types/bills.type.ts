@@ -5,6 +5,14 @@ export interface ICreate_bill_payload {
     dueDate: Date;
 }
 
+export interface ICreate_bill_payload_push {
+    houseId: string;
+    amount: number;
+    dueDate: Date;
+    period: Date;
+    status: BillAction;
+}
+
 export interface ICreate_bill_cash_payload {
     amount: number;
     dueDate: Date;
@@ -15,7 +23,7 @@ export interface ICreate_bill_cash_payload {
 }
 
 export interface IUpdate_bill_payload {
-  id: string;   
+  id: number;   
   amount: number;  
   status: BillAction
   dueDate: Date;        
