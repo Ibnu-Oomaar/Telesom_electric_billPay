@@ -5,7 +5,7 @@ import { authrequest } from "../../types/request";
 
 const prisma = new PrismaClient();
 
-export const createHouse = async (req: authrequest, res: Response) => {
+export const addHouse = async (req: authrequest, res: Response) => {
     try {
 
         const data: ICreate_house_payload = req.body;
@@ -15,8 +15,33 @@ export const createHouse = async (req: authrequest, res: Response) => {
                 phone_number: data.phone_number
             }
         });
+
+        if(!owner) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "Owner not found!!"
+            });
+
+            return;
+        }
+
+        const meterNumber = await prisma.house.findUnique({
+            where: {
+                meterNumber: data.meterNumber
+            }
+        });
+
+        if(meterNumber) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Meter number must be unique"
+            });
+
+            return;
+        }
+
     
-        const house = await prisma.house.create({
+        await prisma.house.create({
             data: { 
                 meterNumber: data.meterNumber,
                 address: data.address,
@@ -27,8 +52,7 @@ export const createHouse = async (req: authrequest, res: Response) => {
 
         res.json({ 
             isSuccess: true,
-            Message: "Successfully created a new house",
-            data: house
+            Message: "Successfully added a new house"
         });
         
     } catch (error) {

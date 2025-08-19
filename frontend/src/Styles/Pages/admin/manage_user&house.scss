@@ -20,19 +20,28 @@
         }
         .absoluteForm {
             position: absolute;
-            width: 80vh;
+            width: 50%;
             z-index: 1;
-            top: 15rem;
+            top: 12rem;
             left: 0;
             right: 0;
             margin: auto;
-            background: white;
             padding: 1rem;
             border-radius: 10px;
             display: grid;
             gap: 1rem;
         }
     }
+}
+
+@media (max-width: 900px) {
+    .manage {
+        .houseImg {
+            .absoluteForm {
+                width: 70%;
+            }
+        }
+    }   
 }
 
 @media (max-width: 600px) {

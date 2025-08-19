@@ -53,6 +53,21 @@ export interface IManageUpdateHouseBody {
   token: string;      
 }
 
+export interface IManageAddHouseBody {
+  phone_number: string;
+  meterNumber: string;   
+  address: string;
+  houseNumber?: string;  
+  floors?: number;       
+  status: string;        
+  token: string;      
+}
+
+export interface IManageAddHouseResponse {
+  isSuccess: boolean;
+  Message: string;    
+}
+
 export interface IManageSearchHouseBody {
     materNumber: string;
     token: string;

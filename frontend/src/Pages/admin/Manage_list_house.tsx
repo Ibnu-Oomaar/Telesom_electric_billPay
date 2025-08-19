@@ -47,7 +47,7 @@ import { managelistAllHousesFn } from "@/redux/slice/admin/manage_list_houses.sl
 import { manageDeleteHouseFn, resetManageDeleteHouse } from "@/redux/slice/admin/manage_delete_house.slice";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime"
-import { manageSearchHouseFn, resetManageSearchHouse } from "@/redux/slice/admin/manage_srach_house.slice";
+import { manageSearchHouseFn, resetManageSearchHouse } from "@/redux/slice/admin/manage_search_house.slice";
 import { useNavigate, useParams } from "react-router-dom";
 import { manageOwnerHouseFn, resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
 import { FiEdit } from "react-icons/fi";
@@ -84,7 +84,7 @@ function Manage_houses() {
         dispatch(manageSearchHouseFn(data));
       },
       validationSchema: yup.object({
-        materNumber: yup.string().length(8, "mater number must be 8 characters").required("Phone number is required!")
+        materNumber: yup.string().length(8, "Mater numbermater number must be 8 characters").required("Mater number is required!")
       })
     });
 
@@ -168,7 +168,7 @@ function Manage_houses() {
       <div className="form">
         <form onSubmit={formik.handleSubmit}>
         <div className="div">
-            <Input onChange={formik.handleChange} onBlur={formik.handleBlur} name="materNumber" value={formik.values.materNumber} className="w-[25rem] h-10 mb-5 border-2 dark:text-white rounded-full text-black focus:border-2 focus:border-blue-500" placeholder="Search by phone number"></Input>
+            <Input onChange={formik.handleChange} onBlur={formik.handleBlur} name="materNumber" value={formik.values.materNumber} className="w-[25rem] h-10 mb-5 border-2 dark:text-white rounded-full text-black focus:border-2 focus:border-blue-500" placeholder="Search by mater number"></Input>
         <p className="text-red-500 font-bold">{formik.touched.materNumber && formik.errors.materNumber}</p>
         </div>
       </form>
