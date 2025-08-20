@@ -5,6 +5,12 @@ export interface ICreate_bill_payload {
     dueDate: Date;
 }
 
+export interface ICreate_bill_for_owner_payload {
+    houseId: string;
+    amount: number;
+    dueDate: Date;
+}
+
 export interface ICreate_bill_payload_push {
     houseId: string;
     amount: number;

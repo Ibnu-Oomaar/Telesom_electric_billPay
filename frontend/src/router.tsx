@@ -81,12 +81,16 @@ const router = createBrowserRouter([
                 element: <Manage_list_houses />,
             },
             {
+                path: "add_new_house",
+                element: <Manage_add_new_house />
+            },
+            {
                 path: "manage_bills",
                 element: <Manage_list_bills />,
             },
             {
-                path: "add_new_house",
-                element: <Manage_add_new_house />
+                path: "manage_bills/:id",
+                element: <Manage_list_bills />,
             },
             {
                 path: "pay_bill",

@@ -39,6 +39,7 @@ import { useFormik } from "formik";
 import * as yup from "yup"
 import { useNavigate } from "react-router-dom";
 import { resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
+import { resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
 
 function Manage_list_users() {
 
@@ -88,6 +89,7 @@ function Manage_list_users() {
         token: token
       }));
       dispatch(resetOwnerHouse());
+      dispatch(resetOwnerBill());
     }, [])
 
     useEffect(() => {

@@ -4,6 +4,13 @@ export interface IManageList_bill_body {
     page: number;
 }
 
+export interface IManageList_owner_bill_body {
+    page: number;
+    id: string;
+    status: string;
+    token: string;
+}
+
 export interface IManageSearchBill {
     id: BigInt;
     token: string;
@@ -13,6 +20,8 @@ export interface IManageList_bill_response {
     isSuccess: boolean;
     Message:   string;
     bill:      Bill[];
+    page:      string;
+    size:      string;
 }
 
 export interface Bill {

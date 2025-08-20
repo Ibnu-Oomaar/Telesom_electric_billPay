@@ -51,6 +51,7 @@ import { manageSearchHouseFn, resetManageSearchHouse } from "@/redux/slice/admin
 import { useNavigate, useParams } from "react-router-dom";
 import { manageOwnerHouseFn, resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
 import { FiEdit } from "react-icons/fi";
+import { resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
 
 dayjs.extend(relativeTime);
 
@@ -108,6 +109,8 @@ function Manage_list_houses() {
           page: page,
           token: token
         }));
+        
+        dispatch(resetOwnerBill());
       }
     }, [selected, page, id, token])
 
@@ -254,7 +257,7 @@ function Manage_list_houses() {
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
-                        <div className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View Bill Details</div>
+                        <div onClick={() => navigate(`/dash_board/manage_bills/${u.id}`)} className="px-4 py-1 flex duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer">View Bill Details</div>
                         </div>
                   </PopoverContent>
               </Popover>

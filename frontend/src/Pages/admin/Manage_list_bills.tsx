@@ -47,10 +47,21 @@ import { manageDeleteHouseFn, resetManageDeleteHouse } from "@/redux/slice/admin
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime"
 import { useNavigate, useParams } from "react-router-dom";
-import { manageOwnerHouseFn, resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
 import { FiEdit } from "react-icons/fi";
 import { manageListAllBillsFn } from "@/redux/slice/admin/manage_list_bills.slice";
 import { manageSearchBillsFn, resetManageSearchBill } from "@/redux/slice/admin/manage_search_bill.slice";
+import { manageOwnerBillFn, resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
+import { resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
 
 dayjs.extend(relativeTime);
 
@@ -64,13 +75,13 @@ function Manage_list_bills() {
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchBillsSlice);
-    const ownerHouse = useSelector((state: RootState) => state.manageOwnerHouseSlice);
+    const ownerBill = useSelector((state: RootState) => state.manageOwnerBillSlice);
 
     const [selected, setSelected] = useState("");
 
     const token = loginState.data.token || registerState.data.token;
 
-    const houses = searchState.data.bill ? searchState.data?.bill : ownerHouse.data.data ? ownerHouse.data?.data : AllBills.data?.bill || [];
+    const houses = searchState.data.bill ? searchState.data?.bill : ownerBill.data.bill ? ownerBill.data?.bill : AllBills.data?.bill || [];
 
     const formik = useFormik({
       initialValues: {
@@ -104,7 +115,6 @@ function Manage_list_bills() {
         page: newPage,
         token: token
       }));
-
     }
 
     useEffect(() => {
@@ -114,12 +124,14 @@ function Manage_list_bills() {
           page: page,
           token: token
         }));
+        
+        dispatch(resetOwnerHouse());
       }
     }, [selected, page, id, token])
 
     useEffect(() => {
         if(id) {
-          dispatch(manageOwnerHouseFn({
+          dispatch(manageOwnerBillFn({
           status: selected || "Paid",
           id: id,
           page: page,
@@ -179,7 +191,52 @@ function Manage_list_bills() {
         </div>
       </form>
         <div className="side flex gap-4">
-          <Button className="bg-green-500 hover:bg-green-600" onClick={() => navigate("/dash_board/add_new_bill")}>Add new bill</Button>
+          <Dialog>
+      <form>
+        <DialogTrigger asChild>
+          <Button className="bg-green-500 hover:bg-green-600">Create bill</Button>
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Edit profile</DialogTitle>
+            <DialogDescription>
+              Make changes to your profile here. Click save when you&apos;re
+              done.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button type="submit">Save changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </form>
+    </Dialog>
+    <Dialog>
+      <form>
+        <DialogTrigger asChild>
+          <Button className="bg-green-500 hover:bg-green-600">Create bill for owner</Button>
+        </DialogTrigger>
+        <DialogContent className="sm:max-w-[425px]">
+          <DialogHeader>
+            <DialogTitle>Edit profile</DialogTitle>
+            <DialogDescription>
+              Make changes to your profile here. Click save when you&apos;re
+              done.
+            </DialogDescription>
+          </DialogHeader>
+         
+          <DialogFooter>
+            <DialogClose asChild>
+              <Button variant="outline">Cancel</Button>
+            </DialogClose>
+            <Button type="submit">Save changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </form>
+    </Dialog>
         <Select onValueChange={(value) => setSelected(value)}>
       <SelectTrigger className="w-[180px] border-2">
         <SelectValue placeholder="Select a status" />
@@ -269,14 +326,14 @@ function Manage_list_bills() {
       </TableBody>
       <TableFooter className="tableFooter">
         <TableRow>
-          <TableCell colSpan={3}><Button onClick={() => {setPage(1), navigate("/dash_board/manage_houses"), dispatch(resetOwnerHouse());}}>Previous</Button></TableCell>
+          <TableCell colSpan={3}><Button onClick={() => {setPage(1), navigate("/dash_board/manage_bills"), dispatch(resetOwnerBill());}}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!AllBills.data?.bill?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
       </TableFooter>
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total Houses</TableCell>
-          {id ? <TableCell className="text-right">{ownerHouse.data?.data?.length || 0}</TableCell>: <TableCell className="text-right">{AllBills.data?.bill?.length || searchState.data?.bill?.length || 0}</TableCell>}
+          {id ? <TableCell className="text-right">{ownerBill.data?.bill?.length || 0}</TableCell>: <TableCell className="text-right">{AllBills.data?.bill?.length || searchState.data?.bill?.length || 0}</TableCell>}
         </TableRow>
       </TableFooter>
     </Table>

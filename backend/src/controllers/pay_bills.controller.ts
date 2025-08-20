@@ -135,6 +135,7 @@ export const payBill = async (req: authrequest, res: Response) => {
         data: {
           status: "Paid",
           paidDate: new Date(),
+          isDebt: false,
         },
       });
     } else {
