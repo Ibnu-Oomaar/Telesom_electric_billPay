@@ -62,6 +62,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
+import { manageCreateBillsFn, resetManageCreateBills } from "@/redux/slice/admin/manage_create_bill.slice";
+import { Label } from "@/components/ui/label";
 
 dayjs.extend(relativeTime);
 
@@ -76,12 +78,51 @@ function Manage_list_bills() {
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchBillsSlice);
     const ownerBill = useSelector((state: RootState) => state.manageOwnerBillSlice);
+    const createBill = useSelector((state: RootState) => state.manageCreateBillsSlice);
+    const token = loginState.data.token || registerState.data.token;
+    const houses = searchState.data.bill ? searchState.data?.bill : ownerBill.data.bill ? ownerBill.data?.bill : AllBills.data?.bill || [];
 
     const [selected, setSelected] = useState("");
 
-    const token = loginState.data.token || registerState.data.token;
+    const BillForm = useFormik({
+      initialValues: {
+        dueDate: "",
+        amount: "",
+        token: token
+      },
+      onSubmit(value) {
+        const data = {
+          ...value,
+          amount: Number(value.amount)
+        }
 
-    const houses = searchState.data.bill ? searchState.data?.bill : ownerBill.data.bill ? ownerBill.data?.bill : AllBills.data?.bill || [];
+        dispatch(manageCreateBillsFn(data));
+      },
+      validationSchema: yup.object({
+        dueDate: yup.date().required("Due date is required!"),
+        amount: yup.string().matches(/^\d+$/, "Amount must be a valid digit").required("Amount is required!")
+      })
+    });
+
+    const BillFormForUser = useFormik({
+      initialValues: {
+        id: id,
+        dueDate: "",
+        amount: "",
+        token: token
+      },
+      onSubmit(value) {
+        const data = {
+          ...value,
+          amount: Number(value.amount)
+        }
+      },
+      validationSchema: yup.object({
+        id: yup.string().required("House id is required!"),
+        dueDate: yup.date().required("Due date is required!"),
+        amount: yup.string().matches(/^\d+$/, "Amount must be a valid digit").required("Amount is required!")
+      })
+    });
 
     const formik = useFormik({
       initialValues: {
@@ -127,7 +168,7 @@ function Manage_list_bills() {
         
         dispatch(resetOwnerHouse());
       }
-    }, [selected, page, id, token])
+    }, [selected, page, id])
 
     useEffect(() => {
         if(id) {
@@ -137,14 +178,24 @@ function Manage_list_bills() {
           page: page,
           token: token
         }));
+
+        if(createBill.data.isSuccess) {
+          toast.success(createBill.data.Message);
+          dispatch(resetManageCreateBills());
+          BillForm.resetForm();
+        }
+
+        if(createBill.error) {
+          toast.error(createBill.error);
+        }
       }
-    }, [id, selected, page, token])
+    }, [id, selected, page, createBill])
 
     useEffect(() => {
       if(deleteHouse.data.isSuccess) {
         toast.success(deleteHouse.data.Message);
         dispatch(manageListAllBillsFn({
-            status: selected || "Paid",
+          status: selected || "Paid",
           page: page,
           token: token
         }));
@@ -191,20 +242,37 @@ function Manage_list_bills() {
         </div>
       </form>
         <div className="side flex gap-4">
+          <Select>
+      <SelectTrigger className="border-2">
+        more...
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup className="grid gap-2 p-2">
+          <SelectLabel>More controller</SelectLabel>
           <Dialog>
-      <form>
+      <form onSubmit={BillForm.handleSubmit}>
         <DialogTrigger asChild>
           <Button className="bg-green-500 hover:bg-green-600">Create bill</Button>
         </DialogTrigger>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
-            <DialogTitle>Edit profile</DialogTitle>
+            <DialogTitle>Create bill for all houses</DialogTitle>
             <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re
-              done.
+                A new bill will be created for every house in the system. Make sure the
+                billing period and details are correct before saving.
             </DialogDescription>
           </DialogHeader>
-          
+          <div className="grid gap-4">
+            <div className="grid gap-3">
+              <Label htmlFor="name-1">Amount</Label>
+              <Input onChange={BillForm.handleChange} onBlur={BillForm.handleBlur} value={BillForm.values.amount} id="name-1" name="amount" defaultValue={`${id}`} />
+              <p className="text-red-500 font-bold">{BillForm.touched.amount && BillForm.errors.amount}</p>
+            </div>
+            <div className="grid gap-3">
+              <Label htmlFor="username-1">Due date</Label>
+              <p className="text-red-500 font-bold">{BillForm.touched.dueDate && BillForm.errors.dueDate}</p>
+            </div>
+          </div>
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
@@ -215,7 +283,7 @@ function Manage_list_bills() {
       </form>
     </Dialog>
     <Dialog>
-      <form>
+      <form onSubmit={BillFormForUser.handleSubmit}>
         <DialogTrigger asChild>
           <Button className="bg-green-500 hover:bg-green-600">Create bill for owner</Button>
         </DialogTrigger>
@@ -223,11 +291,17 @@ function Manage_list_bills() {
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>
-              Make changes to your profile here. Click save when you&apos;re
-              done.
+               You are about to create a bill for this owner&apos;s house. Confirm the billing
+                period and amount before proceeding.
             </DialogDescription>
           </DialogHeader>
-         
+         <div className="grid gap-4">
+            <div className="grid gap-3">
+              <Label htmlFor="name-1">House id</Label>
+              <Input onBlur={BillFormForUser.handleBlur} value={BillFormForUser.values.id} id="name-1" name="id" readOnly defaultValue={`${id}`} />
+              <p className="text-red-500 font-bold">{BillFormForUser.touched.id && BillFormForUser.errors.id}</p>
+            </div>
+          </div>
           <DialogFooter>
             <DialogClose asChild>
               <Button variant="outline">Cancel</Button>
@@ -237,6 +311,9 @@ function Manage_list_bills() {
         </DialogContent>
       </form>
     </Dialog>
+        </SelectGroup>
+      </SelectContent>
+    </Select>
         <Select onValueChange={(value) => setSelected(value)}>
       <SelectTrigger className="w-[180px] border-2">
         <SelectValue placeholder="Select a status" />

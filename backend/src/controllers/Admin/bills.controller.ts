@@ -15,11 +15,9 @@ export const createBill = async (req: authrequest, res: Response) => {
                 status: "Active"
             }
         });
-        
-        const bill: ICreate_bill_payload_push[] = [];
 
         for(let house of houses) {
-            const billHouse = await prisma.bill.create({
+            await prisma.bill.create({
                 data: {
                     houseId: house.id,
                     amount: data.amount,
@@ -28,8 +26,6 @@ export const createBill = async (req: authrequest, res: Response) => {
                     status: "Unpaid"
                 }
             }); 
-            
-            bill.push(billHouse);
         }
 
         const overdueBills = await prisma.bill.findMany({
@@ -58,7 +54,6 @@ export const createBill = async (req: authrequest, res: Response) => {
         res.json({
             isSuccess: true, 
             Message: `Created bills for ${houses.length} houses. and Marked ${overdueBills.length} bills as debts.`,
-            data: bill
         });
 
     } catch (error) {

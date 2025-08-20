@@ -4,6 +4,17 @@ export interface IManageList_bill_body {
     page: number;
 }
 
+export interface ICreate_bill_response {
+    isSuccess: boolean;
+    Message:   string;
+}
+
+export interface ICreate_bill_Body {
+    amount: number;
+    dueDate: string;
+    token: string;
+}
+
 export interface IManageList_owner_bill_body {
     page: number;
     id: string;
