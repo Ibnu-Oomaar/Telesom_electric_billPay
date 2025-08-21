@@ -23,14 +23,21 @@ function Dashboard_user_detail() {
   const token = loginState.data.token || registerState.data.token;
 
   useEffect(() => {
+  if (loginState.data?.user?.role !== "ADMIN" || registerState.data?.user?.role !== "ADMIN") {
     dispatch(get_my_credit_balanceFn(token));
     dispatch(get_my_zaad_balanceFn(token));
     dispatch(get_my_edahan_balanceFn(token));
     dispatch(get_all_my_bills_fn(token));
-  }, [])
+  }
+}, [token, loginState.data?.user?.role, registerState.data?.user?.role]);
+
 
   return (
-    <div className="dashboard_user_detail bg-white dark:bg-gray-900">
+    <div>
+      {loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? <div className="admin_dashboard bg-white dark:bg-gray-900">
+
+      </div>: 
+      <div className="dashboard_user_detail bg-white dark:bg-gray-900">
         <div className="three_balance">
           <div className="three bg-gray-100 dark:bg-black">
             <BsCreditCard2Front className="text-[2rem]" />
@@ -60,6 +67,7 @@ function Dashboard_user_detail() {
 
         <Component />
 
+    </div>}
     </div>
   )
 }

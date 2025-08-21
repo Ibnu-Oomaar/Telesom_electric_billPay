@@ -14,7 +14,7 @@ export interface Bill {
     dueDate:   string;    
     paidDate:  string;         
     createdAt: string;
-    payment:   Payment;
+    payment:   Payment[];
 }
 
 export interface Payment {

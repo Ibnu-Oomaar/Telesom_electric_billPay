@@ -9,8 +9,7 @@ export const payBill = async (req: authrequest, res: Response) => {
   try {
     const data: IPay_bill_payload = req.body;
 
-    const parsedAmount = parseFloat(data.amount);
-    if (isNaN(parsedAmount) || parsedAmount <= 0) {
+    if (isNaN(data.amount) || data.amount <= 0) {
         res.status(400).json({
             isSuccess: false,
             Message: "amount must be a positive number",
@@ -20,8 +19,12 @@ export const payBill = async (req: authrequest, res: Response) => {
     }
 
     const user = await prisma.users.findUnique({
-      where: { id: req.user_id },
-      include: { balance: true },
+      where: { 
+          phone_number: data.phone_number 
+      },
+      include: { 
+          balance: true 
+      },
     });
 
     if (!user) {
@@ -58,17 +61,17 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     const totalPaid = bill.payments.reduce((sum, p) => sum + p.amount, 0);
 
-    if (totalPaid + parsedAmount > bill.amount) {
+    if (totalPaid + data.amount > bill.amount) {
         res.status(400).json({
             isSuccess: false,
-            Message: `Payment exceeds bill amount. Remaining to pay: ${bill.amount - totalPaid}`,
+            Message: `Payment exceeds bill amount. Remaining to pay: $${bill.amount - totalPaid}`,
         });
 
         return;
     }
 
     if (data.method === "Credit card") {
-      if (!user.balance || user.balance.credit_balance < parsedAmount) {
+      if (!user.balance || user.balance.credit_balance < data.amount) {
             res.status(400).json({
                 isSuccess: false,
                 Message: "Insufficient credit card balance",
@@ -77,7 +80,7 @@ export const payBill = async (req: authrequest, res: Response) => {
             return;
       }
     } else if (data.method === "Zaad") {
-      if (!user.balance || user.balance.zaad_balance < parsedAmount) {
+      if (!user.balance || user.balance.zaad_balance < data.amount) {
             res.status(400).json({
                 isSuccess: false,
                 Message: "Insufficient Zaad balance",
@@ -86,7 +89,7 @@ export const payBill = async (req: authrequest, res: Response) => {
             return;
       }
     } else if (data.method === "Edahab") {
-      if (!user.balance || user.balance.edahab_balance < parsedAmount) {
+      if (!user.balance || user.balance.edahab_balance < data.amount) {
             res.status(400).json({
                 isSuccess: false,
                 Message: "Insufficient Edahab balance",
@@ -100,7 +103,7 @@ export const payBill = async (req: authrequest, res: Response) => {
       data: {
         billId: +data.billId,
         userId: user.id,
-        amount: parsedAmount,
+        amount: data.amount,
         method: data.method,
         reference: data.reference,
       },
@@ -110,26 +113,26 @@ export const payBill = async (req: authrequest, res: Response) => {
       await prisma.balance.update({
         where: { user_id: user.id },
         data: {
-          credit_balance: { decrement: parsedAmount },
+          credit_balance: { decrement: data.amount },
         },
       });
     } else if (data.method === "Zaad") {
       await prisma.balance.update({
         where: { user_id: user.id },
         data: {
-          zaad_balance: { decrement: parsedAmount },
+          zaad_balance: { decrement: data.amount },
         },
       });
     } else if (data.method === "Edahab") {
       await prisma.balance.update({
         where: { user_id: user.id },
         data: {
-          edahab_balance: { decrement: parsedAmount },
+          edahab_balance: { decrement: data.amount },
         },
       });
     }
 
-    if (totalPaid + parsedAmount === bill.amount) {
+    if (totalPaid + data.amount === bill.amount) {
       await prisma.bill.update({
         where: { id: +data.billId },
         data: {
@@ -190,10 +193,21 @@ export const listMyAllBills = async (req: authrequest, res: Response) => {
     bills.push(...houseBills);
     }
 
+    const billsFormatted = bills.map(b => ({
+      ...b,
+      id: b.id.toString(),
+      houseId: b.houseId.toString(),
+      amount: b.amount.toString(),
+      payments: b.payments.map((p: any) => ({
+        ...p,
+        amount: p.amount.toString()
+      }))
+    }));
+
     res.status(200).json({
       isSuccess: true,
       Message: "Bills list successfully",
-      bill: bills
+      bill: billsFormatted
     });
     
   } catch (error) {

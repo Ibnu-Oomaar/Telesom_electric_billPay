@@ -33,7 +33,13 @@ export const transfer_by_zaadFn = createAsyncThunk("transfer_by_zaad", async(dat
 export const transfer_by_zaad_slice = createSlice({
     name: "transfer_by_zaad",
     initialState,
-    reducers: {},
+    reducers: {
+        resetTransferByZaad(builder) {
+            builder.loading = false;
+            builder.data = {} as ITransfer_money_response;
+            builder.error = "";
+        }
+    },
     extraReducers(builder) {
         builder.addCase(transfer_by_zaadFn.pending, (state) => {
             state.loading = true;
@@ -52,3 +58,5 @@ export const transfer_by_zaad_slice = createSlice({
         });
     }
 });
+
+export const { resetTransferByZaad } = transfer_by_zaad_slice.actions;

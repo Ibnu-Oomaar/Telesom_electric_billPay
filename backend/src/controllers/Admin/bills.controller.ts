@@ -10,6 +10,15 @@ export const createBill = async (req: authrequest, res: Response) => {
 
         const data: ICreate_bill_payload = req.body;
 
+        if(!data.amount && data.dueDate) {
+            res.status(404).json({
+                isSuccess: false,
+                Messaeg: "All fild are required"
+            });
+
+            return;
+        }
+
         const houses = await prisma.house.findMany({
             where: {
                 status: "Active"
@@ -21,7 +30,7 @@ export const createBill = async (req: authrequest, res: Response) => {
                 data: {
                     houseId: house.id,
                     amount: data.amount,
-                    dueDate: data.dueDate,
+                    dueDate: new Date(data.dueDate),
                     period: new Date(),
                     status: "Unpaid"
                 }
@@ -198,7 +207,7 @@ export const createBillCash = async (req: authrequest, res: Response) => {
             }
         }); 
 
-        const payment = await prisma.payment.create({
+        await prisma.payment.create({
             data: {
                 billId: bill.id,
                 amount: data.amount,
@@ -238,10 +247,17 @@ export const getAllBills = async (req: authrequest, res: Response) => {
             take: +size
         });
 
+        const billsFormatted = bills.map(b => ({
+            ...b,
+            id: b.id.toString(),
+            houseId: b.houseId.toString(),
+            amount: b.amount.toString(),
+        }));
+
         res.json({
             isSuccess: true,
             Message: "Successfully list all bills",
-            data: bills
+            bill: billsFormatted
         });
 
     } catch (error) {
@@ -272,10 +288,17 @@ export const getOwnerBill = async (req: authrequest, res: Response) => {
             take: +size
         });
 
+        const billsFormatted = ownerBill.map(b => ({
+            ...b,
+            id: b.id.toString(),
+            houseId: b.houseId.toString(),
+            amount: b.amount.toString(),
+        }));
+
         res.json({ 
             isSuccess: true,
-            Message: "Successfuly list all houses",
-            data: ownerBill,
+            Message: "Successfuly list owner bill",
+            bill: billsFormatted,
             page,
             size
         });
@@ -292,18 +315,25 @@ export const getOwnerBill = async (req: authrequest, res: Response) => {
 export const searchBill = async (req: authrequest, res: Response) => {
     try {
 
-        const { id } = req.params;
+        const { id } = req.body;
 
         const bill = await prisma.bill.findMany({ 
             where: {
-                id: BigInt(id)
+                id: BigInt(id),
             }
         });
+
+        const billsFormatted = bill.map(b => ({
+            ...b,
+            id: b.id.toString(),
+            houseId: b.houseId.toString(),
+            amount: b.amount.toString(),
+        }));
     
         res.json({ 
             isSuccess: true,
-            Message: "Successfully list house search",
-            data: bill,
+            Message: "Successfully list bill search",
+            bill: billsFormatted,
         });
 
     } catch (error) {

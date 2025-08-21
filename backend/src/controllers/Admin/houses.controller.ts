@@ -147,6 +147,8 @@ export const searchHouse = async (req: authrequest, res: Response) => {
             }
         });
 
+        const uniqueHouses = houses.filter((v, i, a) => a.findIndex(h => h.meterNumber === v.meterNumber) === i);
+
         const rest = houses.map(({ownerId, ...rest}) => rest);
     
         res.json({ 

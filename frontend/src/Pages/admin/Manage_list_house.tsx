@@ -1,4 +1,4 @@
-import "@/Styles/Pages/admin/manage_user&house.scss"
+import "@/Styles/Pages/admin/manage_user&house&bills.scss";
 import { Button } from "@/components/ui/button";
 import {
   Table,

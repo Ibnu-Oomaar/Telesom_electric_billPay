@@ -99,7 +99,9 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
                 user_id: user.id
             },
             data: {
-                zaad_balance: user_balance?.zaad_balance! + +data.amount
+                zaad_balance: {
+                    decrement: +data.amount
+                }
             }
         });
 
@@ -184,7 +186,9 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
                 user_id: req.user_id
             },
             data: {
-                edahab_balance: my_balance?.edahab_balance! - +data.amount
+                edahab_balance: {
+                    decrement: +data.amount
+                }
             }
         });
 

@@ -15,7 +15,6 @@ function Pay_bill_by_zaad() {
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillByZaad = useSelector((state: RootState) => state.pay_bill_by_zaad_slice);
-  const amount = "50";
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num);
@@ -31,9 +30,9 @@ function Pay_bill_by_zaad() {
   const formik = useFormik({
     initialValues: {
       phone_number: "",
-      amount: amount,
+      amount: 30,
       secret_key: "",
-      billId: "",
+      billId: 8,
       method: "Zaad",
       token: loginState.data.token || registerState.data.token
     },

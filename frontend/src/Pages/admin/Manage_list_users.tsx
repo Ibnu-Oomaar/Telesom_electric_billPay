@@ -1,4 +1,4 @@
-import "@/Styles/Pages/admin/manage_user&house.scss"
+import "@/Styles/Pages/admin/manage_user&house&bills.scss";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -201,7 +201,7 @@ function Manage_list_users() {
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total Users</TableCell>
-          <TableCell className="text-right">{allUsers.data?.data?.length || 0}</TableCell>
+          {searchState.data?.data ? <TableCell className="text-right">{searchState.data?.data?.length || 0}</TableCell>: <TableCell className="text-right">{allUsers.data?.data?.length || 0}</TableCell>}
         </TableRow>
       </TableFooter>
     </Table>

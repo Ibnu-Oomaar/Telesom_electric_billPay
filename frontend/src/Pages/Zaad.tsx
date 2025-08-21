@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useFormik } from "formik"
 import { useDispatch, useSelector } from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store"
-import { transfer_by_zaadFn } from "@/redux/slice/transfer_by_zaad.slice"
+import { resetTransferByZaad, transfer_by_zaadFn } from "@/redux/slice/transfer_by_zaad.slice"
 import { toast } from "sonner"
 import * as yup from "yup"
 import Spinner from "@/components/Spinner"
@@ -55,6 +55,7 @@ function Zaad() {
     if(zaadState.data.isSuccess) {
       toast.success(zaadState.data.Message);
       formik.resetForm();
+      dispatch(resetTransferByZaad());
       dispatch(resetListUserByPhoneNumber());
     }
     if(zaadState.error) {

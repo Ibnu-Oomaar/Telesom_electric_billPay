@@ -25,5 +25,4 @@ app.use("/api/manage", adminRouter);
 app.use("/api/code", code);
 app.use("/api/bill", pay);
 
-
-app.listen(port, () => console.log(`Server is listening on port ${port} 💀`))
+app.listen(port, () => console.log(`Server is listening on port ${port}`))

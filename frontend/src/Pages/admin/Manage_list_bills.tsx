@@ -1,4 +1,4 @@
-import "@/Styles/Pages/admin/manage_user&house.scss"
+import "@/Styles/Pages/admin/manage_user&house&bills.scss";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -95,7 +95,7 @@ function Manage_list_bills() {
           ...value,
           amount: Number(value.amount)
         }
-
+        console.log("Form Data:", data);
         dispatch(manageCreateBillsFn(data));
       },
       validationSchema: yup.object({
@@ -116,6 +116,7 @@ function Manage_list_bills() {
           ...value,
           amount: Number(value.amount)
         }
+        console.log("Form Data:", data);
       },
       validationSchema: yup.object({
         id: yup.string().required("House id is required!"),
@@ -130,15 +131,11 @@ function Manage_list_bills() {
         token: token
       },
       onSubmit(value) {
-        const parsed = parseInt(value.id);
-        if (isNaN(parsed)) {
-            toast.error("Bill id must be a number");
-            return;
-        }
         const data = {
           ...value,
-          id: BigInt(parsed)
         }
+        console.log("Searching bill id:", value.id);
+
         dispatch(manageSearchBillsFn(data));
       },
       validationSchema: yup.object({
@@ -178,8 +175,11 @@ function Manage_list_bills() {
           page: page,
           token: token
         }));
+      }
+    }, [id, selected, page])
 
-        if(createBill.data.isSuccess) {
+    useEffect(() => {
+      if(createBill.data.isSuccess) {
           toast.success(createBill.data.Message);
           dispatch(resetManageCreateBills());
           BillForm.resetForm();
@@ -188,8 +188,7 @@ function Manage_list_bills() {
         if(createBill.error) {
           toast.error(createBill.error);
         }
-      }
-    }, [id, selected, page, createBill])
+    }, [createBill])
 
     useEffect(() => {
       if(deleteHouse.data.isSuccess) {
@@ -270,6 +269,7 @@ function Manage_list_bills() {
             </div>
             <div className="grid gap-3">
               <Label htmlFor="username-1">Due date</Label>
+              <input onChange={BillForm.handleChange} onBlur={BillForm.handleBlur} value={BillForm.values.dueDate} name="dueDate" className="w-full h-12 rounded-lg p-2 bg-transparent border-2 border-gray-400" type="date" />
               <p className="text-red-500 font-bold">{BillForm.touched.dueDate && BillForm.errors.dueDate}</p>
             </div>
           </div>
@@ -296,6 +296,16 @@ function Manage_list_bills() {
             </DialogDescription>
           </DialogHeader>
          <div className="grid gap-4">
+            <div className="grid gap-3">
+              <Label htmlFor="name-1">Amount</Label>
+              <Input onChange={BillForm.handleChange} onBlur={BillForm.handleBlur} value={BillForm.values.amount} id="name-1" name="amount" defaultValue={`${id}`} />
+              <p className="text-red-500 font-bold">{BillForm.touched.amount && BillForm.errors.amount}</p>
+            </div>
+            <div className="grid gap-3">
+              <Label htmlFor="username-1">Due date</Label>
+              <input onChange={BillForm.handleChange} onBlur={BillForm.handleBlur} value={BillForm.values.dueDate} name="dueDate" className="w-full h-12 rounded-lg p-2 bg-transparent border-2 border-gray-400" type="date" />
+              <p className="text-red-500 font-bold">{BillForm.touched.dueDate && BillForm.errors.dueDate}</p>
+            </div>
             <div className="grid gap-3">
               <Label htmlFor="name-1">House id</Label>
               <Input onBlur={BillFormForUser.handleBlur} value={BillFormForUser.values.id} id="name-1" name="id" readOnly defaultValue={`${id}`} />
@@ -343,7 +353,7 @@ function Manage_list_bills() {
         {houses.map((u) => (
           <TableRow key={u.id}>
             <TableCell className="font-medium">{u.id}</TableCell>
-            <TableCell>{u.status}</TableCell>
+            <TableCell>{u.status === "Paid" ? <div className="w-[60px] h-[30px] text-black flex justify-center items-center rounded-full bg-gray-100">Paid</div>: u.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: u.status === "PartiallyPaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
             <TableCell>{dayjs(u.createdAt).format("MMM")}</TableCell>
             <TableCell className="text-right">
               <Popover>
@@ -352,14 +362,14 @@ function Manage_list_bills() {
                     <div className="grid gap-2">
                       <AlertDialog>
                       <AlertDialogTrigger className="px-4 py-1 flex justify-start items-center duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                        Delete house:
+                        Delete bill:
                         <MdDelete className="text-[1.2rem] text-red-500 cursor-pointer ml-20" />
                         </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Delete House</AlertDialogTitle>
+                              <AlertDialogTitle>Delete Bill</AlertDialogTitle>
                               <AlertDialogDescription>
-                                Are you absolutely sure to delete this house
+                                Are you absolutely sure to delete this bill
                               </AlertDialogDescription>
                             </AlertDialogHeader>
                             <AlertDialogFooter>
@@ -380,7 +390,7 @@ function Manage_list_bills() {
                         </AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader>
-                              <AlertDialogTitle>Update House Details</AlertDialogTitle>
+                              <AlertDialogTitle>Update Bill Details</AlertDialogTitle>
                               <AlertDialogDescription>
                                 
                               </AlertDialogDescription>

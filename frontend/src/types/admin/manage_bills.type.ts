@@ -23,26 +23,24 @@ export interface IManageList_owner_bill_body {
 }
 
 export interface IManageSearchBill {
-    id: BigInt;
+    id: string;
     token: string;
 }
 
 export interface IManageList_bill_response {
     isSuccess: boolean;
     Message:   string;
-    bill:      Bill[];
-    page:      string;
-    size:      string;
+    bill:      Datum[];
 }
 
-export interface Bill {
+export interface Datum {
     id:        string;
-    houseId:   string;      
-    period:    string;     
+    houseId:   string;
+    period:    Date;
     amount:    string;
-    status:    string;     
-    isDebt:    string; 
-    dueDate:   string;    
-    paidDate:  string;         
-    createdAt: string;
+    status:    string;
+    isDebt:    boolean;
+    dueDate:   Date | Date;
+    paidDate:  Date | null;
+    createdAt: Date;
 }

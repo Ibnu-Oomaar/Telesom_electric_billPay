@@ -26,7 +26,8 @@ function MyBills() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const token = loginState.data.token || registerState.data.token;
 
-  const totalPaid = get_all_my_bill_state.data?.bill?.flatMap(bill => bill.payment)?.reduce((sum, p) => sum + p.amount, 0) || 0;
+  const totalPaid = get_all_my_bill_state.data?.bill?.flatMap(bill => bill.payment || [])?.reduce((sum, p) => sum + Number(p.amount || 0), 0) || 0;
+
 
 
   useEffect(() => {
@@ -42,7 +43,7 @@ function MyBills() {
             <TableRow>
               <TableHead className="w-[150px]">Invoice</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead>Method</TableHead>
+              <TableHead>Paid date</TableHead>
               <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
@@ -51,14 +52,14 @@ function MyBills() {
             <TableRow>
               <TableCell>{bill.id}</TableCell>
               <TableCell>{bill.status === "Paid" ? <div className="w-[60px] h-[30px] text-black flex justify-center items-center rounded-full bg-gray-100">Paid</div>: bill.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: bill.status === "PartiallyPaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
-              <TableCell>{bill.payment.method}</TableCell>
-              <TableCell className="text-right">${bill.payment.amount}</TableCell>
+              <TableCell>{dayjs(bill.paidDate).format("MMMM") || "..."}</TableCell>
+              <TableCell className="text-right">${bill.amount}</TableCell>
             </TableRow>
           </TableBody>
         ))}
         <TableFooter>
         <TableRow>
-          <TableCell colSpan={3}>Total</TableCell>
+          <TableCell colSpan={3}>Total paid</TableCell>
           <TableCell className="text-right">${totalPaid}</TableCell>
         </TableRow>
       </TableFooter>
