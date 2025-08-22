@@ -28,6 +28,7 @@ import Manage_add_new_house from "./Pages/admin/Manage_add_new_house";
 import Manage_list_users from "./Pages/admin/Manage_list_users";
 import Manage_list_houses from "./Pages/admin/Manage_list_house";
 import Manage_list_bills from "./Pages/admin/Manage_list_bills";
+import Manage_add_new_bill from "./Pages/admin/Manage_add_bill";
 
 const router = createBrowserRouter([
     {
@@ -91,6 +92,14 @@ const router = createBrowserRouter([
             {
                 path: "manage_bills/:id",
                 element: <Manage_list_bills />,
+            },
+            {
+                path: "add_new_bill",
+                element: <Manage_add_new_bill />
+            },
+            {
+                path: "add_new_bill/:id",
+                element: <Manage_add_new_bill />
             },
             {
                 path: "pay_bill",

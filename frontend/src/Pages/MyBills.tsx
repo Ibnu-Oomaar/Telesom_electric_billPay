@@ -27,8 +27,7 @@ function MyBills() {
   const token = loginState.data.token || registerState.data.token;
 
   const totalPaid = get_all_my_bill_state.data?.bill?.flatMap(bill => bill.payment || [])?.reduce((sum, p) => sum + Number(p.amount || 0), 0) || 0;
-
-
+  const myBills = [...(get_all_my_bill_state.data?.bill || [])]
 
   useEffect(() => {
     dispatch(get_all_my_bills_fn(token));
@@ -47,11 +46,11 @@ function MyBills() {
               <TableHead className="text-right">Amount</TableHead>
             </TableRow>
           </TableHeader>
-        {get_all_my_bill_state.data?.bill?.reverse().map((bill) => (
+        {myBills.reverse().map((bill) => (
           <TableBody key={bill.id}>
             <TableRow>
               <TableCell>{bill.id}</TableCell>
-              <TableCell>{bill.status === "Paid" ? <div className="w-[60px] h-[30px] text-black flex justify-center items-center rounded-full bg-gray-100">Paid</div>: bill.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: bill.status === "PartiallyPaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
+              <TableCell>{bill.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: bill.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: bill.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
               <TableCell>{dayjs(bill.paidDate).format("MMMM") || "..."}</TableCell>
               <TableCell className="text-right">${bill.amount}</TableCell>
             </TableRow>

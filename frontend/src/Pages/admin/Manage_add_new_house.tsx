@@ -67,7 +67,7 @@ function Manage_add_new_house() {
 
   return (
     <div className="manage bg-white dark:bg-gray-900 p-6 rounded-xl shadow-md">
-      <div className="houseImg mb-4">
+      <div className="Img mb-4">
       <img src="/house.jpg" alt="house" className="rounded-xl shadow" />
 
       <form onSubmit={formik.handleSubmit} className="absoluteForm shadow-lg bg-white dark:bg-gray-900">

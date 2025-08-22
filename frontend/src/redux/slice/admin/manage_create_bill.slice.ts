@@ -14,7 +14,7 @@ const initialState = {
 export const manageCreateBillsFn = createAsyncThunk("manage add bill", async(data: ICreate_bill_Body, { rejectWithValue }) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/manage/addHouse`, data, {
+        const res = await axiosInstance.post(`${BASE_API_URL}/manage/createBills`, data, {
             headers: {
                 Authorization: `Bearer  ${data.token}`
             }

@@ -10,10 +10,10 @@ export const createBill = async (req: authrequest, res: Response) => {
 
         const data: ICreate_bill_payload = req.body;
 
-        if(!data.amount && data.dueDate) {
+        if(!data.amount && !data.dueDate) {
             res.status(404).json({
                 isSuccess: false,
-                Messaeg: "All fild are required"
+                Messaeg: "All field are required"
             });
 
             return;
@@ -99,7 +99,7 @@ export const createBillForOwner = async (req: authrequest, res: Response) => {
             data: {
                 houseId: data.houseId,
                 amount: data.amount,
-                dueDate: data.dueDate,
+                dueDate: new Date(data.dueDate),
                 period: new Date(),
                 status: "Unpaid"
             }

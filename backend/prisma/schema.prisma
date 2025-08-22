@@ -96,7 +96,7 @@ model House {
 
 model Bill {
   id             BigInt    @id @default(autoincrement())
-  house          House     @relation(fields: [houseId], references: [id])
+  house          House     @relation(fields: [houseId], references: [id], onDelete: Cascade)
   houseId        String
   period         DateTime
   amount         Float
@@ -110,7 +110,7 @@ model Bill {
 
 model Payment {
   id            String    @id @default(uuid())
-  bill          Bill      @relation(fields: [billId], references: [id])
+  bill          Bill      @relation(fields: [billId], references: [id], onDelete: Cascade)
   billId        BigInt
   user          Users     @relation(fields: [userId], references: [id])
   userId        String

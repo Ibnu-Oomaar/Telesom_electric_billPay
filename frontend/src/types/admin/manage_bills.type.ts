@@ -15,6 +15,13 @@ export interface ICreate_bill_Body {
     token: string;
 }
 
+export interface ICreate_bill_for_owner_Body {
+    houseId: string;
+    amount: number;
+    dueDate: string;
+    token: string;
+}
+
 export interface IManageList_owner_bill_body {
     page: number;
     id: string;

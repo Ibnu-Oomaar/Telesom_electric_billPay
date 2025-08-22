@@ -30,9 +30,9 @@ function Pay_bill_by_zaad() {
   const formik = useFormik({
     initialValues: {
       phone_number: "",
-      amount: 30,
+      amount: 33,
       secret_key: "",
-      billId: 8,
+      billId: 16,
       method: "Zaad",
       token: loginState.data.token || registerState.data.token
     },

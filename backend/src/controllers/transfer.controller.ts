@@ -94,13 +94,22 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
             }
         });
 
+        if(!user_balance) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "This user have no balance"
+            });
+
+            return;
+        }
+
         await prisma.balance.update({
             where: {
                 user_id: user.id
             },
             data: {
                 zaad_balance: {
-                    decrement: +data.amount
+                    increment: +data.amount
                 }
             }
         });
@@ -110,7 +119,9 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
                 user_id: req.user_id
             },
             data: {
-                zaad_balance: my_balance?.zaad_balance! - +data.amount
+                zaad_balance: {
+                    decrement: +data.amount
+                }
             }
         });
 
@@ -172,12 +183,23 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
             }
         });
 
+         if(!user_balance) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "This user have no balance"
+            });
+
+            return;
+        }
+
         await prisma.balance.update({
             where: {
                 user_id: user.id
             },
             data: {
-                edahab_balance: user_balance?.edahab_balance! + +data.amount
+                edahab_balance: {
+                    increment: +data.amount
+                }
             }
         });
 
