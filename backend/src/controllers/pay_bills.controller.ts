@@ -37,8 +37,12 @@ export const payBill = async (req: authrequest, res: Response) => {
     }
 
     const bill = await prisma.bill.findUnique({
-      where: { id: +data.billId },
-      include: { payments: true },
+      where: { 
+          id: +data.billId 
+      },
+      include: { 
+        payments: true 
+      },
     });
 
     if (!bill) {
