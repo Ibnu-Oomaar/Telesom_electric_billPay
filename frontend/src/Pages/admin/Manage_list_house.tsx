@@ -149,8 +149,8 @@ function Manage_list_houses() {
 
       if(searchState.error) {
         toast.success(searchState.error);
-        dispatch(resetManageSearchHouse());
       }
+      
     }, [searchState])
 
     useEffect(() => {
@@ -265,16 +265,16 @@ function Manage_list_houses() {
           </TableRow>
         ))}
       </TableBody>
-      <TableFooter className="tableFooter">
+      {searchState.data.isSuccess ? null : <TableFooter className="tableFooter">
         <TableRow>
           <TableCell colSpan={3}><Button onClick={() => {setPage(1), navigate("/dash_board/manage_houses"), dispatch(resetOwnerHouse());}}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!AllHouses.data?.data?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
-      </TableFooter>
+      </TableFooter>}
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total Houses</TableCell>
-          {id ? <TableCell className="text-right">{ownerHouse.data?.data?.length || 0}</TableCell>: <TableCell className="text-right">{AllHouses.data?.data?.length || searchState.data?.data?.length || 0}</TableCell>}
+          {id ? <TableCell className="text-right">{ownerHouse.data?.data?.length || 0}</TableCell>: searchState.data?.data?.length ? <TableCell className="text-right">{searchState.data?.data?.length || 0}</TableCell>: <TableCell className="text-right">{AllHouses.data?.data?.length || 0}</TableCell>}
         </TableRow>
       </TableFooter>
     </Table>

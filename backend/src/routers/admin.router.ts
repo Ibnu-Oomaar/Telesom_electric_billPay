@@ -27,7 +27,7 @@ adminRouter.post("/payCash", authentication, autherize([ROLE.ADMIN]), createBill
 adminRouter.post("/listAllBills", authentication, autherize([ROLE.ADMIN]), getAllBills);
 adminRouter.post("/ownerBill", authentication, autherize([ROLE.ADMIN]), getOwnerBill);
 adminRouter.post("/searchBill", authentication, autherize([ROLE.ADMIN]), searchBill);
-adminRouter.put("/updateBills/:id", authentication, autherize([ROLE.ADMIN]), updateBill);
-adminRouter.delete("/deleteBills/:id", authentication, autherize([ROLE.ADMIN]), deleteBill);
+adminRouter.put("/updateBill/:id", authentication, autherize([ROLE.ADMIN]), updateBill);
+adminRouter.delete("/deleteBill/:id", authentication, autherize([ROLE.ADMIN]), deleteBill);
 
 export default adminRouter;

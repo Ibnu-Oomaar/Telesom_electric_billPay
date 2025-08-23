@@ -43,7 +43,6 @@ import { toast } from "sonner";
 import { Input } from "@/components/ui/input";
 import { useFormik } from "formik";
 import * as yup from "yup"
-import { manageDeleteHouseFn, resetManageDeleteHouse } from "@/redux/slice/admin/manage_delete_house.slice";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime"
 import { useNavigate, useParams } from "react-router-dom";
@@ -51,7 +50,7 @@ import { FiEdit } from "react-icons/fi";
 import { manageListAllBillsFn } from "@/redux/slice/admin/manage_list_bills.slice";
 import { manageSearchBillsFn, resetManageSearchBill } from "@/redux/slice/admin/manage_search_bill.slice";
 import { manageOwnerBillFn, resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
-import { resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
+import { manageDeleteBillFn, resetManageDeleteBill } from "@/redux/slice/admin/manage_delete_bill.slice";
 
 dayjs.extend(relativeTime);
 
@@ -60,14 +59,14 @@ function Manage_list_bills() {
     const { id } = useParams<{id: string}>();
     const navigate = useNavigate();
     const AllBills = useSelector((state: RootState) => state.manageListAllBillsSlice);
-    const deleteHouse = useSelector((state: RootState) => state.manageDeleteHouseSlice);
+    const deleteBill = useSelector((state: RootState) => state.manageDeleteBillSlice);
     const dispatch = useDispatch<AppDispatch>();
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchBillsSlice);
     const ownerBill = useSelector((state: RootState) => state.manageOwnerBillSlice);
     const token = loginState.data.token || registerState.data.token;
-    const houses = searchState.data.bill ? searchState.data?.bill : ownerBill.data.bill ? ownerBill.data?.bill : AllBills.data?.bill || [];
+    const Bills = searchState.data.bill ? searchState.data?.bill : ownerBill.data.bill ? ownerBill.data?.bill : AllBills.data?.bill || [];
 
     const [selected, setSelected] = useState("");
 
@@ -109,7 +108,7 @@ function Manage_list_bills() {
           token: token
         }));
         
-        dispatch(resetOwnerHouse());
+        dispatch(resetOwnerBill());
       }
     }, [selected, page, id])
 
@@ -125,21 +124,21 @@ function Manage_list_bills() {
     }, [id, selected, page])
 
     useEffect(() => {
-      if(deleteHouse.data.isSuccess) {
-        toast.success(deleteHouse.data.Message);
+      if(deleteBill.data.isSuccess) {
+        toast.success(deleteBill.data.Message);
         dispatch(manageListAllBillsFn({
           status: selected || "Paid",
           page: page,
           token: token
         }));
 
-        dispatch(resetManageDeleteHouse());
+        dispatch(resetManageDeleteBill());
       }
 
-      if(deleteHouse.error) {
-        toast.error(deleteHouse.error)
+      if(deleteBill.error) {
+        toast.error(deleteBill.error)
       }
-    }, [deleteHouse])
+    }, [deleteBill])
 
     useEffect(() => {
       if(searchState.data.isSuccess) {
@@ -163,7 +162,6 @@ function Manage_list_bills() {
         }));
       }
     }, [formik.values.id])
-    
 
   return (
     <div className="manage bg-white dark:bg-gray-900">
@@ -203,7 +201,7 @@ function Manage_list_bills() {
         </div>
       </div>
       <Table>
-      <TableCaption>A list of your recent houses.</TableCaption>
+      <TableCaption>A list of your recent Bills.</TableCaption>
       <TableHeader>
         <TableRow>
           <TableHead>Bill id</TableHead>
@@ -213,7 +211,7 @@ function Manage_list_bills() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {houses.map((u) => (
+        {Bills.map((u) => (
           <TableRow key={u.id}>
             <TableCell className="font-medium">{u.id}</TableCell>
             <TableCell>{u.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: u.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: u.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
@@ -237,7 +235,7 @@ function Manage_list_bills() {
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                               <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction onClick={() => dispatch(manageDeleteHouseFn({
+                              <AlertDialogAction onClick={() => dispatch(manageDeleteBillFn({
                                 id: u.id,
                                 token: token
                               }))} className="bg-red-500 hover:bg-red-600 text-white">
@@ -273,16 +271,16 @@ function Manage_list_bills() {
           </TableRow>
         ))}
       </TableBody>
-      <TableFooter className="tableFooter">
+      {searchState.data.isSuccess ? null: <TableFooter className="tableFooter">
         <TableRow>
           <TableCell colSpan={3}><Button onClick={() => {setPage(1), navigate("/dash_board/manage_bills"), dispatch(resetOwnerBill());}}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!AllBills.data?.bill?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
-      </TableFooter>
+      </TableFooter>}
       <TableFooter>
         <TableRow>
-          <TableCell colSpan={3}>Total Houses</TableCell>
-          {id ? <TableCell className="text-right">{ownerBill.data?.bill?.length || 0}</TableCell>: <TableCell className="text-right">{AllBills.data?.bill?.length || searchState.data?.bill?.length || 0}</TableCell>}
+          <TableCell colSpan={3}>Total Bills</TableCell>
+          {id ? <TableCell className="text-right">{ownerBill.data?.bill?.length || 0}</TableCell>: searchState.data?.bill?.length ? <TableCell className="text-right">{searchState.data?.bill?.length || 0}</TableCell>: <TableCell className="text-right">{AllBills.data?.bill?.length || 0}</TableCell>}
         </TableRow>
       </TableFooter>
     </Table>

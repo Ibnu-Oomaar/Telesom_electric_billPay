@@ -39,6 +39,16 @@ export interface IManageDeleteHouseBody {
     token: string;
 }
 
+export interface IManageDeleteBillResponse {
+    isSuccess: boolean;
+    Message: string;
+}
+
+export interface IManageDeleteBillBody {
+    id: string;
+    token: string;
+}
+
 export interface IManageUpdateHouseResponse {
     isSuccess: boolean;
     Message: string;

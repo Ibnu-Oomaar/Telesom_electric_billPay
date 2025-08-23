@@ -1,5 +1,5 @@
 import { Component } from "@/components/ui/chart_component";
-import "../Styles/Pages/dashboard_user_detail.scss"
+import "../Styles/Pages/admin&user_dash_board.scss"
 import { BsCreditCard2Front } from "react-icons/bs";
 import { FaSimCard } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
@@ -33,9 +33,12 @@ function Dashboard_user_detail() {
 
 
   return (
-    <div>
-      {loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? <div className="admin_dashboard bg-white dark:bg-gray-900">
-
+    <div className="dashboard">
+      {loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? 
+      <div className="admin_dashboard bg-white dark:bg-gray-900">
+        <header>
+          
+        </header>
       </div>: 
       <div className="dashboard_user_detail bg-white dark:bg-gray-900">
         <div className="three_balance">

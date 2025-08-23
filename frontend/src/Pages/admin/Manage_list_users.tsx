@@ -189,7 +189,7 @@ function Manage_list_users() {
           </TableRow>
         ))}
       </TableBody>
-      <TableFooter className="tableFooter">
+      {searchState.data.isSuccess ? null : <TableFooter className="tableFooter">
         <TableRow>
           <TableCell colSpan={3}><Button onClick={() => {setPage(1), dispatch(managelistAllUsersFn({
         page: 1,
@@ -197,7 +197,7 @@ function Manage_list_users() {
       }))}}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!allUsers.data?.data?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
-      </TableFooter>
+      </TableFooter>}
       <TableFooter>
         <TableRow>
           <TableCell colSpan={3}>Total Users</TableCell>

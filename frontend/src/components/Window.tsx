@@ -127,12 +127,7 @@ function Window() {
     path: "/dash_board/manage_users",
     icon: <IoPerson />,
     title: "Manage Users",
-  },
-  {
-    path: "/dash_board/settings",
-    icon: <MdElectricBolt />,
-    title: "Settings",
-  },
+  }
 ];
 
 const options = loginState.data?.user?.role === "ADMIN" ? adminOptions : userOptions;

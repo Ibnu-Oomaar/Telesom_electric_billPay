@@ -12,6 +12,11 @@ export const adminGetAllUsers = async (req: authrequest, res: Response) => {
         const skip = (+page - 1) * +size
     
         const users = await prisma.users.findMany({ 
+            where: {
+                role: {
+                    not: "ADMIN"
+                }
+            },
             skip: skip,
             take: +size
         });
@@ -41,18 +46,30 @@ export const searchUser = async (req: authrequest, res: Response) => {
 
         const { phone_number } = req.body;
 
-        const users = await prisma.users.findMany({ 
+        const user = await prisma.users.findUnique({ 
             where: {
-                phone_number: phone_number
+                phone_number: phone_number,
+                role: {
+                    not: "ADMIN"
+                }
             }
         });
 
-        const rest = users.map(({password, ...rest}) => rest);
+        if(!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "Owner not found!"
+            });
+
+            return;
+        }
+
+        const {password, ...rest} = user;
     
         res.json({ 
             isSuccess: true,
             Message: "Successfully list user search",
-            data: rest,
+            data: [rest],
         });
 
     } catch (error) {

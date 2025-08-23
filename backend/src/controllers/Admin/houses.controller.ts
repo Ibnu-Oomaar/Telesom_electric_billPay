@@ -141,18 +141,27 @@ export const searchHouse = async (req: authrequest, res: Response) => {
 
         const { meterNumber } = req.body;
 
-        const houses = await prisma.house.findMany({ 
+        const houses = await prisma.house.findFirst({ 
             where: {
                 meterNumber: meterNumber
             }
         });
 
-        const rest = houses.map(({ownerId, ...rest}) => rest);
+        if(!houses) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "House not found!"
+            });
+
+            return;
+        }
+
+        const {ownerId, ...rest} = houses;
     
         res.json({ 
             isSuccess: true,
             Message: "Successfully list house search",
-            data: rest,
+            data: [rest],
         });
 
     } catch (error) {

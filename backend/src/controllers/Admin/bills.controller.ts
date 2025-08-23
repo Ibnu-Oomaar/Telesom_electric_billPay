@@ -317,23 +317,32 @@ export const searchBill = async (req: authrequest, res: Response) => {
 
         const { id } = req.body;
 
-        const bill = await prisma.bill.findMany({ 
+        const bill = await prisma.bill.findUnique({ 
             where: {
                 id: BigInt(id),
             }
         });
 
-        const billsFormatted = bill.map(b => ({
-            ...b,
-            id: b.id.toString(),
-            houseId: b.houseId.toString(),
-            amount: b.amount.toString(),
-        }));
+        if(!bill) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "Bill not found!"
+            });
+
+            return;
+        }
+
+        const billFormatted = {
+            ...bill,
+            id: bill.id.toString(),
+            houseId: bill.houseId.toString(),
+            amount: bill.amount.toString(),
+        };
     
         res.json({ 
             isSuccess: true,
             Message: "Successfully list bill search",
-            bill: billsFormatted,
+            bill: [billFormatted],
         });
 
     } catch (error) {
