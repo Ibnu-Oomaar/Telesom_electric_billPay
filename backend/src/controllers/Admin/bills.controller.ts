@@ -374,7 +374,7 @@ export const updateBill = async (req: authrequest, res: Response) => {
         return;
     }
 
-    const updatedBill = await prisma.bill.update({
+    await prisma.bill.update({
         where: { 
             id: data.id 
     },

@@ -10,6 +10,10 @@ import { get_my_zaad_balanceFn } from "@/redux/slice/get_my_zaad_balance.slice";
 import { get_my_edahan_balanceFn } from "@/redux/slice/get_my_edahab_balance.slice";
 import CountUp from 'react-countup';
 import { get_all_my_bills_fn } from "@/redux/slice/my_bills.slice";
+import { ChartLineLabel } from "@/components/ui/payment_chart";
+import { ChartBarLabelCustom } from "@/components/ui/bill_status_chart";
+import { ChartLineMultiple } from "@/components/ui/debt_chart";
+import { statisticsFn } from "@/redux/slice/admin/manage_statistics.slice";
 
 
 function Dashboard_user_detail() {
@@ -21,7 +25,8 @@ function Dashboard_user_detail() {
   const zaadBlance = useSelector((state: RootState) => state.get_my_zaad_balance_slice);
   const edahabBlance = useSelector((state: RootState) => state.get_my_edahan_balance_slice);
   const token = loginState.data.token || registerState.data.token;
-
+  const statisticsState = useSelector((state: RootState) => state.statisticsSlice);
+  
   useEffect(() => {
   if (loginState.data?.user?.role !== "ADMIN" || registerState.data?.user?.role !== "ADMIN") {
     dispatch(get_my_credit_balanceFn(token));
@@ -29,16 +34,40 @@ function Dashboard_user_detail() {
     dispatch(get_my_edahan_balanceFn(token));
     dispatch(get_all_my_bills_fn(token));
   }
-}, [token, loginState.data?.user?.role, registerState.data?.user?.role]);
+}, [loginState.data?.user?.role, registerState.data?.user?.role]);
+
+  useEffect(() => {
+  if (loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN") {
+    dispatch(statisticsFn(token));
+  }
+}, [loginState.data?.user?.role, registerState.data?.user?.role]);
 
 
   return (
     <div className="dashboard">
       {loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? 
       <div className="admin_dashboard bg-white dark:bg-gray-900">
-        <header>
-          
+        <div className="page_one">
+          <header>
+          <div className="statistics bg-[#c1dfb7]">
+            total users:
+            {statisticsState.data.totalUsers}
+          </div>
+          <div className="statistics bg-[#b7dadf]"></div>
+          <div className="statistics bg-[#dfb7c8]"></div>
+          <div className="statistics bg-[#b7b7df]"></div>
+          <div className="statistics bg-[#dddfb7]"></div>
         </header>
+        <div className="charts">
+          <ChartLineLabel />
+          <ChartBarLabelCustom />
+          <ChartLineMultiple />
+        </div>
+        </div>
+        <div className="page_two">
+          <div className="part w-full h-[40vh] bg-[#dceed7]"></div>
+          <div className="part w-full h-full bg-[#fafff9]"></div>
+        </div>
       </div>: 
       <div className="dashboard_user_detail bg-white dark:bg-gray-900">
         <div className="three_balance">

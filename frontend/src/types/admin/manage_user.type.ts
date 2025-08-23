@@ -45,3 +45,13 @@ export interface IManageDeleteUserBody {
     id: string;
     token: string;
 }
+
+export interface IMangeStatisticsResponse {
+    isSuccess: boolean;
+    Message:   string;
+    totalUsers: string;
+    totalOwners: string;
+    totalhouses: string;
+    totalBill: string;
+    totalPayment: string;
+}

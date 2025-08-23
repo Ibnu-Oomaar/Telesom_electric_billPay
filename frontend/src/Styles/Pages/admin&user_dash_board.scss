@@ -1,11 +1,43 @@
 .dashboard {
     .admin_dashboard {
         width: 100%;
-        min-height: 95vh;
         display: grid;
         gap: 1rem;
         border-radius: 20px;
-        padding: 1rem;
+        display: flex;
+        .page_one {
+            width: 100%;
+            height: 100%;
+            padding: 2rem;
+            display: grid;
+            gap: 1rem;
+            header {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                gap: 1rem;
+                .statistics {
+                    width: 100%;
+                    height: 20vh;
+                    border-radius: 20px;
+                    padding: 1rem;
+                }
+            }
+            .charts {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+        }
+        .page_two {
+            width: 30rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border-bottom-right-radius: 20px;
+            border-top-right-radius: 20px;
+            overflow: hidden;
+        }
     }
     .dashboard_user_detail {
         width: 100%;

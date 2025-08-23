@@ -50,6 +50,15 @@ export const addHouse = async (req: authrequest, res: Response) => {
             }
         });
 
+        await prisma.users.update({
+            where: {
+                id: owner.id
+            },
+            data: {
+                haveHouse: true
+            }
+        });
+
         res.json({ 
             isSuccess: true,
             Message: "Successfully added a new house"
@@ -194,7 +203,7 @@ export const updateHouse = async (req: authrequest, res: Response) => {
         return;
     }
 
-    const updatedHouse = await prisma.house.update({
+    await prisma.house.update({
       where: { 
         meterNumber: data.meterNumber
        },

@@ -7,6 +7,7 @@ import { ROLE } from "@prisma/client";
 import { createHouseValidation, updateHouseValidation } from "../schema/admin/manage_house.shema";
 import { validation_middle_ware } from "../validation/validation.middleware";
 import { adminDeleteUser, adminGetAllUsers, searchUser } from "../controllers/Admin/user.controller";
+import { getBillsStatusDistribution, getDebtsSummary, getMonthlyPayments, statistics } from "../controllers/Admin/statistics.controller";
 
 const adminRouter = Router();
 
@@ -29,5 +30,10 @@ adminRouter.post("/ownerBill", authentication, autherize([ROLE.ADMIN]), getOwner
 adminRouter.post("/searchBill", authentication, autherize([ROLE.ADMIN]), searchBill);
 adminRouter.put("/updateBill/:id", authentication, autherize([ROLE.ADMIN]), updateBill);
 adminRouter.delete("/deleteBill/:id", authentication, autherize([ROLE.ADMIN]), deleteBill);
+
+adminRouter.get("/statistics", authentication, autherize([ROLE.ADMIN]), statistics);
+adminRouter.get("/paymentStatistics", authentication, autherize([ROLE.ADMIN]), getMonthlyPayments);
+adminRouter.get("/BillStatistics", authentication, autherize([ROLE.ADMIN]), getBillsStatusDistribution);
+adminRouter.get("/debtStatistics", authentication, autherize([ROLE.ADMIN]), getDebtsSummary);
 
 export default adminRouter;

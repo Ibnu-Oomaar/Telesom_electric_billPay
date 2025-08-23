@@ -35,6 +35,7 @@ model Users {
   password String
   profile String?
   bio String?
+  haveHouse Boolean @default(false)
   created_At DateTime @default(now())
   role ROLE @default(USER)
   comment Comments[]
