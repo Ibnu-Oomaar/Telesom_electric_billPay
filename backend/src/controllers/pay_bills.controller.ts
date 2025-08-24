@@ -38,7 +38,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     const bill = await prisma.bill.findUnique({
       where: { 
-          id: +data.billId 
+          id: data.billId 
       },
       include: { 
         payments: true 
@@ -105,7 +105,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     await prisma.payment.create({
       data: {
-        billId: +data.billId,
+        billId: data.billId,
         userId: user.id,
         amount: data.amount,
         method: data.method,
@@ -138,7 +138,7 @@ export const payBill = async (req: authrequest, res: Response) => {
 
     if (totalPaid + data.amount === bill.amount) {
       await prisma.bill.update({
-        where: { id: +data.billId },
+        where: { id: data.billId },
         data: {
           status: "Paid",
           paidDate: new Date(),
@@ -147,7 +147,7 @@ export const payBill = async (req: authrequest, res: Response) => {
       });
     } else {
       await prisma.bill.update({
-        where: { id: +data.billId },
+        where: { id: data.billId },
         data: {
           status: "PartiallyPaid",
         },

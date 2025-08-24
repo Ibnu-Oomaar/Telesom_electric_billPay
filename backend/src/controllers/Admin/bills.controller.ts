@@ -319,7 +319,7 @@ export const searchBill = async (req: authrequest, res: Response) => {
 
         const bill = await prisma.bill.findUnique({ 
             where: {
-                id: BigInt(id),
+                id: id,
             }
         });
 
@@ -408,7 +408,7 @@ export const deleteBill = async (req: authrequest, res: Response) => {
 
     const bill = await prisma.bill.findUnique({ 
         where: { 
-            id: +id 
+            id: id 
         } 
     });
 
@@ -423,7 +423,7 @@ export const deleteBill = async (req: authrequest, res: Response) => {
 
     await prisma.bill.delete({ 
         where: { 
-            id: +id 
+            id: id 
         } 
     });
 

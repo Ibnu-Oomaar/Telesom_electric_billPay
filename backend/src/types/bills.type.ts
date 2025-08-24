@@ -25,11 +25,11 @@ export interface ICreate_bill_cash_payload {
     phone_number: string;
     status: BillAction;
     houseId: string;
-    billId: number;
+    billId: string;
 }
 
 export interface IUpdate_bill_payload {
-  id: number;   
+  id: string;   
   amount: number;  
   status: BillAction
   dueDate: Date;        

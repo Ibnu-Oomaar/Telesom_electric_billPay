@@ -17,35 +17,31 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
+import { useSelector } from "react-redux"
+import { RootState } from "@/redux/store"
 
 export const description = "A line chart with a label"
 
-const chartData = [
-  { month: "January", desktop: 186, mobile: 80 },
-  { month: "February", desktop: 305, mobile: 200 },
-  { month: "March", desktop: 237, mobile: 120 },
-  { month: "April", desktop: 73, mobile: 190 },
-  { month: "May", desktop: 209, mobile: 130 },
-  { month: "June", desktop: 214, mobile: 140 },
-]
-
 const chartConfig = {
   desktop: {
-    label: "Desktop",
+    label: "Total Payments",
     color: "var(--chart-1)",
-  },
-  mobile: {
-    label: "Mobile",
-    color: "var(--chart-2)",
   },
 } satisfies ChartConfig
 
 export function ChartLineLabel() {
+  const { data } = useSelector((state: RootState) => state.paymentStatisticsSlice)
+
+  const chartData = data?.data?.map((item) => ({
+    month: item.month,
+    desktop: item.total,
+  }))
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Line Chart - Label</CardTitle>
-        <CardDescription>January - June 2024</CardDescription>
+        <CardDescription>Last 6 Months</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
@@ -64,7 +60,7 @@ export function ChartLineLabel() {
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickFormatter={(value) => value.slice(0, 3)}
+              tickFormatter={(value) => value.slice(5)} // "2025-02" → "02"
             />
             <ChartTooltip
               cursor={false}
@@ -97,7 +93,7 @@ export function ChartLineLabel() {
           Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
         </div>
         <div className="text-muted-foreground leading-none">
-          Showing total visitors for the last 6 months
+          Showing total payments for the last 6 months
         </div>
       </CardFooter>
     </Card>

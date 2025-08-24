@@ -29,7 +29,7 @@ export interface Sim_body {
     phone_number: string;
     amount: number;
     secret_key: string;
-    billId: number;
+    billId: string;
     method: string;
     reference?: string;
     token: string;

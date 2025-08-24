@@ -42,6 +42,8 @@ import { manageCreateBillsSlice } from './slice/admin/manage_create_bill.slice'
 import { manageCreateBillForOwnerSlice } from './slice/admin/manage_create_bill_for_owner.slice'
 import { manageDeleteBillSlice } from './slice/admin/manage_delete_bill.slice'
 import { statisticsSlice } from './slice/admin/manage_statistics.slice'
+import { billStatisticsSlice } from './slice/admin/bill_statistics.slice'
+import { paymentStatisticsSlice } from './slice/admin/payment_statistics'
 
 export const store = configureStore({
   reducer: {
@@ -88,6 +90,8 @@ export const store = configureStore({
     manageCreateBillForOwnerSlice: manageCreateBillForOwnerSlice.reducer,
     manageDeleteBillSlice: manageDeleteBillSlice.reducer,
     statisticsSlice: statisticsSlice.reducer,
+    paymentStatisticsSlice: paymentStatisticsSlice.reducer,
+    billStatisticsSlice: billStatisticsSlice.reducer,
   },
 })
 

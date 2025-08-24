@@ -53,6 +53,12 @@
 
 @media (max-width: 900px) {
     .manage {
+        &.bill {
+            padding: 1rem;
+            .billId {
+                font-size: 10px;
+            }
+        }
         .houseImg {
             .absoluteForm {
                 width: 70%;

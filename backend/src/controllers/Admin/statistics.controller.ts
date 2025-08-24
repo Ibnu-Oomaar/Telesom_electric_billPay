@@ -46,7 +46,7 @@ export const statistics = async (req: authrequest, res: Response) => {
 
 export const getMonthlyPayments = async (req: authrequest, res: Response) => {
   try {
-    const months = 12;
+    const months = 6;
 
     const rows = await prisma.$queryRaw<
       { month: Date; total: number }[]
@@ -111,56 +111,6 @@ export const getBillsStatusDistribution = async (req: authrequest, res: Response
         isSuccess: true, 
         data: data, 
         month: gte.toISOString().slice(0, 7) 
-    });
-
-  } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    }
-}
-
-export const getDebtsSummary = async (req: authrequest, res: Response) => {
-  try {
-    const months = 6;
-
-    const fromDate = new Date();
-    fromDate.setMonth(fromDate.getMonth() - months);
-
-    const rows = await prisma.$queryRaw<
-      { month: string; total_debtors: number; total_debt: number }[]
-    >`
-      WITH paid_per_bill AS (
-        SELECT "billId", COALESCE(SUM(amount), 0) AS sum_paid
-        FROM "Payment"
-        WHERE "created_at" >= ${fromDate}
-        GROUP BY "billId"
-      )
-      SELECT 
-        TO_CHAR(b."created_at", 'YYYY-MM') AS month,
-        COUNT(DISTINCT u.id)::int AS total_debtors,
-        SUM(
-          CASE
-            WHEN b.status = 'Paid' THEN 0
-            WHEN b.status = 'Unpaid' THEN b.amount
-            WHEN b.status = 'PartiallyPaid' THEN b.amount - COALESCE(ppb.sum_paid, 0)
-            ELSE 0
-          END
-        )::float AS total_debt
-      FROM "Bill" b
-      JOIN "House" h ON h.id = b."houseId"
-      JOIN "Users" u ON u.id = h."ownerId"
-      LEFT JOIN paid_per_bill ppb ON ppb."billId" = b.id
-      WHERE b."created_at" >= ${fromDate}
-      GROUP BY month
-      ORDER BY month;
-    `;
-
-    res.status(200).json({ 
-        isSuccess: true, 
-        data: rows 
     });
 
   } catch (error) {

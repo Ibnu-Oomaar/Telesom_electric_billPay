@@ -164,7 +164,7 @@ function Manage_list_bills() {
     }, [formik.values.id])
 
   return (
-    <div className="manage bg-white dark:bg-gray-900">
+    <div className="manage bill bg-white dark:bg-gray-900">
       <div className="form">
         <form onSubmit={formik.handleSubmit}>
         <div className="div">
@@ -204,7 +204,7 @@ function Manage_list_bills() {
       <TableCaption>A list of your recent Bills.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead>Bill id</TableHead>
+          <TableHead className="w-[250px]">Bill id</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Amount</TableHead>
           <TableHead className="text-right">Actions</TableHead>
@@ -213,7 +213,7 @@ function Manage_list_bills() {
       <TableBody>
         {Bills.map((u) => (
           <TableRow key={u.id}>
-            <TableCell className="font-medium">{u.id}</TableCell>
+            <TableCell className="billId">{u.id}</TableCell>
             <TableCell>{u.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: u.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: u.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
             <TableCell>{dayjs(u.createdAt).format("MMM")}</TableCell>
             <TableCell className="text-right">

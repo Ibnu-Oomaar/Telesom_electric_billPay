@@ -2,7 +2,7 @@ import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
-import { IMangeStatisticsResponse } from "@/types/admin/manage_user.type";
+import { IMangeStatisticsResponse } from "@/types/admin/statistics.type";
 
 
 const initialState = {

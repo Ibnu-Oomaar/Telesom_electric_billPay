@@ -1,26 +1,29 @@
 .dashboard {
     .admin_dashboard {
         width: 100%;
-        display: grid;
+        min-height: 95vh;
         gap: 1rem;
         border-radius: 20px;
+        overflow: hidden;
         display: flex;
         .page_one {
-            width: 100%;
+            width: 70%;
             height: 100%;
             padding: 2rem;
-            display: grid;
-            gap: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
             header {
                 width: 100%;
                 display: grid;
-                grid-template-columns: repeat(5, 1fr);
+                grid-template-columns: repeat(4, 1fr);
                 gap: 1rem;
                 .statistics {
                     width: 100%;
-                    height: 20vh;
+                    height: 15vh;
                     border-radius: 20px;
                     padding: 1rem;
+                    color: #000;
                 }
             }
             .charts {
@@ -30,7 +33,7 @@
             }
         }
         .page_two {
-            width: 30rem;
+            width: 30%;
             height: 100%;
             display: flex;
             flex-direction: column;
