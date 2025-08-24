@@ -24,7 +24,7 @@ export const description = "A line chart with a label"
 
 const chartConfig = {
   desktop: {
-    label: "Total Payments",
+    label: "Total Payments $",
     color: "var(--chart-1)",
   },
 } satisfies ChartConfig
@@ -60,7 +60,7 @@ export function ChartLineLabel() {
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickFormatter={(value) => value.slice(5)} // "2025-02" → "02"
+              tickFormatter={(value) => value.slice(5)}
             />
             <ChartTooltip
               cursor={false}

@@ -47,6 +47,7 @@ export const statistics = async (req: authrequest, res: Response) => {
 export const getMonthlyPayments = async (req: authrequest, res: Response) => {
   try {
     const months = 6;
+    const now = new Date();
 
     const rows = await prisma.$queryRaw<
       { month: Date; total: number }[]
@@ -55,36 +56,37 @@ export const getMonthlyPayments = async (req: authrequest, res: Response) => {
         date_trunc('month', "paymentDate") AS month,
         COALESCE(SUM(amount), 0)           AS total
       FROM "Payment"
-      WHERE "paymentDate" >= (CURRENT_DATE - INTERVAL '${months} months')
+      WHERE "paymentDate" >= date_trunc('month', CURRENT_DATE) - INTERVAL '4 months'
+        AND "paymentDate" <  date_trunc('month', CURRENT_DATE) + INTERVAL '2 months'
       GROUP BY 1
       ORDER BY 1 ASC;
     `;
 
-    const now = new Date();
     const buckets: { month: string; total: number }[] = [];
-    for (let i = months - 1; i >= 0; i--) {
-        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-          const key = d.toISOString().slice(0, 7);
-          const row = rows.find(r => r.month.toISOString().slice(0, 7) === key);
-          buckets.push({ 
-            month: key, 
-            total: row?.total ?? 0 
-        });
+    for (let i = -4; i <= 1; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      const key = d.toISOString().slice(0, 7);
+      const row = rows.find(r => r.month.toISOString().slice(0, 7) === key);
+      buckets.push({
+        month: key,
+        total: row?.total ?? 0
+      });
     }
 
-    res.status(200).json({ 
-        isSuccess: true, 
-        data: buckets 
+    res.status(200).json({
+      isSuccess: true,
+      data: buckets
     });
 
   } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    }
-}
+    console.log(error);
+    res.status(500).json({
+      isSuccess: false,
+      Message: "Opps! Something went wrong with the server!"
+    });
+  }
+};
+
 
 export const getBillsStatusDistribution = async (req: authrequest, res: Response) => {
   try {

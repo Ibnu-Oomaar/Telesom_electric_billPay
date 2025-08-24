@@ -15,7 +15,7 @@ function Pay_bill_by_edahab() {
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillByEdahab = useSelector((state: RootState) => state.pay_bill_by_edahab_slice);
-  const amount = "28";
+  const amount = 28;
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num);

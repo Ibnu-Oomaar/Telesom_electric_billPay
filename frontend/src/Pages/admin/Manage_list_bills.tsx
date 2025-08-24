@@ -84,7 +84,7 @@ function Manage_list_bills() {
         dispatch(manageSearchBillsFn(data));
       },
       validationSchema: yup.object({
-        id: yup.string().matches(/^\d+$/, "Bill id must be a number").required("Bill id is required!").required("Bill id is required!")
+        id: yup.string().required("Bill id is required!")
       })
     });
 
