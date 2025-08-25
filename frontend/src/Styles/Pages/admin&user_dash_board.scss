@@ -40,6 +40,14 @@
             border-bottom-right-radius: 20px;
             border-top-right-radius: 20px;
             overflow: hidden;
+            .part {
+                .model {
+                    width: 100%;
+                    height: 70px;
+                    background: #fff;
+                    border-radius: 20px;
+                }
+            }
         }
     }
     .dashboard_user_detail {
@@ -74,10 +82,34 @@
     }
 }
 
-@media (max-width: 900px) {
-    .dashboard_user_detail {
-        .three_balance {
-            grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1200px) {
+    .dashboard {
+        .admin_dashboard {
+            display: grid;
+            .page_one, .page_two {
+                width: 100%;
+            }
+        }
+            .dashboard_user_detail {
+                .three_balance {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard {
+        .admin_dashboard {
+            display: grid;
+            .page_one {
+                header {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+                .charts {
+                    grid-template-columns: 1fr;
+                }
+            }
         }
     }
 }

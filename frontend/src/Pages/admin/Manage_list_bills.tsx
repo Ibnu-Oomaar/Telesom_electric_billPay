@@ -51,6 +51,7 @@ import { manageListAllBillsFn } from "@/redux/slice/admin/manage_list_bills.slic
 import { manageSearchBillsFn, resetManageSearchBill } from "@/redux/slice/admin/manage_search_bill.slice";
 import { manageOwnerBillFn, resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
 import { manageDeleteBillFn, resetManageDeleteBill } from "@/redux/slice/admin/manage_delete_bill.slice";
+import { LuEyeClosed } from "react-icons/lu";
 
 dayjs.extend(relativeTime);
 
@@ -204,7 +205,7 @@ function Manage_list_bills() {
       <TableCaption>A list of your recent Bills.</TableCaption>
       <TableHeader>
         <TableRow>
-          <TableHead className="w-[250px]">Bill id</TableHead>
+          <TableHead>Bill id</TableHead>
           <TableHead>Status</TableHead>
           <TableHead>Amount</TableHead>
           <TableHead className="text-right">Actions</TableHead>
@@ -213,7 +214,15 @@ function Manage_list_bills() {
       <TableBody>
         {Bills.map((u) => (
           <TableRow key={u.id}>
-            <TableCell className="billId">{u.id}</TableCell>
+            <TableCell>
+              <Popover>
+                <PopoverTrigger>
+                  <LuEyeClosed className="text-[2rem]" /></PopoverTrigger>
+                    <PopoverContent>
+                      <label className="px-4 py-2 rounded-full bg-gray-800">Bill id:</label> {u.id}
+                    </PopoverContent>
+                  </Popover>
+            </TableCell>
             <TableCell>{u.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: u.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: u.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
             <TableCell>{dayjs(u.createdAt).format("MMM")}</TableCell>
             <TableCell className="text-right">

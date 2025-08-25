@@ -16,7 +16,30 @@ import { statisticsFn } from "@/redux/slice/admin/manage_statistics.slice";
 import { FaHouse, FaHouseChimneyUser } from "react-icons/fa6";
 import { billStatisticsFn } from "@/redux/slice/admin/bill_statistics.slice";
 import { paymentStatisticsFn } from "@/redux/slice/admin/payment_statistics";
-
+import { ChartRadialStacked } from "@/components/ui/circle_chart";
+import { latestRegistersFn } from "@/redux/slice/admin/latest_registers.slice";
+import { latestBillsFn } from "@/redux/slice/admin/latest_bill.slice";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { LuEyeClosed } from "react-icons/lu";
+import dayjs from "dayjs";
 
 function Dashboard_user_detail() {
 
@@ -28,6 +51,8 @@ function Dashboard_user_detail() {
   const edahabBlance = useSelector((state: RootState) => state.get_my_edahan_balance_slice);
   const token = loginState.data.token || registerState.data.token;
   const statisticsState = useSelector((state: RootState) => state.statisticsSlice);
+  const latestBillsState = useSelector((state: RootState) => state.latestBillsSlice);
+  const latestRegisterState = useSelector((state: RootState) => state.latestRegistersSlice);
   
   useEffect(() => {
   if (loginState.data?.user?.role !== "ADMIN" || registerState.data?.user?.role !== "ADMIN") {
@@ -43,6 +68,8 @@ function Dashboard_user_detail() {
     dispatch(statisticsFn(token));
     dispatch(paymentStatisticsFn(token));
     dispatch(billStatisticsFn(token));
+    dispatch(latestRegistersFn(token));
+    dispatch(latestBillsFn(token));
   }
 }, [loginState.data?.user?.role, registerState.data?.user?.role]);
 
@@ -78,10 +105,58 @@ function Dashboard_user_detail() {
           <ChartLineLabel />
           <ChartBarLabelCustom />
         </div>
+        <Table>
+      <TableCaption>A list of recently 3 invoices.</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead className="w-[100px]">Bill Id</TableHead>
+          <TableHead>Status</TableHead>
+          <TableHead>Bill amount</TableHead>
+          <TableHead className="text-right">Paid amount</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {latestBillsState.data?.bills?.map((invoice) => (
+          <TableRow key={invoice.id}>
+            <TableCell>
+              <Popover>
+                  <PopoverTrigger>
+                  <LuEyeClosed className="text-[2rem]" /></PopoverTrigger>
+                  <PopoverContent>
+                    <label className="px-4 py-2 rounded-full bg-gray-800">Bill id:</label> {invoice.id}
+                  </PopoverContent>
+                </Popover>
+            </TableCell>
+            <TableCell>{invoice.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: invoice.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: invoice.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
+            <TableCell>${invoice.amount}</TableCell>
+            <TableCell className="text-right">${invoice.payments.reduce((a, p) => a + p.amount, 0)}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
         </div>
         <div className="page_two">
-          <div className="part w-full h-[40vh] bg-[#dceed7]"></div>
-          <div className="part w-full h-full bg-[#fafff9]"></div>
+          <div className="part w-full h-[30vh] dark:bg-gray-800 bg-[#dceed7]">
+            <ChartRadialStacked />
+          </div>
+          <div className="part w-full h-full dark:bg-gray-700 bg-[#f4f9f2] p-8 flex flex-col gap-4">
+            <h2 className="font-bold text-lg">Recently registers</h2>
+            {latestRegisterState.data?.users?.map((user) => (
+              <div className="model flex justify-between items-center p-4 text-black">
+                <div className="profile flex justify-center items-center gap-2">
+                  <Avatar>
+                    <AvatarImage src={`${user.profile}`} alt="@shadcn" />
+                    <AvatarFallback>{user.first_name[0].toUpperCase()}</AvatarFallback>
+                  </Avatar>
+                  <div className="grid">
+                    <h2 className="font-bold">{user.first_name} {user.last_name}</h2>
+                    <h2 className="text-gray-400">{dayjs(user.created_At).fromNow()}</h2>
+                  </div>
+                </div>
+                <h2 className="font-bold">{user.haveHouse ? "Owner": "User"}</h2>
+              </div>
+            ))}
+          </div>
         </div>
       </div>: 
       <div className="dashboard_user_detail bg-white dark:bg-gray-900">

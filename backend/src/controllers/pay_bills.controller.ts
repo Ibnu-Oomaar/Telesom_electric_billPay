@@ -150,6 +150,7 @@ export const payBill = async (req: authrequest, res: Response) => {
         where: { id: data.billId },
         data: {
           status: "PartiallyPaid",
+          paidDate: new Date()
         },
       });
     }

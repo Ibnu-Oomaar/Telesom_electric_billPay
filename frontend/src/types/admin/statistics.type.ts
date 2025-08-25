@@ -36,3 +36,35 @@ export interface BillData {
     status: string;
     count: number;
 }
+
+export interface latestRegistersResponse {
+    isSuccess: boolean;
+    Message:   string;
+    users:     User[];
+}
+
+export interface User {
+    id: string;
+    first_name: string;
+    last_name:  string;
+    haveHouse:  boolean;
+    profile:    string;
+    created_At: Date;
+}
+
+export interface latestBillsResponse {
+    isSuccess: boolean;
+    Message:   string;
+    bills:     Bill[];
+}
+
+export interface Bill {
+    id: string;
+    status:   string;
+    amount:   number;
+    payments: Payment[];
+}
+
+export interface Payment {
+    amount: number;
+}

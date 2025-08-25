@@ -64,6 +64,15 @@ export const send_money_by_zaad = async (req: authrequest, res: Response) => {
             }
         });
 
+        if(+data.amount === 0) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "You can't send $0"
+            });
+
+            return;
+        }
+
         if(+data.amount > my_balance?.zaad_balance!) {
             res.status(400).json({
                 isSuccess: false,
@@ -152,6 +161,15 @@ export const send_money_by_edahab = async (req: authrequest, res: Response) => {
                 user_id: req.user_id
             }
         });
+
+        if(+data.amount === 0) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "You can't send $0"
+            });
+
+            return;
+        }
 
         if(+data.amount > my_balance?.edahab_balance!) {
             res.status(400).json({

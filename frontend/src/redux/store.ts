@@ -44,6 +44,8 @@ import { manageDeleteBillSlice } from './slice/admin/manage_delete_bill.slice'
 import { statisticsSlice } from './slice/admin/manage_statistics.slice'
 import { billStatisticsSlice } from './slice/admin/bill_statistics.slice'
 import { paymentStatisticsSlice } from './slice/admin/payment_statistics'
+import { latestRegistersSlice } from './slice/admin/latest_registers.slice'
+import { latestBillsSlice } from './slice/admin/latest_bill.slice'
 
 export const store = configureStore({
   reducer: {
@@ -92,6 +94,8 @@ export const store = configureStore({
     statisticsSlice: statisticsSlice.reducer,
     paymentStatisticsSlice: paymentStatisticsSlice.reducer,
     billStatisticsSlice: billStatisticsSlice.reducer,
+    latestRegistersSlice: latestRegistersSlice.reducer,
+    latestBillsSlice: latestBillsSlice.reducer,
   },
 })
 

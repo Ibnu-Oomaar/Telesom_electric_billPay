@@ -30,9 +30,9 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function ChartLineLabel() {
-  const { data } = useSelector((state: RootState) => state.paymentStatisticsSlice)
+  const data = useSelector((state: RootState) => state.paymentStatisticsSlice)
 
-  const chartData = data?.data?.map((item) => ({
+  const chartData = data.data?.data?.map((item) => ({
     month: item.month,
     desktop: item.total,
   }))
@@ -40,7 +40,7 @@ export function ChartLineLabel() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Line Chart - Label</CardTitle>
+        <CardTitle>Payment Statistics Distribution</CardTitle>
         <CardDescription>Last 6 Months</CardDescription>
       </CardHeader>
       <CardContent>

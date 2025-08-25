@@ -73,10 +73,11 @@ export function ChartBarLabelCustom() {
               dataKey="value"
               layout="vertical"
               fill="var(--color-desktop)"
+              className="fill-blue-600"
               radius={4}
             >
               <LabelList
-                dataKey="status"
+                dataKey=""
                 position="insideLeft"
                 offset={8}
                 className="fill-(--color-label)"
@@ -98,7 +99,7 @@ export function ChartBarLabelCustom() {
           Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
         </div>
         <div className="text-muted-foreground leading-none">
-          Showing total bills for the last month
+          Showing total bills status during this month
         </div>
       </CardFooter>
     </Card>

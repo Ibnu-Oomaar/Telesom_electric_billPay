@@ -1,7 +1,7 @@
 import { BillAction, PrismaClient } from "@prisma/client";
 import { authrequest } from "../../types/request";
 import { Response } from "express";
-import { startOfMonth, endOfMonth } from "date-fns";
+import { startOfMonth, endOfMonth, format } from "date-fns";
 const prisma = new PrismaClient();
 
 export const statistics = async (req: authrequest, res: Response) => {
@@ -44,9 +44,82 @@ export const statistics = async (req: authrequest, res: Response) => {
     }
 }
 
+export const latestRegisters = async (req: authrequest, res: Response) => {
+  try {
+
+    const users = await prisma.users.findMany({
+      where: {
+        role: {
+          not: "ADMIN"
+        }
+      },
+      orderBy: {
+        created_At: "desc"
+      },
+      select: {
+        id: true,
+        first_name: true,
+        last_name: true,
+        haveHouse: true,
+        profile: true,
+        created_At: true
+      },
+      take: 5
+    });
+
+    res.status(200).json({
+      isSuccess: true,
+      Message: "Sucessfully list the latest users",
+      users: users
+    });
+    
+  } catch (error) {
+    console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+  }
+}
+
+export const latestBills = async (req: authrequest, res: Response) => {
+  try {
+
+    const bills = await prisma.bill.findMany({
+      orderBy: {
+        createdAt: "desc"
+      },
+      select: {
+        id: true,
+        status: true,
+        amount: true,
+        payments: {
+          select: {
+            amount: true,
+          }
+        }
+      },
+      take: 3
+    });
+
+    res.status(200).json({
+      isSuccess: true,
+      Message: "Sucessfully list the latest bills",
+      bills: bills
+    });
+    
+  } catch (error) {
+    console.log(error)
+        res.status(500).json({
+            isSuccess: false,
+            Message: "Opps! Something went wrong with the server!"
+        });
+  }
+}
+
 export const getMonthlyPayments = async (req: authrequest, res: Response) => {
   try {
-    const months = 6;
+    
     const now = new Date();
 
     const rows = await prisma.$queryRaw<
@@ -90,8 +163,8 @@ export const getMonthlyPayments = async (req: authrequest, res: Response) => {
 
 export const getBillsStatusDistribution = async (req: authrequest, res: Response) => {
   try {
-    const monthParam = 6;
-    const base = monthParam ? new Date(`${monthParam}-01`) : new Date();
+  
+    const base = new Date();
     const gte = startOfMonth(base);
     const lt  = endOfMonth(base);
 
@@ -103,7 +176,7 @@ export const getBillsStatusDistribution = async (req: authrequest, res: Response
       _count: { _all: true },
     });
 
-    const allStatuses: BillAction[] = [];
+    const allStatuses: BillAction[] = ["Paid", "Unpaid", "PartiallyPaid"];
     const data = allStatuses.map(st => {
       const row = grouped.find(g => g.status === st);
       return { status: st, count: row?._count._all ?? 0 };
@@ -112,16 +185,16 @@ export const getBillsStatusDistribution = async (req: authrequest, res: Response
     res.status(200).json({ 
         isSuccess: true, 
         data: data, 
-        month: gte.toISOString().slice(0, 7) 
+        month: format(base, "yyyy-MM")
     });
 
   } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    }
-}
+    console.log(error)
+    res.status(500).json({
+        isSuccess: false,
+        Message: "Opps! Something went wrong with the server!"
+    });
+  }
+};
 
 
