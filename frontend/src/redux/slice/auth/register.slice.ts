@@ -4,7 +4,7 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
 
-const DAFAULT_USER_DATA = localStorage.getItem("registerData") ? JSON.parse(localStorage.getItem("registerData")!) : {}
+const DAFAULT_USER_DATA = localStorage.getItem("registerData") ? JSON.parse(localStorage.getItem("registerData")!) : {};
 
 const initialState = {
     loading: false,

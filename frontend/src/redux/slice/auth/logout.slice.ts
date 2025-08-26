@@ -5,8 +5,8 @@ import { AxiosError } from "axios";
 
 export const logoutFn = createAsyncThunk("logout", async (_, { rejectWithValue }) => {
   try {
-    const response = await axiosInstance.post(`${BASE_API_URL}/users/logout`);
-    return response.data;
+    const res = await axiosInstance.post(`${BASE_API_URL}/users/logout`);
+    return res.data;
   } catch (error) {
     if(error instanceof AxiosError) {
         return rejectWithValue(error.response?.data.Message || DEFAULT_ERROR_MESSAGE);

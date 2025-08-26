@@ -29,7 +29,7 @@ import Manage_list_users from "./Pages/admin/Manage_list_users";
 import Manage_list_houses from "./Pages/admin/Manage_list_house";
 import Manage_list_bills from "./Pages/admin/Manage_list_bills";
 import Manage_add_new_bill from "./Pages/admin/Manage_add_bill";
-import Manage_pay_by_cash from "./Pages/admin/manage_pay_by_cash";
+import Manage_pay_by_cash from "./Pages/admin/Manage_pay_by_cash";
 
 const router = createBrowserRouter([
     {

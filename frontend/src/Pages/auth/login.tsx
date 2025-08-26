@@ -44,7 +44,7 @@ function Login() {
        if(loginState.data.isSuccess) {
           toast.success(loginState.data.Message);
           formik.resetForm();
-          navigate("/")
+          navigate("/");
        }
        if(loginState.error) {
            toast.error(loginState.error);

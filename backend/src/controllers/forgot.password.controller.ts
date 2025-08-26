@@ -38,11 +38,12 @@ export const forgot_password = async (req: Request, res: Response) => {
                 user_id: user.id
             },
             update: {
-                code, expiresAt: new Date(Date.now() + 10 * 60000)
+                code: code, 
+                expiresAt: new Date(Date.now() + 10 * 60000)
             },
             create: {
                 user_id: user.id,
-                code,
+                code: code,
                 expiresAt: new Date(Date.now() + 10 * 60000)
             }
         });
