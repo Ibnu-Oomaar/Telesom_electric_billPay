@@ -86,8 +86,8 @@ function MyBills() {
         <TableRow>
           <TableHead>Bill id</TableHead>
           <TableHead>Status</TableHead>
-          <TableHead>Amount</TableHead>
-          <TableHead className="text-right">Actions</TableHead>
+          <TableHead>Paid date</TableHead>
+          <TableHead className="text-right">Bill amount</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -103,9 +103,8 @@ function MyBills() {
                   </Popover>
             </TableCell>
             <TableCell>{u.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: u.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: u.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
-            <TableCell>{dayjs(u.createdAt).format("MMM")}</TableCell>
-            <TableCell className="text-right">
-            </TableCell>
+            <TableCell>{dayjs(u.paidDate).format("MMM")}</TableCell>
+            <TableCell className="text-right">${u.amount}</TableCell>
           </TableRow>
         ))}
       </TableBody>
