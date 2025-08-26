@@ -141,47 +141,22 @@ export const createBillForOwner = async (req: authrequest, res: Response) => {
     }
 };
 
-export const createBillCash = async (req: authrequest, res: Response) => {
+export const payBillByCash = async (req: authrequest, res: Response) => {
     try {
 
         const data: ICreate_bill_cash_payload = req.body;
 
-        const user = await prisma.users.findUnique({
-            where: {
-                phone_number: data.phone_number
-            },
-            include: {
-                houses: true
-            }
-        });
-
-        if(!user) {
-            res.status(404).json({
-                isSuccess: false,
-                Message: "Owner not found!!"
-            });
-
-            return;
-        }
-
-        const house = await prisma.house.findFirst({
-            where: {
-                id: data.houseId
-            }
-        });
-
-        if(!house) {
-            res.status(404).json({
-                isSuccess: false,
-                Message: "House not found for this owner!"
-            });
-
-            return;
-        }
-
         const findbill = await prisma.bill.findFirst({
             where: {
                 id: data.billId
+            },
+            include: {
+                payments: true,
+                house: {
+                    include: {
+                        owner: true
+                    }
+                }
             }
         });
 
@@ -193,29 +168,58 @@ export const createBillCash = async (req: authrequest, res: Response) => {
 
             return;
         }
+
+        if (findbill.status === "Paid") {
+        res.status(400).json({
+            isSuccess: false,
+            Message: "This bill is already paid",
+        });
+
+        return;
+    }
+
+    const totalPaid = findbill.payments.reduce((sum, p) => sum + p.amount, 0);
+
+    if (totalPaid + data.amount > findbill.amount) {
+        res.status(400).json({
+            isSuccess: false,
+            Message: `Payment exceeds bill amount. Remaining to pay: $${findbill.amount - totalPaid}`,
+        });
+
+        return;
+    }
         
-        const bill = await prisma.bill.update({
-            where: {
-                id: findbill.id
+        if (totalPaid + data.amount === findbill.amount) {
+            await prisma.bill.update({
+              where: { 
+                id: data.billId 
             },
-            data: {
-                houseId: house?.id,
-                amount: data.amount,
-                dueDate: data.dueDate,
-                period: new Date(),
-                status: data.status
-            }
-        }); 
+              data: {
+                status: "Paid",
+                paidDate: new Date(),
+                isDebt: false,
+              },
+            });
+        } else {
+            await prisma.bill.update({
+              where: { 
+                id: data.billId 
+            },
+              data: {
+                status: "PartiallyPaid",
+                paidDate: new Date()
+              },
+            });
+        }
 
         await prisma.payment.create({
             data: {
-                billId: bill.id,
+                billId: findbill.id,
                 amount: data.amount,
                 method: "Cash",
-                userId: user.id
+                userId: findbill.house.ownerId
             }
-        }); 
-            
+        });
         
         res.json({
             isSuccess: true, 
@@ -347,7 +351,7 @@ export const updateBill = async (req: authrequest, res: Response) => {
 
     const bill = await prisma.bill.findUnique({ 
         where: {
-            id: data.id 
+            id: data.billId
         } 
     });
 
@@ -362,7 +366,7 @@ export const updateBill = async (req: authrequest, res: Response) => {
 
     await prisma.bill.update({
         where: { 
-            id: data.id 
+            id: data.billId
     },
         data: { 
             amount: data.amount,

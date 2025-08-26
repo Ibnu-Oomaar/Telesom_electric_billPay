@@ -51,3 +51,14 @@ export interface Datum {
     paidDate:  Date | null;
     createdAt: Date;
 }
+
+export interface IPay_bill_by_cash_response {
+    isSuccess: boolean;
+    Message: string;
+}
+
+export interface IPay_bill_by_cash_body {
+    amount: number;
+    billId: string;
+    token: string;
+}

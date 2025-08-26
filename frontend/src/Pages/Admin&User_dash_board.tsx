@@ -147,18 +147,18 @@ function Dashboard_user_detail() {
           <div className="part w-full h-full dark:bg-gray-700 bg-[#f4f9f2] p-8 flex flex-col gap-4">
             <h2 className="font-bold text-lg">Recently registers:</h2>
             {latestRegisterState.data?.users?.map((user) => (
-              <div className="model flex justify-between items-center p-4 text-black">
+              <div className="model flex justify-between items-center p-4">
                 <div className="profile flex justify-center items-center gap-2">
                   <Avatar>
                     <AvatarImage src={`${user.profile}`} alt="@shadcn" />
                     <AvatarFallback>{user.first_name[0].toUpperCase()}</AvatarFallback>
                   </Avatar>
                   <div className="grid">
-                    <h2 className="font-bold">{user.first_name} {user.last_name}</h2>
+                    <h2 className="font-bold text-black">{user.first_name} {user.last_name}</h2>
                     <h2 className="text-gray-400">{dayjs(user.created_At).fromNow()}</h2>
                   </div>
                 </div>
-                <h2 className="font-bold">{user.haveHouse ? "Owner": "User"}</h2>
+                <h2 className="font-bold text-black">{user.haveHouse ? "Owner": "User"}</h2>
               </div>
             ))}
           </div>

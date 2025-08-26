@@ -1,3 +1,3 @@
-export const BASE_API_URL = "http://localhost:2111/api"
+export const BASE_API_URL = "http://localhost:2110/api"
 export const COMPANY_NAME = "TelesomPay"
 export const DEFAULT_ERROR_MESSAGE = "Opps! Something went wrong with the server!"

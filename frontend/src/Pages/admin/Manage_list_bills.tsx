@@ -181,8 +181,8 @@ function Manage_list_bills() {
       <SelectContent>
         <SelectGroup className="grid gap-2 p-2">
           <SelectLabel>More controller</SelectLabel>
-          <Button onClick={() => navigate("/dash_board/add_new_bill")} className="bg-green-500 hover:bg-green-600">Create bill</Button>
-          <Button onClick={() => navigate(`/dash_board/add_new_bill/${id}`)} className="bg-green-500 hover:bg-green-600">Create bill for owner</Button>
+          <Button onClick={() => navigate("/dash_board/add_new_bill")} className="flex justify-start text-white bg-green-500 hover:bg-green-600">Create bill</Button>
+          <Button onClick={() => navigate(`/dash_board/add_new_bill/${id}`)} className="flex justify-start text-white bg-green-500 hover:bg-green-600">Create bill for owner</Button>
         </SelectGroup>
       </SelectContent>
     </Select>
@@ -219,12 +219,12 @@ function Manage_list_bills() {
                 <PopoverTrigger>
                   <LuEyeClosed className="text-[2rem]" /></PopoverTrigger>
                     <PopoverContent>
-                      <label className="px-4 py-2 rounded-full bg-gray-800">Bill id:</label> {u.id}
+                      <label className="px-4 py-2 rounded-full text-white bg-gray-800">Bill id:</label> {u.id}
                     </PopoverContent>
                   </Popover>
             </TableCell>
             <TableCell>{u.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: u.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: u.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>
-            <TableCell>{dayjs(u.createdAt).format("MMM")}</TableCell>
+            <TableCell>${u.amount}</TableCell>
             <TableCell className="text-right">
               <Popover>
                   <PopoverTrigger className="text-[2rem] mr-4">...</PopoverTrigger>
@@ -273,6 +273,7 @@ function Manage_list_bills() {
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
+                        <div onClick={() => navigate(`/dash_board/pay_bill_by_cash/${u.id}`)} className="px-4 py-1 flex justify-start items-center duration-200 rounded-full cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">Pay pay cash</div>
                         </div>
                   </PopoverContent>
               </Popover>

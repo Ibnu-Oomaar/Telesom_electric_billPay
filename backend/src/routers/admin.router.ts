@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { addHouse, deleteHouse, getAllHouses, getOwnerHouse, searchHouse, updateHouse } from "../controllers/Admin/houses.controller";
-import { createBill, createBillCash, createBillForOwner, deleteBill, getAllBills, getOwnerBill, searchBill, updateBill } from "../controllers/Admin/bills.controller";
+import { createBill, payBillByCash, createBillForOwner, deleteBill, getAllBills, getOwnerBill, searchBill, updateBill } from "../controllers/Admin/bills.controller";
 import { authentication } from "../validation/authentication";
 import { autherize } from "../validation/autherize";
 import { ROLE } from "@prisma/client";
@@ -24,11 +24,11 @@ adminRouter.delete("/deleteHouse/:id", authentication, autherize([ROLE.ADMIN]), 
 
 adminRouter.post("/createBills", authentication, autherize([ROLE.ADMIN]), createBill);
 adminRouter.post("/createBillForOwner", authentication, autherize([ROLE.ADMIN]), createBillForOwner);
-adminRouter.post("/payCash", authentication, autherize([ROLE.ADMIN]), createBillCash);
 adminRouter.post("/listAllBills", authentication, autherize([ROLE.ADMIN]), getAllBills);
 adminRouter.post("/ownerBill", authentication, autherize([ROLE.ADMIN]), getOwnerBill);
 adminRouter.post("/searchBill", authentication, autherize([ROLE.ADMIN]), searchBill);
-adminRouter.put("/updateBill/:id", authentication, autherize([ROLE.ADMIN]), updateBill);
+adminRouter.put("/updateBill", authentication, autherize([ROLE.ADMIN]), updateBill);
+adminRouter.put("/payBillByCash", authentication, autherize([ROLE.ADMIN]), payBillByCash);
 adminRouter.delete("/deleteBill/:id", authentication, autherize([ROLE.ADMIN]), deleteBill);
 
 adminRouter.get("/statistics", authentication, autherize([ROLE.ADMIN]), statistics);
