@@ -109,6 +109,7 @@ function Dashboard_user_detail() {
           <ChartLineLabel />
           <ChartBarLabelCustom />
         </div>
+        <h2 className="font-bold text-lg">Recently invoices:</h2>
         <Table>
       <TableCaption>A list of recently 3 invoices.</TableCaption>
       <TableHeader>
@@ -144,7 +145,7 @@ function Dashboard_user_detail() {
             <ChartRadialStacked />
           </div>
           <div className="part w-full h-full dark:bg-gray-700 bg-[#f4f9f2] p-8 flex flex-col gap-4">
-            <h2 className="font-bold text-lg">Recently registers</h2>
+            <h2 className="font-bold text-lg">Recently registers:</h2>
             {latestRegisterState.data?.users?.map((user) => (
               <div className="model flex justify-between items-center p-4 text-black">
                 <div className="profile flex justify-center items-center gap-2">

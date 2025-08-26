@@ -1,11 +1,11 @@
 import { Link, useNavigate } from "react-router-dom";
 import "../Styles/Components/header.scss"
 import { Button } from "./ui/button";
-import { COMPANY_NAME } from "@/constant";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import About_user from "./About_user";
 import {motion} from "framer-motion"
+import { Theme } from "./theme";
   
 
 function Header() {
@@ -31,7 +31,7 @@ function Header() {
   return (
     <div className="header">
         <header className="bg-white dark:bg-[#040D12]">
-          <Link className="font-bold" to="/">{COMPANY_NAME}</Link>
+          <Theme />
           <nav>
           <motion.ul variants={listVariants} initial="hidden"animate="visible" style={{listStyle: "none", display: "flex", gap: "1.5rem"}}>
             {["Home", "Contact", "Services", "About us"].map((link, i) => {
