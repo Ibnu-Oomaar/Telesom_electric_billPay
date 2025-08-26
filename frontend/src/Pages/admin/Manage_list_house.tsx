@@ -176,7 +176,7 @@ function Manage_list_houses() {
         </div>
       </form>
         <div className="side flex gap-4">
-          <Button className="bg-green-500 hover:bg-green-600" onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>
+          <Button className="text-white bg-green-500 hover:bg-green-600" onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>
         <Select onValueChange={(value) => setSelected(value)}>
       <SelectTrigger className="w-[180px] border-2">
         <SelectValue placeholder="Select a status" />
