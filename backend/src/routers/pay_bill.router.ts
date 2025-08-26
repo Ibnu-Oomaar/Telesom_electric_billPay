@@ -6,6 +6,6 @@ import { listMyAllBills, payBill } from "../controllers/pay_bills.controller";
 const pay = Router();
 
 pay.post("/pay-bill", authentication, pay_schema, validation_middle_ware, payBill);
-pay.get("/list", authentication, listMyAllBills);
+pay.get("/list/:status", authentication, listMyAllBills);
 
 export default pay

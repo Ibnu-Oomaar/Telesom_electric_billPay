@@ -247,17 +247,10 @@ export const getAllBills = async (req: authrequest, res: Response) => {
             take: +size
         });
 
-        const billsFormatted = bills.map(b => ({
-            ...b,
-            id: b.id.toString(),
-            houseId: b.houseId.toString(),
-            amount: b.amount.toString(),
-        }));
-
         res.json({
             isSuccess: true,
             Message: "Successfully list all bills",
-            bill: billsFormatted
+            bill: bills
         });
 
     } catch (error) {
@@ -288,17 +281,10 @@ export const getOwnerBill = async (req: authrequest, res: Response) => {
             take: +size
         });
 
-        const billsFormatted = ownerBill.map(b => ({
-            ...b,
-            id: b.id.toString(),
-            houseId: b.houseId.toString(),
-            amount: b.amount.toString(),
-        }));
-
         res.json({ 
             isSuccess: true,
             Message: "Successfuly list owner bill",
-            bill: billsFormatted,
+            bill: ownerBill,
             page,
             size
         });

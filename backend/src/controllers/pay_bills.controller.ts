@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+import { BillAction, PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 import { Response } from "express";
 import { IPay_bill_payload } from "../types/pay_bill.type";
@@ -172,6 +172,12 @@ export const payBill = async (req: authrequest, res: Response) => {
 export const listMyAllBills = async (req: authrequest, res: Response) => {
   try {
 
+    const { status } = req.params;
+
+    const page = req.query.page as string;
+    const size = req.query.size as string;
+    const skip = (+page - 1) * +size;
+
     const houseOwner = await prisma.house.findMany({
       where: {
         ownerId: req.user_id
@@ -183,7 +189,8 @@ export const listMyAllBills = async (req: authrequest, res: Response) => {
     for(let house of houseOwner) {
       const houseBills = await prisma.bill.findMany({
       where: {
-        houseId: house.id
+        houseId: house.id,
+        status: status as BillAction
       },
       include: {
         payments: {
@@ -192,27 +199,18 @@ export const listMyAllBills = async (req: authrequest, res: Response) => {
             amount: true
           }
         }
-      }
+      },
+      skip: skip,
+      take: +size
     });
 
     bills.push(...houseBills);
     }
 
-    const billsFormatted = bills.map(b => ({
-      ...b,
-      id: b.id.toString(),
-      houseId: b.houseId.toString(),
-      amount: b.amount.toString(),
-      payments: b.payments.map((p: any) => ({
-        ...p,
-        amount: p.amount.toString()
-      }))
-    }));
-
     res.status(200).json({
       isSuccess: true,
       Message: "Bills list successfully",
-      bill: billsFormatted
+      bill: bills
     });
     
   } catch (error) {

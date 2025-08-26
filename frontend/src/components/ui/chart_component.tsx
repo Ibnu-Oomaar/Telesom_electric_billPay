@@ -44,8 +44,8 @@ const useChartData = () => {
   
   const chartData =
   get_all_my_bill_state.data?.bill?.length > 0 ? get_all_my_bill_state.data?.bill?.map((bill) => ({
-          monthNumber: dayjs(bill.paidDate).month(),
-          month: dayjs(bill.paidDate).format("MMMM"),
+          monthNumber: dayjs(bill.dueDate).month(),
+          month: dayjs(bill.dueDate).format("MMMM"),
           payment: Number(bill.amount),
         }))
         .sort((a, b) => a.monthNumber - b.monthNumber)
@@ -63,7 +63,7 @@ const useChartData = () => {
 
 const chartConfig = {
   payment: {
-    label: "Amount $",
+    label: "Amount: $",
     color: "hsl(var(--chart-1))",
   },
   month: {

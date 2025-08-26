@@ -17,6 +17,12 @@ export interface Bill {
     payment:   Payment[];
 }
 
+export interface IList_myBills_body_response {
+    page: number;
+    status: string;
+    token: string;
+}
+
 export interface Payment {
     method: string;
     amount: number;

@@ -59,7 +59,11 @@ function Dashboard_user_detail() {
     dispatch(get_my_credit_balanceFn(token));
     dispatch(get_my_zaad_balanceFn(token));
     dispatch(get_my_edahan_balanceFn(token));
-    dispatch(get_all_my_bills_fn(token));
+    dispatch(get_all_my_bills_fn({
+      status: "Paid",
+      page: 1,
+      token: token
+    }));
   }
 }, [loginState.data?.user?.role, registerState.data?.user?.role]);
 
