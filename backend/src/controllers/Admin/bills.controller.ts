@@ -207,7 +207,8 @@ export const payBillByCash = async (req: authrequest, res: Response) => {
             },
               data: {
                 status: "PartiallyPaid",
-                paidDate: new Date()
+                paidDate: new Date(),
+                isDebt: true
               },
             });
         }

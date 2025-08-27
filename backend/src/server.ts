@@ -8,6 +8,8 @@ import code from "./routers/forgot.password.router";
 import pay from "./routers/pay_bill.router";
 import cookieParser from "cookie-parser";
 import adminRouter from "./routers/admin.router";
+import stripeRouter from "./routers/stripe.router";
+import stripeWebhook from "./helpers/stripe.webhook";
 dotenv.config();
 const app = express();
 const port = process.env.PORT
@@ -16,6 +18,7 @@ app.use(cors({
     origin: "http://localhost:2030",
     credentials: true
 }));
+app.use("/stripe", stripeWebhook);
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/users", user_router);
@@ -24,5 +27,6 @@ app.use("/api/message", awakening_router);
 app.use("/api/manage", adminRouter);
 app.use("/api/code", code);
 app.use("/api/bill", pay);
+app.use("/api/stripe", stripeRouter);
 
 app.listen(port, () => console.log(`Server is listening on port ${port}`))

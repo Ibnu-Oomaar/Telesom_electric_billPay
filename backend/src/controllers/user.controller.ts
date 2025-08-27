@@ -7,7 +7,8 @@ import { generate_access_token, generate_refresh_token } from "../helpers/jwt";
 import jwt from "jsonwebtoken"
 const prisma = new PrismaClient();
 const refresh_key = process.env.JWT_REFRESH_SECRET_KEY as string;
-
+import Stripe from "stripe";
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2025-07-30.basil" });
 
 
 export const register_user = async (req: Request, res: Response) => {
@@ -83,6 +84,21 @@ export const register_user = async (req: Request, res: Response) => {
                 credit_balance: 0,
                 zaad_balance: 0,
                 edahab_balance: 0
+            }
+        });
+
+        const stripeCustomer = await stripe.customers.create({
+            email: data.email,
+            name: `${data.first_name} ${data.last_name}`,
+            phone: data.phone_number,
+        });
+
+        await prisma.users.update({
+            where: { 
+                id: user.id 
+            },
+            data: { 
+                stripeCustomerId: stripeCustomer.id 
             }
         });
 

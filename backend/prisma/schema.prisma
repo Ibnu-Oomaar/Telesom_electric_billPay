@@ -38,11 +38,11 @@ model Users {
   haveHouse Boolean @default(false)
   created_At DateTime @default(now())
   role ROLE @default(USER)
+  stripeCustomerId String? @unique
   comment Comments[]
   awakening Awakening[]
   balance Balance?
   verificationCode VerificationCode?
-
   houses House[]      
   payments Payment[]
 }
@@ -87,10 +87,8 @@ model House {
   houseNumber  String?
   floors       Int?
   status       HouseAction   @default(Active)
-  
   owner        Users?   @relation(fields: [ownerId], references: [id])
   ownerId      String
-
   bills        Bill[]
   createdAt    DateTime @default(now())
 }

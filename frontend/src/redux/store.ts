@@ -13,7 +13,7 @@ import { forgot_password_slice } from './slice/forgot_password.slice'
 import { verify_code_slice } from './slice/verify_code.slice'
 import { reset_password_slice } from './slice/reset_password.slice'
 import { get_all_my_bill_slice } from './slice/my_bills.slice'
-import { pay_bill_slice } from './slice/pay_bill.slice'
+import { pay_bill_by_stripeSlice } from './slice/pay_bill_by_stripe.slice'
 import { get_my_credit_balance_slice } from './slice/get_my_credit_balance.slice'
 import { get_my_zaad_balance_slice } from './slice/get_my_zaad_balance.slice'
 import { get_my_edahan_balance_slice } from './slice/get_my_edahab_balance.slice'
@@ -68,7 +68,7 @@ export const store = configureStore({
     forgot_password_slice: forgot_password_slice.reducer,
     verify_code_slice: verify_code_slice.reducer,
     reset_password_slice: reset_password_slice.reducer,
-    pay_bill_slice: pay_bill_slice.reducer,
+    pay_bill_by_stripeSlice: pay_bill_by_stripeSlice.reducer,
     pay_bill_by_zaad_slice: pay_bill_by_zaad_slice.reducer,
     pay_bill_by_edahab_slice: pay_bill_by_edahab_slice.reducer,
     get_all_my_bill_slice: get_all_my_bill_slice.reducer,
