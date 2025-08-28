@@ -15,26 +15,31 @@ function PayBillByCredit() {
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillState = useSelector((state: RootState) => state.pay_bill_by_stripeSlice);
-
-  const userId = loginState.data?.user?.id || registerState.data?.user?.id;
   const token = loginState.data?.token || registerState.data?.token;
 
-  const amount = 50;
+  const amount = 33;
+  const billId = "";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!stripe || !elements) return;
 
-    dispatch(pay_bill_by_stripe_fn({ amount, userId: userId, token: token }));
+    dispatch(pay_bill_by_stripe_fn({ amount, billId: billId, token: token }));
   };
 
   useEffect(() => {
+    if(payBillState.data.Message) {
+      toast.success(payBillState.data.Message);
+    }
+    if(payBillState.error) {
+      toast.error(payBillState.error);
+    }
     const payWithStripe = async () => {
-      if (payBillState.clientSecret) {
+      if (payBillState.data.clientSecret) {
         const cardElement = elements?.getElement(CardElement);
         if (!cardElement || !stripe) return;
 
-        const { error, paymentIntent } = await stripe.confirmCardPayment(payBillState.clientSecret, {
+        const { error, paymentIntent } = await stripe.confirmCardPayment(payBillState.data.clientSecret, {
           payment_method: { card: cardElement },
         });
 
@@ -47,7 +52,7 @@ function PayBillByCredit() {
       }
     };
     payWithStripe();
-  }, [payBillState.clientSecret, stripe, elements, dispatch]);
+  }, [payBillState, stripe, elements]);
 
   return (
     <div className="pay-bill-dashboard bg-white dark:bg-gray-900">

@@ -59,6 +59,7 @@ export interface User {
     bio: string;
     created_At:   Date;
     role: string;
+    stripeCustomerId: string;
 }
 
 export interface ILogin_user_body {

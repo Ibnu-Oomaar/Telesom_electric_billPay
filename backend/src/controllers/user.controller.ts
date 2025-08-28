@@ -8,7 +8,7 @@ import jwt from "jsonwebtoken"
 const prisma = new PrismaClient();
 const refresh_key = process.env.JWT_REFRESH_SECRET_KEY as string;
 import Stripe from "stripe";
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: "2025-07-30.basil" });
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 
 
 export const register_user = async (req: Request, res: Response) => {
