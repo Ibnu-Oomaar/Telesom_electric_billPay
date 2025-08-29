@@ -25,7 +25,7 @@ stripeWebhook.post("/webhook", express.raw({ type: "application/json" }), async 
     const user = await prisma.users.findUnique({ where: { stripeCustomerId: customerId } });
     if (!user) return res.json({ received: true });
 
-    const billId = paymentIntent.description?.split(" ")[3]; 
+    const billId = paymentIntent.metadata.billId; 
     if (!billId) return res.json({ received: true });
 
     const bill = await prisma.bill.findUnique({
@@ -48,7 +48,7 @@ stripeWebhook.post("/webhook", express.raw({ type: "application/json" }), async 
     await prisma.bill.update({
       where: { id: bill.id },
       data: {
-        status: totalPaid + bill.amount === paymentIntent.amount ? "Paid" : "PartiallyPaid",
+        status: totalPaid >= bill.amount ? "Paid" : "PartiallyPaid",
         paidDate: new Date(),
       },
     });

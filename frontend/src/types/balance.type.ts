@@ -27,7 +27,7 @@ export interface ITransfer_money_body {
 
 export interface Sim_body {
     phone_number: string;
-    amount: number;
+    amount: string;
     secret_key: string;
     billId: string;
     method: string;

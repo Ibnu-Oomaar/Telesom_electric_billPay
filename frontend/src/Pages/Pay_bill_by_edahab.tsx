@@ -15,7 +15,6 @@ function Pay_bill_by_edahab() {
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillByEdahab = useSelector((state: RootState) => state.pay_bill_by_edahab_slice);
-  const amount = 28;
 
   const handleAddNumber = (num: string) => {
     formik.setFieldValue("phone_number", formik.values.phone_number + num);
@@ -31,7 +30,7 @@ function Pay_bill_by_edahab() {
   const formik = useFormik({
     initialValues: {
       phone_number: "",
-      amount: amount,
+      amount: "",
       secret_key: "",
       billId: "",
       method: "Edahab",
@@ -45,7 +44,9 @@ function Pay_bill_by_edahab() {
     },
     validationSchema: yup.object({
       phone_number: yup.string().matches(/^\d{10}$/, "Phone number must be a valid digit & 10 characters").required("Phone number is required"),
-      secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!")
+      secret_key: yup.string().matches(/^\d+$/, "Secret key must be a valid digit").min(4, "Secret key must be 4 characters").max(4, "Secret key must be 4 characters").required("Secret key is required!"),
+      amount: yup.string().matches(/^\d+$/, "Amount must be a valid digit").length(2).required("Amount is required!"),
+      billId: yup.string().required("Bill id is required!")
     })
   });
 
@@ -75,6 +76,16 @@ function Pay_bill_by_edahab() {
               Secret key
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />
             <p className="text-red-500 font-bold">{formik.touched.secret_key && formik.errors.secret_key}</p>
+            </div>
+            <div className="input-box">
+              Amount
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="amount" value={formik.values.amount} placeholder="Enter secret key" />
+            <p className="text-red-500 font-bold">{formik.touched.amount && formik.errors.amount}</p>
+            </div>
+            <div className="input-box">
+              Bill id
+            <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="billId" value={formik.values.billId} placeholder="Enter secret key" />
+            <p className="text-red-500 font-bold">{formik.touched.billId && formik.errors.billId}</p>
             </div>
             <Button type="submit">{payBillByEdahab.loading ? <Spinner />: "Send"}</Button>
           </div>

@@ -4,16 +4,16 @@ import { PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 const prisma = new PrismaClient();
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
 
 export const createPaymentIntent = async (req: authrequest, res: Response) => {
   try {
-    const { amount, billId } = req.body;
+    const { amount, billId }: {amount: string, billId: string} = req.body;
 
-    if (isNaN(amount) || amount <= 0) {
+    if (isNaN(Number(amount)) || Number(amount) <= 0) {
       res.status(400).json({ 
         isSuccess: false, 
-        Message: "amount must be a positive number" 
+        Message: "Amount must be a valid digit & you can't pay with $0" 
       });
 
       return;
@@ -44,6 +44,7 @@ export const createPaymentIntent = async (req: authrequest, res: Response) => {
          payments: true 
       },
     });
+
     if (!bill) { 
       res.status(404).json({ 
         isSuccess: false, 
@@ -52,8 +53,17 @@ export const createPaymentIntent = async (req: authrequest, res: Response) => {
       return;
     }
 
+    if(bill.status === "Paid") {
+      res.status(404).json({
+        isSuccess: false,
+        Message: "This bill is already paid"
+      });
+
+      return;
+    }
+
     const totalPaid = bill.payments.reduce((sum, p) => sum + p.amount, 0);
-    if (totalPaid + amount > bill.amount) {
+    if (totalPaid + Number(amount) > bill.amount) {
       res.status(400).json({
         isSuccess: false,
         Message: `Payment exceeds bill amount. Remaining to pay: $${bill.amount - totalPaid}`,
@@ -72,11 +82,11 @@ export const createPaymentIntent = async (req: authrequest, res: Response) => {
     }
 
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: amount * 100,
+      amount: Number(amount) * 100,
       currency: "usd",
       customer: user.stripeCustomerId,
       payment_method_types: ["card"],
-      description: `Payment for bill ${bill.id}`,
+      metadata: {billId: bill.id.toString()},
     });
 
     res.status(200).json({
