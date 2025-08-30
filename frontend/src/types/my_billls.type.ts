@@ -41,3 +41,13 @@ export interface IPay_bill_body {
     token: string;
 }
 
+export interface myAllStatisticsBillsResponse {
+     isSuccess: boolean;
+     Message: string;
+     data: IStatisticItem[];
+}
+ 
+export interface IStatisticItem {
+  month: string;
+  amount: number;
+}

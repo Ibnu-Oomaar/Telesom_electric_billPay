@@ -221,3 +221,53 @@ export const listMyAllBills = async (req: authrequest, res: Response) => {
     });
   }
 }
+
+export const myAllStatisticsBills = async (req: authrequest, res: Response) => {
+  try {
+    
+    const now = new Date();
+    const userId = req.user_id;
+
+    const rows = await prisma.$queryRaw<
+      { month: Date; total: number }[]
+    >`
+      SELECT
+        date_trunc('month', "paymentDate") AS month,
+        COALESCE(SUM(amount), 0) AS total
+      FROM "Payment"
+      WHERE "userId" = ${userId}
+        AND "paymentDate" >= date_trunc('month', CURRENT_DATE) - INTERVAL '5 months'
+        AND "paymentDate" <  date_trunc('month', CURRENT_DATE) + INTERVAL '1 month'
+      GROUP BY 1
+      ORDER BY 1 ASC;
+    `;
+
+    const buckets: { month: string; amount: number }[] = [];
+    for (let i = -5; i <= 0; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      const monthName = d.toLocaleString("en-US", { month: "long" });
+
+      const row = rows.find(r =>
+        r.month.toISOString().slice(0, 7) === d.toISOString().slice(0, 7)
+      );
+
+      buckets.push({
+        month: monthName,
+        amount: row?.total ?? 0
+      });
+    }
+
+    res.status(200).json({
+      isSuccess: true,
+      Message: "Statistics fetched successfully",
+      data: buckets
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      isSuccess: false,
+      Message: "Oops! Something went wrong with the server!"
+    });
+  }
+};

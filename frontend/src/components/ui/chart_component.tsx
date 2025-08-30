@@ -2,11 +2,6 @@
 
 import { TrendingUp } from "lucide-react"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
-import dayjs from "dayjs"
-import relativeTime from "dayjs/plugin/relativeTime"
-import { useSelector } from "react-redux"
-import { RootState } from "@/redux/store"
-
 import {
   Card,
   CardContent,
@@ -21,72 +16,34 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart"
+import { useSelector } from "react-redux"
+import { RootState } from "@/redux/store"
 
-dayjs.extend(relativeTime)
-
-const useChartData = () => {
-  const get_all_my_bill_state = useSelector((state: RootState) => state.get_all_my_bill_slice);
-
-  const defaultChartData = [
-    { month: "January", payment: 10, },
-    { month: "February", payment: 35 },
-    { month: "March", payment: 29 },
-    { month: "April", payment: 55 },
-    { month: "May", payment: 100 },
-    { month: "June", payment: 60 },
-    { month: "July", payment: 66 },
-    { month: "August", payment: 22 },
-    { month: "September", payment: 44 },
-    { month: "October", payment: 83 },
-    { month: "November", payment: 59 },
-    { month: "December", payment: 15 },
-  ]
-  
-  const chartData =
-  get_all_my_bill_state.data?.bill?.length > 0 ? get_all_my_bill_state.data?.bill?.map((bill) => ({
-          monthNumber: dayjs(bill.dueDate).month(),
-          month: dayjs(bill.dueDate).format("MMMM"),
-          payment: Number(bill.amount),
-        }))
-        .sort((a, b) => a.monthNumber - b.monthNumber)
-        .map(({ month, payment }) => ({ month, payment })) 
-    : defaultChartData
-
-
-  const highestMonth = chartData.reduce(
-    (max, current) => (current.payment > max.payment ? current : max),
-    { month: "", payment: 0 }
-  )
-
-  return { chartData, highestMonth }
-}
+export const description = "Billing amounts for the last 6 months"
 
 const chartConfig = {
-  payment: {
-    label: "Amount: $",
-    color: "hsl(var(--chart-1))",
-  },
-  month: {
-    label: "Time",
-    color: "hsl(var(--chart-2))",
+  amount: {
+    label: "Bill Amount",
+    color: "var(--chart-1)",
   },
 } satisfies ChartConfig
 
-export function Component() {
-  const { chartData, highestMonth } = useChartData()
+export function ChartAreaDefault() {
+  const myAllStatisticsBillsState = useSelector(
+    (state: RootState) => state.myAllStatisticsBillsSlice
+  )
+
+  const chartData = myAllStatisticsBillsState.data?.data || []
 
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Bill Analysis Over 12 Months</CardTitle>
-        <CardDescription>
-          Showing the amount paid for each month
-        </CardDescription>
+        <CardTitle>Billing Statistics</CardTitle>
+        <CardDescription>Showing billing amounts for the last 6 months</CardDescription>
       </CardHeader>
       <CardContent>
         <ChartContainer config={chartConfig}>
           <AreaChart
-            accessibilityLayer
             data={chartData}
             margin={{ left: 12, right: 12 }}
           >
@@ -100,15 +57,14 @@ export function Component() {
             />
             <ChartTooltip
               cursor={false}
-              content={<ChartTooltipContent indicator="dot" />}
+              content={<ChartTooltipContent indicator="line" />}
             />
             <Area
-              dataKey="payment"
+              dataKey="amount"
               type="natural"
-              fill="var(--color-payment)"
+              fill="var(--chart-1)"
               fillOpacity={0.4}
-              stroke="var(--color-payment)"
-              stackId="a"
+              stroke="var(--chart-1)"
             />
           </AreaChart>
         </ChartContainer>
@@ -116,11 +72,11 @@ export function Component() {
       <CardFooter>
         <div className="flex w-full items-start gap-2 text-sm">
           <div className="grid gap-2">
-            <div className="flex items-center gap-2 font-medium leading-normal">
-              The highest amount paid was in {highestMonth.month} with a value of ${highestMonth.payment} <TrendingUp className="h-4 w-4" />
+            <div className="flex items-center gap-2 leading-none font-medium">
+              Trending up by 5.2% this month <TrendingUp className="h-4 w-4" />
             </div>
-            <div className="flex items-center gap-2 leading-normal text-muted-foreground">
-              Data analyzed from bills stored in the system
+            <div className="text-muted-foreground flex items-center gap-2 leading-none">
+              Last 6 months
             </div>
           </div>
         </div>

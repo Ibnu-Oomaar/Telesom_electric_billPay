@@ -1,4 +1,3 @@
-import { Component } from "@/components/ui/chart_component";
 import "../Styles/Pages/admin&user_dash_board.scss"
 import { BsCreditCard2Front } from "react-icons/bs";
 import { FaMoneyBill, FaSimCard, FaUser } from "react-icons/fa";
@@ -40,6 +39,8 @@ import {
 } from "@/components/ui/popover"
 import { LuEyeClosed } from "react-icons/lu";
 import dayjs from "dayjs";
+import { myAllStatisticsBillsFn } from "@/redux/slice/myAllStatisticsBills.slice";
+import { ChartAreaDefault } from "@/components/ui/chart_component";
 
 function Dashboard_user_detail() {
 
@@ -59,6 +60,7 @@ function Dashboard_user_detail() {
     dispatch(get_my_credit_balanceFn(token));
     dispatch(get_my_zaad_balanceFn(token));
     dispatch(get_my_edahan_balanceFn(token));
+    dispatch(myAllStatisticsBillsFn(token))
     dispatch(get_all_my_bills_fn({
       status: "Paid",
       page: 1,
@@ -192,7 +194,7 @@ function Dashboard_user_detail() {
           </div>
         </div>
 
-        <Component />
+        <ChartAreaDefault />
 
     </div>}
     </div>

@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import { Request, Response } from "express";
+import { Response } from "express";
 import { PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 const prisma = new PrismaClient();
