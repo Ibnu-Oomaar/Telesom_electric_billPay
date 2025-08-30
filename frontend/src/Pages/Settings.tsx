@@ -52,7 +52,6 @@ import { TbBuildingEstate } from "react-icons/tb";
 import { update_user_details_fn } from "@/redux/slice/update_user_details.slice";
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch"
-import { Theme } from "@/components/theme";
 import { delete_userFn, deleteUser } from "@/redux/slice/delete_user.slice";
 import { useNavigate } from "react-router-dom";
 import { change_passwordFn } from "@/redux/slice/chnage_password.slice";
@@ -263,7 +262,6 @@ function Settings() {
         <div className="middle">
           <div className="piece h-[50vh] bg-white dark:bg-black">
             <h2 className="flex items-center gap-2">Account <MdOutlineManageAccounts className="text-[1.8rem]" /></h2>
-            <Theme />
           <div className="account">
             <h1>Payment information:</h1>
             <div className="flex justify-between">
