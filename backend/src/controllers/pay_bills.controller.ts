@@ -2,6 +2,7 @@ import { BillAction, PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 import { Response } from "express";
 import { IPay_bill_payload } from "../types/pay_bill.type";
+import PDFDocument from "pdfkit";
 
 const prisma = new PrismaClient();
 
@@ -270,4 +271,100 @@ export const myAllStatisticsBills = async (req: authrequest, res: Response) => {
       Message: "Oops! Something went wrong with the server!"
     });
   }
+};
+
+export const downloadBillPdf = async (req: authrequest, res: Response) => {
+  try {
+    const { billId } = req.params;
+
+    const bill = await prisma.bill.findUnique({
+      where: { 
+        id: billId 
+      },
+      include: {
+        house: { 
+          include: { 
+            owner: {
+              select: {
+                first_name: true,
+                last_name: true
+              }
+            } 
+          } 
+        },
+        payments: true,
+      }
+    });
+
+    if (!bill) {
+      res.status(404).json({ 
+        isSuccess: false,
+        Message: "Bill not found!" 
+      });
+
+      return;
+    }
+
+    const user = bill.house.owner;
+    const totalPaid = bill.payments.reduce((sum, p) => sum + p.amount, 0);
+
+    const doc = new PDFDocument({ margin: 50 });
+    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Disposition", `attachment; filename=bill_${bill.id}.pdf`);
+    doc.pipe(res);
+
+    doc.fontSize(20).fillColor("black").text("Telesom", 50, 50, { continued: true });
+    doc.fillColor("red").text("Pay");
+    doc.fillColor("black").fontSize(16).text("RECEIPT VOUCHER", { align: "right" });
+    doc.fontSize(10).text("Reliable energy you can trust", { align: "right" });
+
+    doc.moveDown(2);
+
+    const boxY = 150;
+    doc.fontSize(12).fillColor("black");
+    doc.text(`Invoice No: ${bill.id}`, 50, boxY);
+    doc.text(`Bill Amount: ${bill.amount}`, 50, boxY + 40);
+    doc.text(`Paid: ${totalPaid}`, 50, boxY + 80);
+    doc.text(`Discount: __________`, 50, boxY + 120);
+
+    doc.moveDown(5);
+
+    doc.text(`Customer Name: ${user?.first_name} ${user?.last_name}`);
+    doc.text(`Amount in Words: ${totalPaid} $`);
+    doc.moveDown();
+
+    const methods = ["Credit-card", "Zaad", "Edahab", "Cash"];
+    methods.forEach((m) => {
+      const checked = bill.payments.some(p => p.method === m);
+      doc.text(`${checked ? "ku bixiyay" : " "} ${m}`);
+    });
+
+    doc.moveDown(2);
+    doc.fontSize(12).text("TELESOMPAY COMPANY", { align: "center" });
+    doc.fontSize(10).text(`${new Date().toLocaleDateString()} - Hargeisa, Somaliland`, { align: "center" });
+    doc.text("Call center: 2033, E: TelesomPay@gmail.com", { align: "center" });
+
+    if (bill.status === "Unpaid") {
+      doc.addPage();
+      doc.fontSize(12).fillColor("red").text(`
+masuul adaa ka ah wixii ka yimaada gurigaaga dhexdiisa
+
+Dogniin! Fara fareynta saacadawaa ganaax lacageed iyo adeega electrika oo lagaa jari doono
+
+Fadlan ku bixi biilka 5 maalmood gudahood, hadii aad ku bixin weydo mudadaas waa lagaa jarayaa korontada mahadsanid.
+
+FG: fadlan macmiil ku bixi biilka merchant numberada shirkada ee kala ah:
+Edahab: 56626
+Zaad: 500409
+`);}
+
+    doc.end();
+
+  } catch (error) {
+      console.log(error);
+      res.status(500).json({
+          isSuccess: false,
+          Message: "Opps! Something went wrong with the server!"
+      });
+    }
 };

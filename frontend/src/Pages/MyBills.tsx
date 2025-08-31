@@ -31,6 +31,7 @@ import relativeTime from "dayjs/plugin/relativeTime"
 import dayjs from "dayjs";
 import { LuEyeClosed } from "react-icons/lu";
 import { Button } from "@/components/ui/button"
+import { downloadBillPDF_fn } from "@/redux/slice/bill.pdf.slice"
   
 dayjs.extend(relativeTime);
 
@@ -65,7 +66,7 @@ function MyBills() {
       }
   return (
     <div className="my_bills bg-white dark:bg-gray-900">
-      <div className="form w-full flex justify-end">
+      <div className="form w-full flex gap-4 justify-end">
         <Select onValueChange={(value) => setSelected(value)}>
       <SelectTrigger className="w-[180px] border-2">
         <SelectValue placeholder="Select a status" />
@@ -97,8 +98,9 @@ function MyBills() {
               <Popover>
                 <PopoverTrigger>
                   <LuEyeClosed className="text-[2rem]" /></PopoverTrigger>
-                    <PopoverContent>
-                      <label className="px-4 py-2 rounded-full bg-gray-800">Bill id:</label> {u.id}
+                    <PopoverContent className="grid gap-6">
+                      <div><label className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800">Bill id:</label> {u.id}</div>
+                      <Button onClick={() => dispatch(downloadBillPDF_fn({billId: u.id, token: token}))}>Download PDF</Button>
                     </PopoverContent>
                   </Popover>
             </TableCell>

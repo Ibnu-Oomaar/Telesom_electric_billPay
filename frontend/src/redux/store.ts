@@ -48,6 +48,7 @@ import { latestRegistersSlice } from './slice/admin/latest_registers.slice'
 import { latestBillsSlice } from './slice/admin/latest_bill.slice'
 import { managePayBillByCashSlice } from './slice/admin/manage_pay_bill_by_cash.slice'
 import { myAllStatisticsBillsSlice } from './slice/myAllStatisticsBills.slice'
+import { billPDFSlice } from './slice/bill.pdf.slice'
 
 export const store = configureStore({
   reducer: {
@@ -100,6 +101,7 @@ export const store = configureStore({
     latestBillsSlice: latestBillsSlice.reducer,
     managePayBillByCashSlice: managePayBillByCashSlice.reducer,
     myAllStatisticsBillsSlice: myAllStatisticsBillsSlice.reducer,
+    billPDFSlice: billPDFSlice.reducer,
   },
 })
 

@@ -20,13 +20,15 @@ function PayBillByCredit() {
   const payBillState = useSelector((state: RootState) => state.pay_bill_by_stripeSlice);
   const token = loginState.data?.token || registerState.data?.token || "";
 
+  const isDarkMode = document.documentElement.classList.contains("dark");
+
   const inputStyle = {
   style: {
     base: {
       fontSize: "16px",
-      color: "#fff",
+      color: isDarkMode ? "#fff" : "#000",
       "::placeholder": {
-        color: "#a0aec0",
+        color: isDarkMode ? "#fff" : "#000",
       },
       fontFamily: "Arial, sans-serif",
       padding: "12px",
@@ -132,10 +134,7 @@ useEffect(() => {
     </div>
 
     <button
-      type="submit"
-      disabled={payBillState.loading}
-      className="text-white bg-rose-600 hover:bg-rose-700 px-4 py-2 rounded"
-    >
+      type="submit" disabled={payBillState.loading} className="text-white bg-rose-600 hover:bg-rose-700 px-4 py-2 rounded justify-center items-center flex">
       {payBillState.loading ? <Spinner /> : "Pay"}
     </button>
           </form>

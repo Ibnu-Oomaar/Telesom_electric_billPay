@@ -1,7 +1,6 @@
 import Window from "@/components/Window"
 import "../Styles/Pages/dash_board.scss"
 import { Outlet } from "react-router-dom"
-import Footer from "@/components/Footer"
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { get_all_awakeningFn } from "@/redux/slice/list_all_awakening_message.slice";
@@ -29,7 +28,6 @@ function Dashboard() {
       <Outlet />
       </div>
       </div>
-      <Footer />
     </div>
   )
 }
