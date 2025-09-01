@@ -10,6 +10,7 @@ export interface ICreate_house_payload {
   }
 
 export interface IUpdate_house_payload {
+  id: string;
   meterNumber: string;   
   address: string;    
   houseNumber?: string;  

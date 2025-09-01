@@ -33,7 +33,6 @@ import { managelistAllHousesSlice } from './slice/admin/manage_list_houses.slice
 import { manageDeleteHouseSlice } from './slice/admin/manage_delete_house.slice'
 import { manageSearchHouseSlice } from './slice/admin/manage_search_house.slice'
 import { manageOwnerHouseSlice } from './slice/admin/manage_list_owner_house.slice'
-import { manageUpdateHouseSlice } from './slice/admin/manage_update_house.slice'
 import { manageAddHouseSlice } from './slice/admin/manage_add_house.slice'
 import { manageListAllBillsSlice } from './slice/admin/manage_list_bills.slice'
 import { manageSearchBillsSlice } from './slice/admin/manage_search_bill.slice'
@@ -86,7 +85,6 @@ export const store = configureStore({
     manageDeleteHouseSlice: manageDeleteHouseSlice.reducer,
     manageSearchHouseSlice: manageSearchHouseSlice.reducer,
     manageOwnerHouseSlice: manageOwnerHouseSlice.reducer,
-    manageUpdateHouseSlice: manageUpdateHouseSlice.reducer,
     manageAddHouseSlice: manageAddHouseSlice.reducer,
     manageListAllBillsSlice: manageListAllBillsSlice.reducer,
     manageSearchBillsSlice: manageSearchBillsSlice.reducer,

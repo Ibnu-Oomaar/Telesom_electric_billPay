@@ -47,8 +47,8 @@ function Manage_add_new_house() {
     validationSchema: yup.object({
       phone_number: yup.string().matches(/^\d{10}$/, "Phone number must be a valid digit & 10 characters").required("Phone number is required"),
       meterNumber: yup.string().length(8, "Mater number must be 8 charecters").required("Meter number is required"),
-      houseNumber: yup.string().length(10, "House number must be 10 charecters"),
-      floors: yup.number().min(1, "Floors must be at least 1"),
+      houseNumber: yup.string().matches(/^\d+$/, "House number must be a valid digit").length(10, "House number must be 10 charecters"),
+      floors: yup.string().matches(/^\d+$/, "Floors must be a valid digit").min(1, "Floors must be at least 1"),
       status: yup.string().required("Status is required"),
       address: yup.string().required("Address is required"),
     })

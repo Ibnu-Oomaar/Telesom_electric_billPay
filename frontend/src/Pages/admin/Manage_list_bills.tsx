@@ -46,12 +46,12 @@ import * as yup from "yup"
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime"
 import { useNavigate, useParams } from "react-router-dom";
-import { FiEdit } from "react-icons/fi";
 import { manageListAllBillsFn } from "@/redux/slice/admin/manage_list_bills.slice";
 import { manageSearchBillsFn, resetManageSearchBill } from "@/redux/slice/admin/manage_search_bill.slice";
 import { manageOwnerBillFn, resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
 import { manageDeleteBillFn, resetManageDeleteBill } from "@/redux/slice/admin/manage_delete_bill.slice";
 import { LuEyeClosed } from "react-icons/lu";
+import { downloadBillPDF_fn } from "@/redux/slice/bill.pdf.slice";
 
 dayjs.extend(relativeTime);
 
@@ -66,6 +66,7 @@ function Manage_list_bills() {
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchBillsSlice);
     const ownerBill = useSelector((state: RootState) => state.manageOwnerBillSlice);
+    const pdf = useSelector((state: RootState) => state.billPDFSlice);
     const token = loginState.data.token || registerState.data.token;
     const Bills = searchState.data.bill ? searchState.data?.bill : ownerBill.data.bill ? ownerBill.data?.bill : AllBills.data?.bill || [];
 
@@ -80,7 +81,6 @@ function Manage_list_bills() {
         const data = {
           ...value,
         }
-        console.log("Searching bill id:", value.id);
 
         dispatch(manageSearchBillsFn(data));
       },
@@ -218,8 +218,14 @@ function Manage_list_bills() {
               <Popover>
                 <PopoverTrigger>
                   <LuEyeClosed className="text-[2rem]" /></PopoverTrigger>
-                    <PopoverContent>
-                      <label className="px-4 py-2 rounded-full text-white bg-gray-800">Bill id:</label> {u.id}
+                    <PopoverContent className="grid gap-4">
+                      <div className="flex justify-center items-center gap-2">
+                        <label onClick={() => {
+                          navigator.clipboard.writeText(u.id),
+                          toast.success("Copied")
+                        }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer">Bill id:</label> 
+                        {u.id}</div>
+                        <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn({billId: u.id, token: token}))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
                     </PopoverContent>
                   </Popover>
             </TableCell>
@@ -253,27 +259,7 @@ function Manage_list_bills() {
                             </AlertDialogFooter>
                           </AlertDialogContent>
                         </AlertDialog>
-                      <AlertDialog>
-                      <AlertDialogTrigger className="px-4 py-1 flex justify-start items-center duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                        Update bill:
-                        <FiEdit className="text-yellow-600 cursor-pointer ml-20" />
-                        </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Update Bill Details</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction className="bg-red-500 hover:bg-red-600 text-white">
-                                Save
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                        <div onClick={() => navigate(`/dash_board/pay_bill_by_cash/${u.id}`)} className="px-4 py-1 flex justify-start items-center duration-200 rounded-full cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">Pay pay cash</div>
+                        <div onClick={() => navigate(`/dash_board/pay_bill_by_cash/${u.id}`)} className="px-4 py-1 flex justify-start items-center duration-200 rounded-full cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700">Pay bill by cash</div>
                         </div>
                   </PopoverContent>
               </Popover>

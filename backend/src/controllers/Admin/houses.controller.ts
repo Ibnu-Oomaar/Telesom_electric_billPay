@@ -86,7 +86,7 @@ export const getAllHouses = async (req: authrequest, res: Response) => {
         const houses = await prisma.house.findMany({ 
             where: {
                 status: status
-            }, 
+            },
             skip: skip,
             take: +size
         });
@@ -174,55 +174,6 @@ export const searchHouse = async (req: authrequest, res: Response) => {
         });
 
     } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    }
-};
-
-
-export const updateHouse = async (req: authrequest, res: Response) => {
-  try {
-
-    const data: IUpdate_house_payload = req.body;
-
-    const house = await prisma.house.findUnique({ 
-        where: { 
-            meterNumber: data.meterNumber
-        } 
-    });
-
-    if (!house) {
-        res.status(404).json({ 
-            isSuccess: false,
-            Message: "House not found!"
-        });
-
-        return;
-    }
-
-    await prisma.house.update({
-      where: { 
-        meterNumber: data.meterNumber
-       },
-        data: { 
-            meterNumber: data.meterNumber,
-            address: data.address,
-            houseNumber: data.houseNumber,
-            floors: data.floors,
-            status: data.status,
-            ownerId: data.ownerId 
-        },
-    });
-
-    res.status(200).json({
-        isSuccess: true,
-        Message: "House detail updated successfully",
-    });
-
-  } catch (error) {
         console.log(error)
         res.status(500).json({
             isSuccess: false,

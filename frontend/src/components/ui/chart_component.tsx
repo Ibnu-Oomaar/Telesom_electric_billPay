@@ -23,7 +23,7 @@ export const description = "Billing amounts for the last 6 months"
 
 const chartConfig = {
   amount: {
-    label: "Bill Amount",
+    label: "Bill Amount: $",
     color: "var(--chart-1)",
   },
 } satisfies ChartConfig
@@ -52,6 +52,7 @@ export function ChartAreaDefault() {
               dataKey="month"
               tickLine={false}
               axisLine={false}
+              padding={{left: 12, right: 12}}
               tickMargin={8}
               tickFormatter={(value) => value.slice(0, 3)}
             />

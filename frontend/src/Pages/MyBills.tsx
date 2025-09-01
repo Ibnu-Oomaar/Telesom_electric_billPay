@@ -32,6 +32,7 @@ import dayjs from "dayjs";
 import { LuEyeClosed } from "react-icons/lu";
 import { Button } from "@/components/ui/button"
 import { downloadBillPDF_fn } from "@/redux/slice/bill.pdf.slice"
+import { toast } from "sonner"
   
 dayjs.extend(relativeTime);
 
@@ -43,7 +44,8 @@ function MyBills() {
   const registerState = useSelector((state: RootState) => state.registerSlice);
   const token = loginState.data.token || registerState.data.token;
   const [select, setSelected] = useState("");
-  const [page, setPage] = useState(1)
+  const [page, setPage] = useState(1);
+  const pdf = useSelector((state: RootState) => state.billPDFSlice);
   const totalPaid = get_all_my_bill_state.data?.bill?.flatMap(bill => bill.payment || [])?.reduce((sum, p) => sum + Number(p.amount || 0), 0) || 0;
   const myBills = [...(get_all_my_bill_state.data?.bill || [])]
   
@@ -99,8 +101,13 @@ function MyBills() {
                 <PopoverTrigger>
                   <LuEyeClosed className="text-[2rem]" /></PopoverTrigger>
                     <PopoverContent className="grid gap-6">
-                      <div><label className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800">Bill id:</label> {u.id}</div>
-                      <Button onClick={() => dispatch(downloadBillPDF_fn({billId: u.id, token: token}))}>Download PDF</Button>
+                      <div className="flex justify-center items-center gap-2">
+                        <label onClick={() => {
+                          navigator.clipboard.writeText(u.id),
+                          toast.success("Copied")
+                        }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer">Bill id:</label> 
+                        {u.id}</div>
+                      <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn({billId: u.id, token: token}))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
                     </PopoverContent>
                   </Popover>
             </TableCell>

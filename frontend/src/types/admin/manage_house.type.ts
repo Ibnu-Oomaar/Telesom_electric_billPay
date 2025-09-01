@@ -53,15 +53,6 @@ export interface IManageUpdateHouseResponse {
     isSuccess: boolean;
     Message: string;
 }
-export interface IManageUpdateHouseBody {
-  meterNumber: string;   
-  address: string;    
-  houseNumber?: string;  
-  floors?: number;       
-  status: string;        
-  ownerId?: string;
-  token: string;      
-}
 
 export interface IManageAddHouseBody {
   phone_number: string;

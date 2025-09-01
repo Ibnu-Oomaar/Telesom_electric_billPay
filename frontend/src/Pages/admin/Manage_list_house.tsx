@@ -50,7 +50,6 @@ import relativeTime from "dayjs/plugin/relativeTime"
 import { manageSearchHouseFn, resetManageSearchHouse } from "@/redux/slice/admin/manage_search_house.slice";
 import { useNavigate, useParams } from "react-router-dom";
 import { manageOwnerHouseFn, resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
-import { FiEdit } from "react-icons/fi";
 import { resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
 
 dayjs.extend(relativeTime);
@@ -233,26 +232,6 @@ function Manage_list_houses() {
                                 token: token
                               }))} className="bg-red-500 hover:bg-red-600 text-white">
                                 Delete
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
-                      <AlertDialog>
-                      <AlertDialogTrigger className="px-4 py-1 flex justify-start items-center duration-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                        Update house:
-                        <FiEdit className="text-yellow-600 cursor-pointer ml-20" />
-                        </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Update House Details</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction className="bg-red-500 hover:bg-red-600 text-white">
-                                Save
                               </AlertDialogAction>
                             </AlertDialogFooter>
                           </AlertDialogContent>

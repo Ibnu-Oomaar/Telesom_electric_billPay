@@ -345,53 +345,6 @@ export const searchBill = async (req: authrequest, res: Response) => {
     }
 };
 
-export const updateBill = async (req: authrequest, res: Response) => {
-  try {
-
-    const data: IUpdate_bill_payload = req.body;
-
-    const bill = await prisma.bill.findUnique({ 
-        where: {
-            id: data.billId
-        } 
-    });
-
-    if (!bill) {
-        res.status(404).json({ 
-            isSuccess: false,
-            Message: "Bill not found!" 
-        });
-
-        return;
-    }
-
-    await prisma.bill.update({
-        where: { 
-            id: data.billId
-    },
-        data: { 
-            amount: data.amount,
-            status: data.status,
-            dueDate: data.dueDate,
-            isDebt: data.isDebt,
-            houseId: data.houseId 
-        },
-    });
-
-    res.status(200).json({ 
-        isSuccess: true,
-        Message: "bill updated successfully"
-    });
-
-  } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    }
-};
-
 export const deleteBill = async (req: authrequest, res: Response) => {
   try {
 
