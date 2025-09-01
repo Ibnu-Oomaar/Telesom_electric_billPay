@@ -11,8 +11,12 @@ export interface ICreate_comments_body {
 
 export interface IList_comments_response {
     isSuccess: boolean;
-    Message:   string;
     comment:   Comment[];
+}
+
+export interface IUpdateCommentActionResponse {
+    isSuccess: boolean;
+    Message:   string;
 }
 
 export interface Comment {
@@ -21,6 +25,7 @@ export interface Comment {
     user_id:    string;
     created_At: Date;
     user:       User;
+    accepted:   boolean;
 }
 
 export interface User {

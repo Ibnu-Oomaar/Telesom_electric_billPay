@@ -6,7 +6,7 @@ import { adminsSlice } from './slice/list_all_admins.slice'
 import { update_role_Slice } from './slice/update_role.slice'
 import { list_user_by_email_Slice } from './slice/list_user_by_email.slice'
 import { create_comment_Slice } from './slice/create_comment.slice'
-import { list_comment_Slice } from './slice/list_comment.slice'
+import { list_accepted_comment_Slice } from './slice/list_accepted_comment.slice'
 import { get_all_awakening_slice } from './slice/list_all_awakening_message.slice'
 import { create_awakening_slice } from './slice/create_awakening_message.slice'
 import { forgot_password_slice } from './slice/forgot_password.slice'
@@ -48,6 +48,8 @@ import { latestBillsSlice } from './slice/admin/latest_bill.slice'
 import { managePayBillByCashSlice } from './slice/admin/manage_pay_bill_by_cash.slice'
 import { myAllStatisticsBillsSlice } from './slice/myAllStatisticsBills.slice'
 import { billPDFSlice } from './slice/bill.pdf.slice'
+import { list_comment_Slice } from './slice/admin/manage_list_comments.slice'
+import { commentActionSlice } from './slice/admin/manage_action.comments.slice'
 
 export const store = configureStore({
   reducer: {
@@ -63,7 +65,7 @@ export const store = configureStore({
     list_user_by_phoneNumber_Slice: list_user_by_phoneNumber_Slice.reducer,
     create_comment_Slice: create_comment_Slice.reducer,
     delete_comment_slice: delete_comment_slice.reducer,
-    list_comment_Slice: list_comment_Slice.reducer,
+    list_accepted_comment_Slice: list_accepted_comment_Slice.reducer,
     get_all_awakening_slice: get_all_awakening_slice.reducer,
     create_awakening_slice: create_awakening_slice.reducer,
     forgot_password_slice: forgot_password_slice.reducer,
@@ -100,6 +102,8 @@ export const store = configureStore({
     managePayBillByCashSlice: managePayBillByCashSlice.reducer,
     myAllStatisticsBillsSlice: myAllStatisticsBillsSlice.reducer,
     billPDFSlice: billPDFSlice.reducer,
+    list_comment_Slice: list_comment_Slice.reducer,
+    commentActionSlice: commentActionSlice.reducer,
   },
 })
 

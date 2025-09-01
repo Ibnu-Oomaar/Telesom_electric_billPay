@@ -8,6 +8,7 @@ import { createHouseValidation } from "../schema/admin/manage_house.shema";
 import { validation_middle_ware } from "../validation/validation.middleware";
 import { adminDeleteUser, adminGetAllUsers, searchUser } from "../controllers/Admin/user.controller";
 import { getBillsStatusDistribution, getMonthlyPayments, latestBills, latestRegisters, statistics } from "../controllers/Admin/statistics.controller";
+import { accept_or_reject_comment, get_all_comments } from "../controllers/Admin/comment.controller";
 
 const adminRouter = Router();
 
@@ -34,5 +35,8 @@ adminRouter.get("/paymentStatistics", authentication, autherize([ROLE.ADMIN]), g
 adminRouter.get("/billStatistics", authentication, autherize([ROLE.ADMIN]), getBillsStatusDistribution);
 adminRouter.get("/latestRegisters", authentication, autherize([ROLE.ADMIN]), latestRegisters);
 adminRouter.get("/latestBills", authentication, autherize([ROLE.ADMIN]), latestBills);
+
+adminRouter.get("/listComments", authentication, autherize([ROLE.ADMIN]), get_all_comments);
+adminRouter.put("/comment", authentication, autherize([ROLE.ADMIN]), accept_or_reject_comment);
 
 export default adminRouter;

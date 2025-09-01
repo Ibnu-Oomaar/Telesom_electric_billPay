@@ -66,6 +66,7 @@ model VerificationCode {
 model Comments {
   id String @id @default(uuid())
   text String
+  accepted Boolean @default(false)
   user_id String
   created_At DateTime @default(now())
   user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)

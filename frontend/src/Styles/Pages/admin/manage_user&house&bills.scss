@@ -1,6 +1,6 @@
 .manage {
     width: 100%;
-    min-height: 100vh;
+    min-height: 95vh;
     border-radius: 20px;
     padding: 3rem;
     .form {
@@ -69,6 +69,9 @@
         .form {
             display: grid;
             justify-content: center;
+        }
+        .buttons {
+            display: grid;
         }
     }   
 }

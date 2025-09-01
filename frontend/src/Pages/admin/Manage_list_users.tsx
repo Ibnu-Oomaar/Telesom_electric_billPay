@@ -44,9 +44,9 @@ import { resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice
 function Manage_list_users() {
 
     const navigate = useNavigate();
+    const dispatch = useDispatch<AppDispatch>();
     const allUsers = useSelector((state: RootState) => state.managelistAllUsersSlice);
     const deleteUser = useSelector((state: RootState) => state.manageDeleteUserSlice);
-    const dispatch = useDispatch<AppDispatch>();
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchUserSlice);

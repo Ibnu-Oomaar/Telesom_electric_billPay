@@ -15,7 +15,7 @@ import { MdOutlineAttachMoney } from "react-icons/md";
 import {motion} from "framer-motion"
 import { TiTick } from "react-icons/ti";
 import { JSX } from "react";
-import { FaHouseUser } from "react-icons/fa";
+import { FaComments, FaHouseUser } from "react-icons/fa";
 import { HiShoppingCart } from "react-icons/hi";
 
 dayjs.extend(relativeTime);
@@ -127,6 +127,11 @@ function Window() {
     path: "/dash_board/manage_users",
     icon: <IoPerson />,
     title: "Manage Users",
+  },
+  {
+    path: "/dash_board/manage_comments",
+    icon: <FaComments />,
+    title: "Manage comments",
   }
 ];
 

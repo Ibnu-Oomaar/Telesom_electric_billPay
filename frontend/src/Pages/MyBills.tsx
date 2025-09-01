@@ -105,7 +105,7 @@ function MyBills() {
                         <label onClick={() => {
                           navigator.clipboard.writeText(u.id),
                           toast.success("Copied")
-                        }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer">Bill id:</label> 
+                        }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer select-none">Bill id:</label> 
                         {u.id}</div>
                       <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn({billId: u.id, token: token}))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
                     </PopoverContent>

@@ -7,7 +7,7 @@ import { Textarea } from "./ui/textarea";
 import { useFormik } from "formik";
 import * as yup from "yup";
 import { useEffect, useState } from "react";
-import { list_comment_Fn } from "@/redux/slice/list_comment.slice";
+import { list_accepted_comment_Fn } from "@/redux/slice/list_accepted_comment.slice";
 import dayjs from 'dayjs'
 import relativeTime from "dayjs/plugin/relativeTime"
 import { create_comment_Fn, resetComment } from "@/redux/slice/create_comment.slice";
@@ -37,7 +37,7 @@ function Comments() {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const create_comment_state = useSelector((state: RootState) => state.create_comment_Slice);
-    const list_comment_state = useSelector((state: RootState) => state.list_comment_Slice);
+    const list_comment_state = useSelector((state: RootState) => state.list_accepted_comment_Slice);
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const deleteCommentState = useSelector((state: RootState) => state.delete_comment_slice);
@@ -48,7 +48,7 @@ function Comments() {
     const handleMoreComment = () => {
         const newComment = more + 5;
         setMore(newComment);
-        dispatch(list_comment_Fn(newComment))
+        dispatch(list_accepted_comment_Fn(newComment))
     }
 
     const formik = useFormik({
@@ -68,14 +68,14 @@ function Comments() {
     });
 
     useEffect(() => {
-    dispatch(list_comment_Fn(more));
+    dispatch(list_accepted_comment_Fn(more));
     }, []);
 
     useEffect(() => {
         if(create_comment_state.data.isSuccess) {
             toast.success(create_comment_state.data.Message);
             formik.resetForm();
-            dispatch(list_comment_Fn(more));
+            dispatch(list_accepted_comment_Fn(more));
             dispatch(resetComment());
         }
     }, [create_comment_state]);
@@ -83,7 +83,7 @@ function Comments() {
     useEffect(() => {
         if(deleteCommentState.data.isSuccess) {
             toast.success(deleteCommentState.data.Message);
-            dispatch(list_comment_Fn(more));
+            dispatch(list_accepted_comment_Fn(more));
             dispatch(resetDeleteComment());
         }
     }, [deleteCommentState]);
@@ -161,7 +161,7 @@ function Comments() {
                 </div>
                 {more > list_comment_state.data?.comment?.length ? <div className="btn"><Button onClick={() => {
                     setMore(5),
-                    dispatch(list_comment_Fn(5))
+                    dispatch(list_accepted_comment_Fn(5))
                 }} className="text-red-500 dark:text-red-500">less more</Button></div>: <div className="btn"><Button onClick={handleMoreComment} className="text-blue-600 dark:text-blue-500"><FaArrowDownLong /> See More Comments</Button></div>}
             </div>: <h2>Be the first 😍</h2>}
         </div>

@@ -41,6 +41,9 @@ import { LuEyeClosed } from "react-icons/lu";
 import dayjs from "dayjs";
 import { myAllStatisticsBillsFn } from "@/redux/slice/myAllStatisticsBills.slice";
 import { ChartAreaDefault } from "@/components/ui/chart_component";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { downloadBillPDF_fn } from "@/redux/slice/bill.pdf.slice";
 
 function Dashboard_user_detail() {
 
@@ -54,6 +57,7 @@ function Dashboard_user_detail() {
   const statisticsState = useSelector((state: RootState) => state.statisticsSlice);
   const latestBillsState = useSelector((state: RootState) => state.latestBillsSlice);
   const latestRegisterState = useSelector((state: RootState) => state.latestRegistersSlice);
+  const pdf = useSelector((state: RootState) => state.billPDFSlice);
   
   useEffect(() => {
   if (loginState.data?.user?.role !== "ADMIN" || registerState.data?.user?.role !== "ADMIN") {
@@ -129,9 +133,15 @@ function Dashboard_user_detail() {
               <Popover>
                   <PopoverTrigger>
                   <LuEyeClosed className="text-[2rem]" /></PopoverTrigger>
-                  <PopoverContent>
-                    <label className="px-4 py-2 rounded-full bg-gray-800">Bill id:</label> {invoice.id}
-                  </PopoverContent>
+                  <PopoverContent className="grid gap-4">
+                      <div className="flex justify-center items-center gap-2">
+                        <label onClick={() => {
+                          navigator.clipboard.writeText(invoice.id),
+                          toast.success("Copied")
+                        }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer  select-none">Bill id:</label> 
+                        {invoice.id}</div>
+                        <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn({billId: invoice.id, token: token}))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
+                    </PopoverContent>
                 </Popover>
             </TableCell>
             <TableCell>{invoice.status === "Paid" ? <div className="w-[60px] h-[30px] text-white flex justify-center items-center rounded-full bg-green-500">Paid</div>: invoice.status === "Unpaid" ? <div className="w-[80px] h-[30px] flex justify-center items-center rounded-full bg-red-500 text-white">Un Paid</div>: invoice.status === "PartiallyPaid" ? <div className="w-[100px] h-[30px] flex justify-center items-center rounded-full bg-yellow-500 text-white">PartiallyPaid</div>: null}</TableCell>

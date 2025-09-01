@@ -36,12 +36,12 @@ export const create_comment  = async (req: authrequest, res: Response) => {
 
         res.status(201).json({
             isSuccess: true,
-            Message: "Comment created successfully",
+            Message: "Your comment has been added and we will show it as soon as possible",
             comment: comment
         });
         
     } catch (error) {
-        console.log(error)
+        console.log(error);
         res.status(500).json({
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
@@ -50,7 +50,7 @@ export const create_comment  = async (req: authrequest, res: Response) => {
 }
 
 
-export const get_all_comments  = async (req: Request, res: Response) => {
+export const get_accepted_comments  = async (req: Request, res: Response) => {
     try {
 
         const page = req.query.page as string;
@@ -58,6 +58,9 @@ export const get_all_comments  = async (req: Request, res: Response) => {
         const skip = (+page - 1) * +size
 
         const comments = await prisma.comments.findMany({
+            where: {
+              accepted: true  
+            },
             include: {
                 user: {
                     select: {
@@ -74,14 +77,13 @@ export const get_all_comments  = async (req: Request, res: Response) => {
 
         res.status(200).json({
             isSuccess: true,
-            Message: "Comments recieved successfully",
             comment: comments,
             page,
             size
         });
         
     } catch (error) {
-        console.log(error)
+        console.log(error);
         res.status(500).json({
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
@@ -107,7 +109,7 @@ export const delete_my_comment = async (req: authrequest, res: Response) => {
         });
         
     } catch (error) {
-        console.log(error)
+        console.log(error);
         res.status(500).json({
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!"
