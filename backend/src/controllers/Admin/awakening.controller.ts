@@ -76,6 +76,9 @@ export const getAllMessages = async(req: authrequest, res: Response) => {
     try {
 
         const message = await prisma.awakening.findMany({
+          orderBy: {
+              created_At: "desc"
+            },
             include: {
                 user: {
                     select: {

@@ -245,6 +245,9 @@ export const getAllBills = async (req: authrequest, res: Response) => {
         const skip = (+page - 1) * +size
 
         const bills = await prisma.bill.findMany({
+            orderBy: {
+                paidDate: "desc"
+            },
             where: {
                 status: status,
             },
@@ -281,6 +284,9 @@ export const getOwnerBill = async (req: authrequest, res: Response) => {
             where: {
                 houseId: id,
                 status: status
+            },
+            orderBy: {
+                paidDate: "desc"
             },
             skip: skip,
             take: +size

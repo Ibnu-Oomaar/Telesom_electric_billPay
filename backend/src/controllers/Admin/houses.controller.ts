@@ -87,6 +87,9 @@ export const getAllHouses = async (req: authrequest, res: Response) => {
             where: {
                 status: status
             },
+            orderBy: {
+                createdAt: "desc"
+            },
             skip: skip,
             take: +size
         });
@@ -123,6 +126,9 @@ export const getOwnerHouse = async (req: authrequest, res: Response) => {
             where: {
                 ownerId: id,
                 status: status
+            },
+            orderBy: {
+                createdAt: "desc"
             },
             skip: skip,
             take: +size

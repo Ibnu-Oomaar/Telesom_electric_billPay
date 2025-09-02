@@ -54,7 +54,7 @@ export const latestRegisters = async (req: authrequest, res: Response) => {
         }
       },
       orderBy: {
-        created_At: "asc"
+        created_At: "desc"
       },
       select: {
         id: true,
@@ -87,7 +87,7 @@ export const latestBills = async (req: authrequest, res: Response) => {
 
     const bills = await prisma.bill.findMany({
       orderBy: {
-        paidDate: "asc"
+        paidDate: "desc"
       },
       select: {
         id: true,

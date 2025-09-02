@@ -17,6 +17,9 @@ export const adminGetAllUsers = async (req: authrequest, res: Response) => {
                     not: "ADMIN"
                 }
             },
+            orderBy: {
+                created_At: "desc"
+            },
             skip: skip,
             take: +size
         });

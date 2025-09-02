@@ -49,6 +49,9 @@ export const get_all_comments = async (req: authrequest, res: Response) => {
         const skip = (+page - 1) * +size
 
         const comments = await prisma.comments.findMany({
+            orderBy: {
+                created_At: "desc"
+            },
             include: {
                 user: {
                     select: {

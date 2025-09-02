@@ -61,6 +61,9 @@ export const get_accepted_comments  = async (req: Request, res: Response) => {
             where: {
               accepted: true  
             },
+            orderBy: {
+                created_At: "desc"
+            },
             include: {
                 user: {
                     select: {

@@ -518,7 +518,10 @@ export const get_all_users_with_admin_role = async (req: Request, res: Response)
         const ADMINS = await prisma.users.findMany({
             where: {
                 role: "ADMIN"
-            }
+            },
+            orderBy: {
+                created_At: "desc"
+            },
         });
 
         const rest = ADMINS.map(({password, ...rest}) => rest);

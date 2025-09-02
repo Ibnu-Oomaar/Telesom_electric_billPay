@@ -193,6 +193,9 @@ export const listMyAllBills = async (req: authrequest, res: Response) => {
         houseId: house.id,
         status: status as BillAction
       },
+      orderBy: {
+        paidDate: "desc"
+      },
       include: {
         payments: {
           select: {
