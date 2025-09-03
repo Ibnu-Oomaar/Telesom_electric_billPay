@@ -1,178 +1,57 @@
 .comments_page {
     width: 100%;
-    .comments {
-        width: 80%;
-        margin: auto;
-        display: flex;
-        gap: 1rem;
-        .left_side {
-            width: 60%;
-            display: flex;
-            flex-direction: column;
+    margin-bottom: 5rem;
+    display: grid;
+    gap: 2rem;
+    header {
+        width: 100%;
+        margin-top: 10rem;
+        .create {
+            display: grid;
             gap: 2rem;
-            header {
-                width: 100%;
-                padding: 20px 10px;
-                border-bottom: 1px solid #bbb;
-                .create {
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    .profile {
-                        width: 70px;
-                        height: 155px;
-                        .image {
-                            width: 100%;
-                            height: 70px;
-                            border-radius: 30rem;
-                            display: flex;
-                            justify-content: center;
-                            align-items: center;
-                            overflow: hidden;
-                            user-select: none;
-                            h2 {
-                                font-size: 3rem;
-                                font-weight: bold;
-                            }
-                            img {
-                                width: 100%;
-                                height: 100%;
-                                object-fit: cover;
-                            }
-                        }
-                    }
-                    form {
-                        width: 88%;
-                        .text {
-                            width: 100%;
-                            display: grid;
-                            gap: 1rem;
-                            .btn_send {
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                            }
-                        }
-                    }
-                }
-                .header {
-                    display: grid;
-                    gap: 0.5rem;
-                    border: none;
-                    h2 {
-                        font-size: 3rem;
-                        font-weight: bold;
-                        line-height: 3rem;
-                    }
-                    p {
-                        font-size: 1.2rem;
-                    }
-                    .choose {
-                        display: flex;
-                        align-items: center;
-                        gap: 0.5rem;
-                        button {
-                            border-radius: 30rem;
-                        }
-                    }
-                }
+            h2 {
+                text-align: center;
+                font-size: 2rem;
+                font-weight: bold;
             }
-            .direction {
-                display: flex;
-                flex-direction: column;
-                .btn {
+            .child {
+                display: grid;
+                gap: 1rem;
+                width: 40%;
+                margin: auto;
+                .profile {
+                    width: 3rem;
+                    height: 3rem;
+                    border-radius: 30rem;
+                    margin: auto;
                     display: flex;
                     justify-content: center;
-                    button {
-                        background: transparent;
-                        box-shadow: none;
-                        height: 50px;
-                        margin-bottom: 2rem;
-                        font-size: 1.2rem;
-                        &:hover {
-                            text-decoration: underline;
-                        }
+                    align-items: center;
+                    overflow: hidden;
+                    h2 {
+                        font-size: 2rem;
+                    }
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
                     }
                 }
-                .up_down {
-                    display: flex;
-                    flex-direction: column;
-                    .users {
-                        display: flex;
-                        gap: 1.5rem;
-                        margin: 1.5rem 0;
-                        .profile {
-                            width: 50px;
-                            height: 50px;
-                            border-radius: 30rem;
+                form {
+                    width: 88%;
+                    margin: auto;
+                    .text {
+                        width: 100%;
+                        display: grid;
+                        gap: 1rem;
+                        .btn_send {
                             display: flex;
-                            justify-content: center;
+                            justify-content: space-between;
                             align-items: center;
-                            overflow: hidden;
-                            user-select: none;
-                            h2 {
-                                font-size: 2.5rem;
-                                font-weight: bold;
-                            }
-                            img {
-                                width: 100%;
-                                height: 100%;
-                                object-fit: cover;
-                            }
-                        }
-                        .details {
-                            .name {
-                                display: flex;
-                                align-items: center;
-                                h1 {
-                                    font-size: 1.3rem;
-                                    font-weight: 600;
-                                    line-height: 2rem;
-                                    display: flex;
-                                }
-                                h3 {
-                                    color: gray;
-                                    font-size: 0.9rem;
-                                    user-select: none;
-                                }
-                            }
-                            .contentAndDelete {
-                                display: flex;
-                                justify-content: space-between;
-                                align-items: center;
-                            }
-                            h2 {
-                                font-size: 1.1rem;
-                            }
-                            .role {
-                                position: relative;
-                                bottom: 0.5rem;
-                                width: 1rem;
-                                height: 1rem;
-                                background: #4fd0ed;
-                                border-radius: 30rem;
-                                color: #fff;
-                                margin: 0 1rem 0 0.3rem;
-                            }
+                            margin: auto;
                         }
                     }
-                }
             }
-        }
-        .right_side {
-            width: 40%;
-            height: 100vh;
-            .faceback {
-                width: 100%;
-                height: 80%;
-                border-radius: 10px;
-                overflow: hidden;
-                user-select: none;
-                img {
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                }
             }
         }
     }
@@ -180,25 +59,15 @@
 
 @media (max-width: 900px) {
     .comments_page {
-        .comments {
-            display: grid;
-            .left_side {
-                width: 100%;
-                header {
-                    .create {
-                        gap: 1rem;
-                        .profile {
-                            width: 50px;
-                            .image {
-                                height: 50px;
-                            }
-                        }
-                    }
+        header {
+            .create {
+                display: grid;
+                h2 {
+                    font-size: 1rem;
                 }
-            }
-            .right_side {
-                width: 100%;
-                height: 60vh;
+                .child {
+                    width: 80%;
+                }
             }
         }
     }

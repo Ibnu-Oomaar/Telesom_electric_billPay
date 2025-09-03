@@ -2,7 +2,7 @@ import "../Styles/Components/scroll.scss"
 
 function Scroll_animation() {
   return (
-    <div className="scroll_left_animation">
+    <div className="company_animation">
     <div className="box item1"><img src="/electric1.jpeg" /></div>
     <div className="box item2"><img src="/electric2.jpeg" /></div>
     <div className="box item3"><img src="/waafi_card.jpeg" /></div>

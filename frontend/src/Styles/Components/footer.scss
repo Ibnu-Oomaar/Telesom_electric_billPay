@@ -11,4 +11,15 @@
       }
     }
   }
+
+  @media (max-width: 600px) {
+    .footer {
+      .footer-container {
+        display: grid;
+        .mid {
+          justify-content: space-between;
+        }
+      }
+    }
+  }
   

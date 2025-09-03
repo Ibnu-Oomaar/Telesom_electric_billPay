@@ -1,4 +1,4 @@
-.scroll_left_animation {
+.company_animation {
     position: relative;
     width: 90%;
     margin: 5rem auto 10rem;
@@ -12,7 +12,7 @@
         height: 100%;
         border-radius: 5px;
         overflow: hidden;
-        animation: scrol 30s linear infinite;
+        animation: scroll-left 30s linear infinite;
         left: max(calc(200px * 8), 100%);
         user-select: none;
         img {
@@ -65,14 +65,152 @@
     }
 }
 
-@keyframes scrol {
+.comment_animation_right {
+    position: relative;
+    width: 90%;
+    height: 40px;
+    display: flex;
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 1)80%, rgba(0, 0, 0, 0));
+    overflow: hidden;
+    .box {
+        position: absolute;
+        width: 200px;
+        height: 100%;
+        padding: 0 0.2rem;
+        border-radius: 30rem;
+        overflow: hidden;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        justify-content: flex-start;
+        animation: scroll-right 30s linear infinite;
+        right: max(calc(200px * 8), 100%);
+        user-select: none;
+        .profile {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 30rem;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            h2 {
+                font-size: 2rem;
+            }
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+    .item1{
+        animation-delay: calc(30s / 8 * (8 - 1) * -1);
+    }
+    .item2{
+        animation-delay: calc(30s / 8 * (8 - 2) * -1);
+    }
+    .item3{
+        animation-delay: calc(30s / 8 * (8 - 3) * -1);
+    }
+    .item4{
+        animation-delay: calc(30s / 8 * (8 - 4) * -1);
+    }
+    .item5{
+        animation-delay: calc(30s / 8 * (8 - 5) * -1);
+    }
+    .item6{
+        animation-delay: calc(30s / 8 * (8 - 6) * -1);
+    }
+    .item7{
+        animation-delay: calc(30s / 8 * (8 - 7) * -1);
+    }
+    .item8{
+        animation-delay: calc(30s / 8 * (8 - 8) * -1);
+    }
+}
+
+.comment_animation_left {
+    position: relative;
+    width: 90%;
+    height: 40px;
+    display: flex;
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 1)80%, rgba(0, 0, 0, 0));
+    overflow: hidden;
+    .box {
+        position: absolute;
+        width: 200px;
+        height: 100%;
+        padding: 0 0.2rem;
+        border-radius: 30rem;
+        overflow: hidden;
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        justify-content: flex-start;
+        animation: scroll-left 30s linear infinite;
+        left: max(calc(200px * 8), 100%);
+        user-select: none;
+        .profile {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 30rem;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            h2 {
+                font-size: 2rem;
+            }
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }    
+    }
+    .item1{
+        animation-delay: calc(30s / 8 * (8 - 1) * -1);
+    }
+    .item2{
+        animation-delay: calc(30s / 8 * (8 - 2) * -1);
+    }
+    .item3{
+        animation-delay: calc(30s / 8 * (8 - 3) * -1);
+    }
+    .item4{
+        animation-delay: calc(30s / 8 * (8 - 4) * -1);
+    }
+    .item5{
+        animation-delay: calc(30s / 8 * (8 - 5) * -1);
+    }
+    .item6{
+        animation-delay: calc(30s / 8 * (8 - 6) * -1);
+    }
+    .item7{
+        animation-delay: calc(30s / 8 * (8 - 7) * -1);
+    }
+    .item8{
+        animation-delay: calc(30s / 8 * (8 - 8) * -1);
+    }
+}
+
+@keyframes scroll-left {
     to{
         left: -200px;
     }
 }
 
 @media (max-width: 761px) {
-    .scroll_left_animation {
-        margin: 7rem auto 10rem;
+    .company_animation {
+        margin: 7rem auto 0rem;
+    }
+}
+
+@keyframes scroll-right {
+  to{
+        right: -200px;
     }
 }

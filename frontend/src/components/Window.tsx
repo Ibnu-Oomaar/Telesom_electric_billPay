@@ -135,7 +135,7 @@ function Window() {
   }
 ];
 
-const options = loginState.data?.user?.role === "ADMIN" ? adminOptions : userOptions;
+const options = loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN" ? adminOptions : userOptions;
 
 
   return (

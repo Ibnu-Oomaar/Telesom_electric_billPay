@@ -36,7 +36,7 @@ export const create_comment  = async (req: authrequest, res: Response) => {
 
         res.status(201).json({
             isSuccess: true,
-            Message: "Your comment has been added and we will show it as soon as possible",
+            Message: "Thank you for your opinion",
             comment: comment
         });
         
