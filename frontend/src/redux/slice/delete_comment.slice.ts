@@ -10,7 +10,7 @@ const initialState = {
     error: ""
 }
 
-export const delete_my_commentFn = createAsyncThunk("delete comment", async({ID, token}: {ID: string, token: string}, {rejectWithValue}) => {
+export const delete_commentFn = createAsyncThunk("delete comment", async({ID, token}: {ID: string, token: string}, {rejectWithValue}) => {
     try {
 
         const res = await axiosInstance.delete(`${BASE_API_URL}/comment/delete/${ID}`, {
@@ -40,17 +40,17 @@ export const delete_comment_slice = createSlice({
         }
     },
     extraReducers(builder) {
-        builder.addCase(delete_my_commentFn.pending, (state) => {
+        builder.addCase(delete_commentFn.pending, (state) => {
             state.loading = true;
             state.data = {} as IDelete_comments_response;
             state.error = "";
         });
-        builder.addCase(delete_my_commentFn.fulfilled, (state, action) => {
+        builder.addCase(delete_commentFn.fulfilled, (state, action) => {
             state.loading = false;
             state.data = action.payload as IDelete_comments_response;
             state.error = "";
         });
-        builder.addCase(delete_my_commentFn.rejected, (state, action) => {
+        builder.addCase(delete_commentFn.rejected, (state, action) => {
             state.loading = false;
             state.data = {} as IDelete_comments_response;
             state.error = action.payload as string;

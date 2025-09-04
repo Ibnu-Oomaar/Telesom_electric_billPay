@@ -74,9 +74,8 @@
     overflow: hidden;
     .box {
         position: absolute;
-        width: 200px;
         height: 100%;
-        padding: 0 0.2rem;
+        padding: 0 1rem 0 0.2rem;
         border-radius: 30rem;
         overflow: hidden;
         display: flex;
@@ -85,6 +84,7 @@
         justify-content: flex-start;
         animation: scroll-right 30s linear infinite;
         right: max(calc(200px * 8), 100%);
+        will-change: right;
         user-select: none;
         .profile {
             width: 2.5rem;
@@ -140,17 +140,17 @@
     overflow: hidden;
     .box {
         position: absolute;
-        width: 200px;
+        padding: 0 1rem 0 0.2rem;
         height: 100%;
-        padding: 0 0.2rem;
         border-radius: 30rem;
         overflow: hidden;
         display: flex;
         gap: 1rem;
         align-items: center;
-        justify-content: flex-start;
+        justify-content: center;
         animation: scroll-left 30s linear infinite;
         left: max(calc(200px * 8), 100%);
+        will-change: left;
         user-select: none;
         .profile {
             width: 2.5rem;

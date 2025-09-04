@@ -16,11 +16,14 @@ import { useEffect, useState } from "react";
 import { list_comment_Fn } from "@/redux/slice/admin/manage_list_comments.slice";
 import { commentActionFn, resetCommeAction } from "@/redux/slice/admin/manage_action.comments.slice";
 import { toast } from "sonner";
+import { MdDelete } from "react-icons/md";
+import { delete_commentFn, resetDeleteComment } from "@/redux/slice/delete_comment.slice";
 
 function Manage_comments() {
 
     const dispatch = useDispatch<AppDispatch>();
     const comments = useSelector((state: RootState) => state.list_comment_Slice);
+    const deleteComment = useSelector((state: RootState) => state.delete_comment_slice);
     const action = useSelector((state: RootState) => state.commentActionSlice);
     const loginState = useSelector((state: RootState) => state.loginSlice);
     const registerState = useSelector((state: RootState) => state.registerSlice);
@@ -55,6 +58,21 @@ function Manage_comments() {
         }
     }, [action]);
 
+    useEffect(() => {
+        if(deleteComment.data.isSuccess) {
+            toast.success(deleteComment.data.Message);
+            dispatch(resetDeleteComment());
+
+            dispatch(list_comment_Fn({
+              page: more,
+              token: token
+            }));
+        }
+        if(deleteComment.error) {
+            toast.success(deleteComment.error);
+        }
+    }, [deleteComment]);
+
   return (
     <div className="manage bg-white dark:bg-gray-900 p-6 rounded-xl">
         <Table>
@@ -68,26 +86,30 @@ function Manage_comments() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {comments.data?.comment?.map((u) => (
-          <TableRow key={u.id}>
-            <TableCell className="font-medium">{u.user?.profile ? <img className="w-10 h-10 rounded-full object-cover" src={`${u.user.profile}`} />: <div className="bg-gray-400 flex justify-center items-center w-10 h-10 rounded-full text-gray-50"><h2 className="text-lg font-bold">{u.user.first_name?.[0]?.toUpperCase() || ""}</h2></div>}</TableCell>
-            <TableCell>{u.user.first_name} {u.user.last_name}</TableCell>
-            <TableCell>{u.text}</TableCell>
+        {comments.data?.comment?.map((c) => (
+          <TableRow key={c.id}>
+            <TableCell className="font-medium">{c.user?.profile ? <img className="w-10 h-10 rounded-full object-cover" src={`${c.user.profile}`} />: <div className="bg-gray-400 flex justify-center items-center w-10 h-10 rounded-full text-gray-50"><h2 className="text-lg font-bold">{c.user.first_name?.[0]?.toUpperCase() || ""}</h2></div>}</TableCell>
+            <TableCell>{c.user.first_name} {c.user.last_name}</TableCell>
+            <TableCell>{c.text}</TableCell>
             <TableCell className="text-right">
-                <div className="buttons flex gap-2 justify-end">
-                {u.accepted === true ?   
+                <div className="buttons flex gap-2 justify-end items-center">
+                  <MdDelete onClick={() => dispatch(delete_commentFn({
+                    ID: c.id,
+                    token: token
+                  }))} className="text-red-500 text-2xl cursor-pointer" />
+                {c.accepted === true ?   
                 <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
-                    id: u.id,
+                    id: c.id,
                     action: false,
                     token: token
-                }))} className="text-white bg-red-500 hover:bg-red-600">{action.loading ? "Loading...": "Rejected"}</Button> :
+                }))} className="text-white bg-red-500 hover:bg-red-600">{action.loading ? "Rejecting...": "Reject"}</Button> :
                 <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
-                    id: u.id,
+                    id: c.id,
                     action: true,
                     token: token
-                }))} className="text-white bg-green-500 hover:bg-green-600">{action.loading ? "Loading...": "Accepted"}</Button>
-                }
-                </div>
+                }))} className="text-white bg-green-500 hover:bg-green-600">{action.loading ? "Accepting...": "Accept"}</Button>
+              }
+              </div>
             </TableCell>
           </TableRow>
         ))}
