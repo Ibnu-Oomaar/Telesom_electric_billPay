@@ -60,7 +60,7 @@ function Dashboard_user_detail() {
   const pdf = useSelector((state: RootState) => state.billPDFSlice);
   
   useEffect(() => {
-  if (loginState.data?.user?.role !== "ADMIN" || registerState.data?.user?.role !== "ADMIN") {
+  if (loginState.data?.user?.role === "USER" || registerState.data?.user?.role === "USER") {
     dispatch(get_my_credit_balanceFn(token));
     dispatch(get_my_zaad_balanceFn(token));
     dispatch(get_my_edahan_balanceFn(token));

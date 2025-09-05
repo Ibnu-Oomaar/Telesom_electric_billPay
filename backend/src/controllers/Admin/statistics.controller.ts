@@ -86,6 +86,9 @@ export const latestBills = async (req: authrequest, res: Response) => {
   try {
 
     const bills = await prisma.bill.findMany({
+      where: {
+        status: "Paid"
+      },
       orderBy: {
         paidDate: "desc"
       },
