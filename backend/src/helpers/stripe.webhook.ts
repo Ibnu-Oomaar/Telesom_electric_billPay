@@ -15,7 +15,9 @@ stripeWebhook.post("/webhook", express.raw({ type: "application/json" }), async 
     event = stripe.webhooks.constructEvent(req.body, sig!, process.env.STRIPE_WEBHOOK_SECRET!);
   } catch (err: any) {
     console.error("Webhook signature verification failed.", err.message);
-    return res.status(400).send(`Webhook Error: ${err.message}`);
+    res.status(400).send(`Webhook Error: ${err.message}`);
+
+    return;
   }
 
   if (event.type === "payment_intent.succeeded") {
@@ -23,16 +25,32 @@ stripeWebhook.post("/webhook", express.raw({ type: "application/json" }), async 
     const customerId = paymentIntent.customer as string;
 
     const user = await prisma.users.findUnique({ where: { stripeCustomerId: customerId } });
-    if (!user) return res.json({ received: true });
+    if (!user) {
+      res.json({ 
+        received: true 
+      });
+
+      return;
+    };
 
     const billId = paymentIntent.metadata.billId; 
-    if (!billId) return res.json({ received: true });
+    if (!billId) {
+      res.json({ 
+        received: true
+      });
+
+      return;
+    };
 
     const bill = await prisma.bill.findUnique({
       where: { id: billId },
       include: { payments: true },
     });
-    if (!bill) return res.json({ received: true });
+    if (!bill) {
+      res.json({ received: true });
+
+      return;
+    };
 
     await prisma.payment.create({
       data: {
