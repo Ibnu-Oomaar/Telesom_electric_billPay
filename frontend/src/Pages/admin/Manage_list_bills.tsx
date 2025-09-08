@@ -48,10 +48,11 @@ import relativeTime from "dayjs/plugin/relativeTime"
 import { useNavigate, useParams } from "react-router-dom";
 import { manageListAllBillsFn } from "@/redux/slice/admin/manage_list_bills.slice";
 import { manageSearchBillsFn, resetManageSearchBill } from "@/redux/slice/admin/manage_search_bill.slice";
-import { manageOwnerBillFn, resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
+import { manageOwnerBillFn } from "@/redux/slice/admin/manage_list_owner_bill.slice";
 import { manageDeleteBillFn, resetManageDeleteBill } from "@/redux/slice/admin/manage_delete_bill.slice";
 import { LuEyeClosed } from "react-icons/lu";
 import { downloadBillPDF_fn } from "@/redux/slice/bill.pdf.slice";
+import { TfiReload } from "react-icons/tfi";
 
 dayjs.extend(relativeTime);
 
@@ -101,6 +102,17 @@ function Manage_list_bills() {
       }));
     }
 
+    const HandlePrevPages  = () => {
+      const prev = page - 1;
+      setPage(prev);
+      dispatch(manageListAllBillsFn({
+        status: selected || "Paid",
+        page: prev,
+        token: token
+      }));
+    
+    }
+
     useEffect(() => {
       if(!id) {
           dispatch(manageListAllBillsFn({
@@ -108,8 +120,6 @@ function Manage_list_bills() {
           page: page,
           token: token
         }));
-        
-        dispatch(resetOwnerBill());
       }
     }, [selected, page, id])
 
@@ -175,7 +185,7 @@ function Manage_list_bills() {
       </form>
         <div className="side flex gap-4">
           <Select>
-      <SelectTrigger className="border-2">
+      <SelectTrigger className="border-2 h-9">
         more...
       </SelectTrigger>
       <SelectContent>
@@ -187,7 +197,7 @@ function Manage_list_bills() {
       </SelectContent>
     </Select>
         <Select onValueChange={(value) => setSelected(value)}>
-      <SelectTrigger className="w-[180px] border-2">
+      <SelectTrigger className="w-[180px] h-9 border-2">
         <SelectValue placeholder="Select a status" />
       </SelectTrigger>
       <SelectContent>
@@ -199,6 +209,11 @@ function Manage_list_bills() {
         </SelectGroup>
       </SelectContent>
     </Select>
+    <Button onClick={() => {
+      setPage(1),
+      dispatch(manageListAllBillsFn({status: selected || "Paid", page: 1, token: token}))
+      }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
+    </Button>
         </div>
       </div>
       <Table>
@@ -269,7 +284,7 @@ function Manage_list_bills() {
       </TableBody>
       {searchState.data.isSuccess ? null: <TableFooter className="tableFooter">
         <TableRow>
-          <TableCell colSpan={3}><Button onClick={() => {setPage(1), navigate("/dash_board/manage_bills"), dispatch(resetOwnerBill());}}>Previous</Button></TableCell>
+          <TableCell colSpan={3}><Button disabled={page === 1} onClick={HandlePrevPages}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!AllBills.data?.bill?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
       </TableFooter>}

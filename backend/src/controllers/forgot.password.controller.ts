@@ -3,6 +3,7 @@ import { Request, Response } from "express";
 import { sendVerificationCode } from "../helpers/sendCode";
 const prisma = new PrismaClient();
 import argon2 from "argon2";
+import crypto from "crypto"
 
 
 export const forgot_password = async (req: Request, res: Response) => {
@@ -31,7 +32,7 @@ export const forgot_password = async (req: Request, res: Response) => {
             return;
         }
 
-        const code = Math.floor(100000 + Math.random() * 900000).toString();
+        const code = crypto.randomInt(100000, 1000000).toString();
 
         await prisma.verificationCode.upsert({
             where: {

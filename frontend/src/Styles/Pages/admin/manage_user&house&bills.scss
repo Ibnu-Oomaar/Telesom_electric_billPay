@@ -1,8 +1,11 @@
 .manage {
     width: 100%;
-    min-height: 95vh;
+    min-height: 300vh;
     border-radius: 20px;
     padding: 3rem;
+    .reach {
+        display: none;
+    }
     .form {
         display: flex;
         justify-content: space-between;
@@ -66,6 +69,12 @@
 
 @media (max-width: 600px) {
     .manage {
+        .reach {
+            display: flex;
+        }
+        .not_reach {
+            display: none;
+        }
         .form {
             display: grid;
             justify-content: center;

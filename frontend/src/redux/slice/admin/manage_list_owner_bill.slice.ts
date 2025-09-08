@@ -33,13 +33,7 @@ export const manageOwnerBillFn = createAsyncThunk("manage owner bill", async(dat
 export const manageOwnerBillSlice = createSlice({
     name: "manage owner bill",
     initialState,
-    reducers: {
-        resetOwnerBill(builder) {
-            builder.loading = false;
-            builder.data = {} as IManageList_bill_response;
-            builder.error = "";
-        }
-    },
+    reducers: {},
     extraReducers(builder) {
         builder.addCase(manageOwnerBillFn.pending, (state) => {
             state.loading = true;
@@ -58,5 +52,3 @@ export const manageOwnerBillSlice = createSlice({
         });
     }
 });
-
-export const { resetOwnerBill } = manageOwnerBillSlice.actions;

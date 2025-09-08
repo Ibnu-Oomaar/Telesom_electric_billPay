@@ -17,7 +17,13 @@ import { list_comment_Fn } from "@/redux/slice/admin/manage_list_comments.slice"
 import { commentActionFn, resetCommeAction } from "@/redux/slice/admin/manage_action.comments.slice";
 import { toast } from "sonner";
 import { MdDelete } from "react-icons/md";
+import { TfiReload } from "react-icons/tfi";
 import { delete_commentFn, resetDeleteComment } from "@/redux/slice/delete_comment.slice";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
 
 function Manage_comments() {
 
@@ -29,19 +35,30 @@ function Manage_comments() {
     const registerState = useSelector((state: RootState) => state.registerSlice);
     const token = loginState.data.token || registerState.data.token;
 
-    const [more, setMore] = useState(1);
-        const handleMoreComment = () => {
-            const newComments = more + 1;
-            setMore(newComments);
-            dispatch(list_comment_Fn({
-                page: newComments,
-                token: token,
-            }))
-        }
+    const [page, setPage] = useState(1);
+
+      const HandleMorePages = () => {
+          const newComments = page + 1;
+          setPage(newComments);
+          dispatch(list_comment_Fn({
+              page: newComments,
+              token: token,
+          }))
+      }
+
+      const HandlePrevPages = () => {
+
+          const prev = page - 1;
+          setPage(prev);
+          dispatch(list_comment_Fn({
+              page: prev,
+              token: token,
+          }))
+      }
  
     useEffect(() => {
         dispatch(list_comment_Fn({
-            page: more,
+            page: page,
             token: token
         }))
     }, []);
@@ -51,7 +68,7 @@ function Manage_comments() {
             toast.success(action.data.Message);
             dispatch(resetCommeAction());
 
-            dispatch(list_comment_Fn({page: more,token: token,}));
+            dispatch(list_comment_Fn({page: page,token: token,}));
         }
         if(action.error) {
             toast.success(action.error);
@@ -64,7 +81,7 @@ function Manage_comments() {
             dispatch(resetDeleteComment());
 
             dispatch(list_comment_Fn({
-              page: more,
+              page: page,
               token: token
             }));
         }
@@ -75,6 +92,13 @@ function Manage_comments() {
 
   return (
     <div className="manage bg-white dark:bg-gray-900 p-6 rounded-xl">
+      <div className="flex justify-end">
+        <Button onClick={() => {
+          setPage(1),
+          dispatch(list_comment_Fn({page: 1, token: token}))
+        }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
+        </Button>
+      </div>
         <Table>
       <TableCaption>A list of your recent users.</TableCaption>
       <TableHeader>
@@ -92,7 +116,12 @@ function Manage_comments() {
             <TableCell>{c.user.first_name} {c.user.last_name}</TableCell>
             <TableCell>{c.text}</TableCell>
             <TableCell className="text-right">
-                <div className="buttons flex gap-2 justify-end items-center">
+              <div className="reach">
+                <Popover>
+                  <PopoverTrigger className="text-[2rem] mr-4">...</PopoverTrigger>
+                  <PopoverContent>
+                    <div className="grid gap-2">
+                      <div className="buttons flex gap-2 justify-end items-center">
                   <MdDelete onClick={() => dispatch(delete_commentFn({
                     ID: c.id,
                     token: token
@@ -110,17 +139,38 @@ function Manage_comments() {
                 }))} className="text-white bg-green-500 hover:bg-green-600">{action.loading ? "Accepting...": "Accept"}</Button>
               }
               </div>
+                    </div>
+                  </PopoverContent>
+              </Popover>
+              </div>
+                <div className="not_reach">
+                  <div className="buttons flex gap-2 justify-end items-center">
+                  <MdDelete onClick={() => dispatch(delete_commentFn({
+                    ID: c.id,
+                    token: token
+                  }))} className="text-red-500 text-2xl cursor-pointer" />
+                {c.accepted === true ?   
+                <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
+                    id: c.id,
+                    action: false,
+                    token: token
+                }))} className="text-white bg-red-500 hover:bg-red-600">{action.loading ? "Rejecting...": "Reject"}</Button> :
+                <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
+                    id: c.id,
+                    action: true,
+                    token: token
+                }))} className="text-white bg-green-500 hover:bg-green-600">{action.loading ? "Accepting...": "Accept"}</Button>
+              }
+              </div>
+                </div>
             </TableCell>
           </TableRow>
         ))}
       </TableBody>
         <TableFooter>
             <TableRow>
-            <TableCell colSpan={3}><Button onClick={() => {setMore(1), dispatch(list_comment_Fn({
-                page: 1,
-                token: token
-            }))}}>Previous</Button></TableCell>
-                <TableCell className="text-right"><Button disabled={!comments.data?.comment?.length} onClick={handleMoreComment}>Nex</Button></TableCell>
+            <TableCell colSpan={3}><Button disabled={page === 1} onClick={HandlePrevPages}>Previous</Button></TableCell>
+                <TableCell className="text-right"><Button disabled={!comments.data?.comment?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
         </TableFooter>
       <TableFooter>

@@ -38,8 +38,7 @@ import { manageSearchUserFn, resetManageSearchUser } from "@/redux/slice/admin/m
 import { useFormik } from "formik";
 import * as yup from "yup"
 import { useNavigate } from "react-router-dom";
-import { resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
-import { resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
+import { TfiReload } from "react-icons/tfi";
 
 function Manage_list_users() {
 
@@ -83,13 +82,21 @@ function Manage_list_users() {
 
     }
 
+    const HandlePrevPages  = () => {
+      const prev = page - 1;
+      setPage(prev);
+      dispatch(managelistAllUsersFn({
+        page: prev,
+        token: token
+      }));
+
+    }
+
     useEffect(() => {
       dispatch(managelistAllUsersFn({
         page: page,
         token: token
       }));
-      dispatch(resetOwnerHouse());
-      dispatch(resetOwnerBill());
     }, [])
 
     useEffect(() => {
@@ -133,10 +140,17 @@ function Manage_list_users() {
 
   return (
     <div className="manage bg-white dark:bg-gray-900">
-      <form onSubmit={formik.handleSubmit}>
+      <div className="flex justify-between">
+        <form onSubmit={formik.handleSubmit}>
         <Input onChange={formik.handleChange} onBlur={formik.handleBlur} name="phone_number" value={formik.values.phone_number} className="w-[25rem] h-10 mb-5 border-2 dark:text-white rounded-full text-black focus:border-2 focus:border-blue-500" placeholder="Search by phone number"></Input>
         <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
       </form>
+      <Button onClick={() => {
+        setPage(1),
+        dispatch(managelistAllUsersFn({page: 1, token: token}))
+        }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
+      </Button>
+      </div>
       <Table>
       <TableCaption>A list of your recent users.</TableCaption>
       <TableHeader>
@@ -191,10 +205,7 @@ function Manage_list_users() {
       </TableBody>
       {searchState.data.isSuccess ? null : <TableFooter className="tableFooter">
         <TableRow>
-          <TableCell colSpan={3}><Button onClick={() => {setPage(1), dispatch(managelistAllUsersFn({
-        page: 1,
-        token: token
-      }))}}>Previous</Button></TableCell>
+          <TableCell colSpan={3}><Button disabled={page === 1} onClick={HandlePrevPages}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!allUsers.data?.data?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
       </TableFooter>}

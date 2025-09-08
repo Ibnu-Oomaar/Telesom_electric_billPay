@@ -49,8 +49,8 @@ import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime"
 import { manageSearchHouseFn, resetManageSearchHouse } from "@/redux/slice/admin/manage_search_house.slice";
 import { useNavigate, useParams } from "react-router-dom";
-import { manageOwnerHouseFn, resetOwnerHouse } from "@/redux/slice/admin/manage_list_owner_house.slice";
-import { resetOwnerBill } from "@/redux/slice/admin/manage_list_owner_bill.slice";
+import { manageOwnerHouseFn } from "@/redux/slice/admin/manage_list_owner_house.slice";
+import { TfiReload } from "react-icons/tfi";
 
 dayjs.extend(relativeTime);
 
@@ -101,6 +101,17 @@ function Manage_list_houses() {
 
     }
 
+    const HandlePrevPages  = () => {
+      const prev = page - 1;
+      setPage(prev);
+      dispatch(managelistAllHousesFn({
+        status: selected || "Active",
+        page: prev,
+        token: token
+      }));
+
+    }
+
     useEffect(() => {
       if(!id) {
           dispatch(managelistAllHousesFn({
@@ -108,8 +119,6 @@ function Manage_list_houses() {
           page: page,
           token: token
         }));
-        
-        dispatch(resetOwnerBill());
       }
     }, [selected, page, id, token])
 
@@ -177,7 +186,7 @@ function Manage_list_houses() {
         <div className="side flex gap-4">
           <Button className="text-white bg-green-500 hover:bg-green-600" onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>
         <Select onValueChange={(value) => setSelected(value)}>
-      <SelectTrigger className="w-[180px] border-2">
+      <SelectTrigger className="w-[180px] h-9 border-2">
         <SelectValue placeholder="Select a status" />
       </SelectTrigger>
       <SelectContent>
@@ -190,6 +199,11 @@ function Manage_list_houses() {
         </SelectGroup>
       </SelectContent>
     </Select>
+    <Button onClick={() => {
+      setPage(1),
+      dispatch(managelistAllHousesFn({status: selected || "Active", page: 1, token: token}))
+      }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
+    </Button>
         </div>
       </div>
       <Table>
@@ -246,7 +260,7 @@ function Manage_list_houses() {
       </TableBody>
       {searchState.data.isSuccess ? null : <TableFooter className="tableFooter">
         <TableRow>
-          <TableCell colSpan={3}><Button onClick={() => {setPage(1), navigate("/dash_board/manage_houses"), dispatch(resetOwnerHouse());}}>Previous</Button></TableCell>
+          <TableCell colSpan={3}><Button disabled={page === 1} onClick={HandlePrevPages}>Previous</Button></TableCell>
           <TableCell className="text-right"><Button disabled={!AllHouses.data?.data?.length} onClick={HandleMorePages}>Nex</Button></TableCell>
         </TableRow>
       </TableFooter>}
