@@ -8,7 +8,6 @@ import { AppDispatch, RootState } from "@/redux/store"
 import { resetTransferByZaad, transfer_by_zaadFn } from "@/redux/slice/transfer_by_zaad.slice"
 import { toast } from "sonner"
 import * as yup from "yup"
-import Spinner from "@/components/Spinner"
 import { list_user_by_phoneNumberFn, resetListUserByPhoneNumber } from "@/redux/slice/list_user_by_phone_number.slice"
 
 function Zaad() {
@@ -89,7 +88,7 @@ function Zaad() {
                     token: loginState.data.token || registerState.data.token
                   }))
                 }
-              }} type="button">{list_user_by_phone_number.loading ? <Spinner />: "Search"}</Button>
+              }} type="button">{list_user_by_phone_number.loading ? "Searching...": "Search"}</Button>
             </div>
             <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
             {user ? <div className="user grid gap-5 text-center">
@@ -109,7 +108,7 @@ function Zaad() {
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="secret_key" value={formik.values.secret_key} placeholder="Enter secret key" />
             <p className="text-red-500 font-bold">{formik.touched.secret_key && formik.errors.secret_key}</p>
             </div>
-            <Button type="submit">{zaadState.loading ? <Spinner />: "Send"}</Button>
+            <Button type="submit">{zaadState.loading ? "Sending...": "Send"}</Button>
           </div>
           </div>
 

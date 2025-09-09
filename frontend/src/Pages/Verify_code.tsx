@@ -14,25 +14,18 @@ import { resetVerifyCode, verify_code_fn } from "@/redux/slice/verify_code.slice
 import { useEffect } from "react"
 import { toast } from "sonner"
 import { useNavigate } from "react-router-dom"
-import Spinner from "@/components/Spinner"
 
 function VerifyCode() {
 
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const verifyCodeState = useSelector((state: RootState) => state.verify_code_slice);
-  const email = localStorage.getItem("verify");
   const formik = useFormik({
     initialValues: {
-      email: "",
       code: ""
     },
     onSubmit(value) {
-      const data = {
-        ...value,
-        email: email!,
-      }
-      dispatch(verify_code_fn(data));
+      dispatch(verify_code_fn(value.code));
     },
     validationSchema: yup.object({
       code: yup.string().matches(/^\d+$/, "Code must be a valid digit").length(6, "Code must be 6 digits").required("Code is required!")})
@@ -80,7 +73,7 @@ function VerifyCode() {
 
         <p className="text-red-500 font-bold text-center">{formik.touched.code && formik.errors.code}</p>
 
-        <Button disabled={verifyCodeState.loading} type="submit" className="text-white bg-green-600 hover:bg-green-700">{verifyCodeState.loading ? <Spinner />: "Verify"}</Button>
+        <Button disabled={verifyCodeState.loading} type="submit" className="text-white bg-green-600 hover:bg-green-700">{verifyCodeState.loading ? "Verifing...": "Verify"}</Button>
         </form>
       </div>
     </div>

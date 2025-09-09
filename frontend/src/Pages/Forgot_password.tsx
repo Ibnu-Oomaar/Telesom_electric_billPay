@@ -9,7 +9,6 @@ import { forgot_password_fn, resetForgotPassword } from "@/redux/slice/forgot_pa
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import Spinner from "@/components/Spinner";
 
 function Forgot_password() {
 
@@ -22,10 +21,7 @@ function Forgot_password() {
             email: ""
         },
         onSubmit(value) {
-            const data = {
-                ...value
-            }
-            dispatch(forgot_password_fn(data.email.toLowerCase()));
+            dispatch(forgot_password_fn(value.email.toLowerCase()));
         },
         validationSchema: yup.object({
             email: yup.string().email().required("email is required!")
@@ -56,7 +52,7 @@ function Forgot_password() {
                 <Input onBlur={formik.handleBlur} onChange={formik.handleChange} type="email" name="email" value={formik.values.email} placeholder="Enter your email" />
                 <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
             </div>
-            <Button disabled={forgotPasswordState.loading} type="submit">{forgotPasswordState.loading ? <Spinner />: "Send"}</Button>
+            <Button disabled={forgotPasswordState.loading} type="submit">{forgotPasswordState.loading ? "Loading...": "Next"}</Button>
         </form>
       </div>
     </div>

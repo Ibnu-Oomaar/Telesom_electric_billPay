@@ -1,5 +1,5 @@
 import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
-import { IVerify_code_response, IVerify_code_body } from "@/types/user.type";
+import { IVerify_code_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
@@ -10,10 +10,10 @@ const initialState = {
     error: ""
 }
 
-export const verify_code_fn = createAsyncThunk("verify code", async (data: IVerify_code_body, {rejectWithValue}) => {
+export const verify_code_fn = createAsyncThunk("verify code", async (code: string, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/code/verify-code`, data);
+        const res = await axiosInstance.post(`${BASE_API_URL}/code/verify-code`, { code });
 
         return res.data;
         
@@ -45,6 +45,8 @@ export const verify_code_slice = createSlice({
             state.loading = false;
             state.data = action.payload as IVerify_code_response;
             state.error = "";
+
+            localStorage.setItem("code", action.payload.code);
         });
         builder.addCase(verify_code_fn.rejected, (state, action) => {
             state.loading = false;

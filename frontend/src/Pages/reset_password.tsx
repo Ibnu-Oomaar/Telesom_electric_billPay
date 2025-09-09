@@ -11,14 +11,13 @@ import { FaEye } from "react-icons/fa";
 import { reset_password_fn, resetResetPassword } from "@/redux/slice/reset_password.slice";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
-import Spinner from "@/components/Spinner";
 
 function ResetPassword() {
 
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const resetPasswordState = useSelector((state: RootState) => state.reset_password_slice);
-    const email = localStorage.getItem("verify");
+    const code = localStorage.getItem("code") || "";
 
     const [eye, setEye] = useState(false);
     const visibleEye = () => {
@@ -32,14 +31,13 @@ function ResetPassword() {
 
     const formik = useFormik({
         initialValues: {
-          email: "",
+          code: code,
           new_password: "",
           confirm_password: ""
         },
         onSubmit(value) {
           const data = {
             ...value,
-            email: email!
           }
           dispatch(reset_password_fn(data));
         },
@@ -83,7 +81,7 @@ function ResetPassword() {
             </div>
             <p className="text-red-500 font-bold">{formik.touched.confirm_password && formik.errors.confirm_password}</p>
             </div>
-        <Button disabled={resetPasswordState.loading} type="submit">{resetPasswordState.loading ? <Spinner />: "Save"}</Button>
+        <Button disabled={resetPasswordState.loading} type="submit">{resetPasswordState.loading ?  "Saving...": "Save"}</Button>
         </form>
       </div>
     </div>

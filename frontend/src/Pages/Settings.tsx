@@ -353,7 +353,7 @@ function Settings() {
             </CardDescription>
           </CardHeader>
           <CardFooter className="grid">
-            <Button disabled={updateUserDetailState.loading} type="submit">{updateUserDetailState.loading ? <Spinner />: "Save"}</Button>
+            <Button disabled={updateUserDetailState.loading} type="submit">{updateUserDetailState.loading ? "Saving...": "Save"}</Button>
           </CardFooter>
         </Card>
       </TabsContent>
@@ -380,7 +380,7 @@ function Settings() {
             </div>
           </CardContent>
           <CardFooter>
-            <Button type="submit">Save password</Button>
+            <Button className="w-full" disabled={changePasswordState.loading} type="submit">{changePasswordState.loading ? "Saving...": "Save password"}</Button>
           </CardFooter>
         </Card>
       </TabsContent>

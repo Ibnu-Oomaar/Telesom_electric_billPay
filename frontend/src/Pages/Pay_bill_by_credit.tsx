@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState, AppDispatch } from "@/redux/store";
 import { useEffect } from "react";
 import { toast } from "sonner";
-import Spinner from "@/components/Spinner";
 import { pay_bill_by_stripe_fn, resetPayBillByStripe } from "@/redux/slice/pay_bill_by_stripe.slice";
 import { Input } from "@/components/ui/input";
 import { useFormik } from "formik";
@@ -135,7 +134,7 @@ useEffect(() => {
 
     <button
       type="submit" disabled={payBillState.loading} className="text-white bg-rose-600 hover:bg-rose-700 px-4 py-2 rounded justify-center items-center flex">
-      {payBillState.loading ? <Spinner /> : "Pay"}
+      {payBillState.loading ? "Loading..." : "Pay"}
     </button>
           </form>
         </div>

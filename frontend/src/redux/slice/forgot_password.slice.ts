@@ -13,7 +13,7 @@ const initialState = {
 export const forgot_password_fn = createAsyncThunk("forgot password", async (email: string, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/code/send-code`, {email});
+        const res = await axiosInstance.post(`${BASE_API_URL}/code/send-code`, { email });
 
         return res.data;
         
@@ -45,8 +45,6 @@ export const forgot_password_slice = createSlice({
             state.loading = false;
             state.data = action.payload as IForget_password_response;
             state.error = "";
-
-            localStorage.setItem("verify", action.payload.user.email)
         });
         builder.addCase(forgot_password_fn.rejected, (state, action) => {
             state.loading = false;

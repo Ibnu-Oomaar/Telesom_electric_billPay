@@ -99,15 +99,11 @@ export interface CodeUser {
 export interface IVerify_code_response {
     isSuccess: boolean;
     Message: string;
-}
-
-export interface IVerify_code_body {
-    email: string;
     code: string;
 }
 
 export interface IReset_password_body {
-    email: string;
+    code: string;
     new_password: string;
     confirm_password: string;
 }

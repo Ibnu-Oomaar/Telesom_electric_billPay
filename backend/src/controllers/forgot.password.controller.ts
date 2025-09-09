@@ -9,7 +9,7 @@ import crypto from "crypto"
 export const forgot_password = async (req: Request, res: Response) => {
     try {
 
-        const {email} = req.body;
+        const email = req.body.email;
 
         const user = await prisma.users.findUnique({
             where: {
@@ -69,26 +69,11 @@ export const forgot_password = async (req: Request, res: Response) => {
 export const verifyCode = async (req: Request, res: Response) => {
     try {
 
-        const {email, code} = req.body;
+        const code = req.body.code;
 
-        const user = await prisma.users.findUnique({
+        const record = await prisma.verificationCode.findFirst({
             where: {
-                email: email
-            }
-        });
-
-        if(!user) {
-            res.status(404).json({
-                isSucess: false,
-                Message: "User not found!"
-            });
-
-            return;
-        }
-
-        const record = await prisma.verificationCode.findUnique({
-            where: {
-                user_id: user.id
+                code: code
             }
         });
 
@@ -101,9 +86,25 @@ export const verifyCode = async (req: Request, res: Response) => {
             return;
         }
 
+        const user = await prisma.users.findUnique({
+            where: {
+                id: record.user_id
+            }
+        });
+
+        if (!user) {
+            res.status(404).json({
+                isSuccess: false,
+                Message: "User not found!"
+            });
+
+            return;
+        }
+
         res.status(200).json({
             isSuccess: true,
-            Message: "Valid code. You can now reset your password"
+            Message: "Valid code. You can now reset your password",
+            code: record.code
         });
         
     } catch (error) {
@@ -119,15 +120,33 @@ export const verifyCode = async (req: Request, res: Response) => {
 export const reset_password = async (req: Request, res: Response) => {
     try {
 
-        const { email, new_password, confirm_password } = req.body;
+        const { code, new_password, confirm_password } = req.body;
 
-        const user = await prisma.users.findUnique({
+        const record = await prisma.verificationCode.findFirst({
             where: {
-                email: email
+                code: code
             }
         });
 
-        if(!user) {
+        if (!record || record.expiresAt < new Date()) {
+            res.status(400).json({
+                isSuccess: false,
+                Message: "Invalid or expired code"
+            });
+
+            return;
+        }
+
+        const user = await prisma.users.findUnique({
+            where: {
+                id: record.user_id
+            },
+            select: {
+                id: true
+            }
+        });
+
+        if (!user) {
             res.status(404).json({
                 isSucess: false,
                 Message: "User not found!"
@@ -149,7 +168,7 @@ export const reset_password = async (req: Request, res: Response) => {
 
         await prisma.users.update({
             where: {
-                email: email
+                id: user.id
             },
             data: {
                 password: hashed

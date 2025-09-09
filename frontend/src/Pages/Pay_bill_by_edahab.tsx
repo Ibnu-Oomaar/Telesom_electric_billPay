@@ -4,7 +4,6 @@ import { useFormik } from "formik"
 import { useDispatch, useSelector } from "react-redux"
 import { AppDispatch, RootState } from "@/redux/store"
 import * as yup from "yup"
-import Spinner from "@/components/Spinner"
 import { useEffect } from "react"
 import { toast } from "sonner"
 import { pay_bill_by_edahabFn, resetPayBillByEdahab } from "@/redux/slice/pay_bill_by_edahab.slice"
@@ -87,7 +86,7 @@ function Pay_bill_by_edahab() {
             <Input onBlur={formik.handleBlur} onChange={formik.handleChange} name="billId" value={formik.values.billId} placeholder="Enter secret key" />
             <p className="text-red-500 font-bold">{formik.touched.billId && formik.errors.billId}</p>
             </div>
-            <Button type="submit">{payBillByEdahab.loading ? <Spinner />: "Send"}</Button>
+            <Button type="submit">{payBillByEdahab.loading ? "Loading...": "Pay"}</Button>
           </div>
           </div>
 
