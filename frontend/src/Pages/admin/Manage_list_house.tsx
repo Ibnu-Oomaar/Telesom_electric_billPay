@@ -173,6 +173,13 @@ function Manage_list_houses() {
       }
     }, [formik.values.materNumber])
     
+    const getPages = () => {
+      if(page <= 3) {
+        return [1, 2, 3];
+      }else {
+        return [page, page + 1, page + 2];
+      }
+    }
 
   return (
     <div className="manage bg-white dark:bg-gray-900">
@@ -184,6 +191,12 @@ function Manage_list_houses() {
         </div>
       </form>
         <div className="side flex gap-4">
+          <div className="flex justify-center gap-2">
+        {houses.length ? getPages().map((num) => (
+          <div key={num} className={`px-3 flex justify-center items-center cursor-pointer rounded select-none ${
+              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+        )): ""}
+      </div>
           <Button className="text-white bg-green-500 hover:bg-green-600" onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>
         <Select onValueChange={(value) => setSelected(value)}>
       <SelectTrigger className="w-[180px] h-9 border-2">

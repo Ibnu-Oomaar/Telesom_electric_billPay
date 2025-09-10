@@ -136,6 +136,14 @@ function Manage_list_users() {
         }));
       }
     }, [formik.values.phone_number])
+
+    const getPages = () => {
+    if (page <= 3) {
+      return [1, 2, 3];
+    } else {
+      return [page, page + 1, page + 2];
+    }
+  };
     
 
   return (
@@ -145,11 +153,19 @@ function Manage_list_users() {
         <Input onChange={formik.handleChange} onBlur={formik.handleBlur} name="phone_number" value={formik.values.phone_number} className="w-[25rem] h-10 mb-5 border-2 dark:text-white rounded-full text-black focus:border-2 focus:border-blue-500" placeholder="Search by phone number"></Input>
         <p className="text-red-500 font-bold">{formik.touched.phone_number && formik.errors.phone_number}</p>
       </form>
+      <div className="flex justify-center items-center gap-2">
+        <div className="flex justify-center gap-2">
+        {users.length ? getPages().map((num) => (
+          <div key={num} className={`px-3 py-2 flex justify-center items-center cursor-pointer rounded select-none ${
+              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+        )): ""}
+      </div>
       <Button onClick={() => {
         setPage(1),
         dispatch(managelistAllUsersFn({page: 1, token: token}))
         }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
       </Button>
+      </div>
       </div>
       <Table>
       <TableCaption>A list of your recent users.</TableCaption>

@@ -90,9 +90,23 @@ function Manage_comments() {
         }
     }, [deleteComment]);
 
+    const getPages = () => {
+    if (page <= 3) {
+      return [1, 2, 3];
+    } else {
+      return [page, page + 1, page + 2];
+    }
+  };
+
   return (
     <div className="manage bg-white dark:bg-gray-900 p-6 rounded-xl">
       <div className="flex justify-end">
+        <div className="flex justify-center gap-2">
+        {comments.data?.comment?.length ? getPages().map((num) => (
+          <div key={num} className={`px-3 flex justify-center items-center rounded select-none ${
+              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+        )): ""}
+      </div>
         <Button onClick={() => {
           setPage(1),
           dispatch(list_comment_Fn({page: 1, token: token}))

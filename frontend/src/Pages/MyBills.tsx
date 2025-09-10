@@ -33,6 +33,7 @@ import { LuEyeClosed } from "react-icons/lu";
 import { Button } from "@/components/ui/button"
 import { downloadBillPDF_fn } from "@/redux/slice/bill.pdf.slice"
 import { toast } from "sonner"
+import { TfiReload } from "react-icons/tfi"
   
 dayjs.extend(relativeTime);
 
@@ -65,12 +66,37 @@ function MyBills() {
           page: newPage,
           token: token
         }));
-      }
+  }
+
+  const HandlePrevPages  = () => {
+        const prev = page - 1;
+        setPage(prev);
+        dispatch(get_all_my_bills_fn({
+          status: select || "Paid",
+          page: prev,
+          token: token
+    }));
+  }
+
+  const getPages = () => {
+    if (page <= 3) {
+      return [1, 2, 3];
+    } else {
+      return [page, page + 1, page + 2];
+    }
+  };
+
   return (
     <div className="my_bills bg-white dark:bg-gray-900">
       <div className="form w-full flex gap-4 justify-end">
+        <div className="flex justify-center gap-2">
+        {myBills.length ? getPages().map((num) => (
+          <div key={num} className={`px-3 flex justify-center items-center rounded select-none ${
+              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+        )): ""}
+      </div>
         <Select onValueChange={(value) => setSelected(value)}>
-      <SelectTrigger className="w-[180px] border-2">
+      <SelectTrigger className="w-[180px] h-9 border-2">
         <SelectValue placeholder="Select a status" />
       </SelectTrigger>
       <SelectContent>
@@ -82,6 +108,11 @@ function MyBills() {
         </SelectGroup>
       </SelectContent>
     </Select>
+    <Button onClick={() => {
+          setPage(1),
+          dispatch(get_all_my_bills_fn({status: select || "Paid", page: 1, token: token}))
+          }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
+    </Button>
       </div>
       <Table>
       <TableCaption>A list of your recent Bills.</TableCaption>
@@ -119,12 +150,10 @@ function MyBills() {
       </TableBody>
       <TableFooter className="tableFooter">
         <TableRow>
-          <TableCell colSpan={3}><Button onClick={() => {setPage(1), dispatch(get_all_my_bills_fn({
-            status: select || "Paid",
-            page: 1,
-            token: token
-          }))}}>Previous</Button></TableCell>
-          <TableCell className="text-right"><Button disabled={!myBills.length} onClick={HandleMorePages}>Nex</Button></TableCell>
+          <TableCell colSpan={3}><Button disabled={page === 1} onClick={HandlePrevPages}>Previous</Button></TableCell>
+          <TableCell className="text-right">
+            <Button disabled={!myBills.length} onClick={HandleMorePages}>Next</Button>
+          </TableCell>
         </TableRow>
       </TableFooter>
       <TableFooter>

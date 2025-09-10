@@ -28,14 +28,17 @@ export const createMessage = async(req: authrequest, res: Response) => {
 
     const users = await prisma.users.findMany({
       where: { 
-        email: {
-            not: ""
-        }
-    },
-    select: { 
-        email: true,
-        first_name: true
-    },
+          setting: {
+            emailNotification: true
+          },
+          email: {
+              not: ""
+          }
+      },
+      select: { 
+          email: true,
+          first_name: true
+      },
     });
 
     const sendEmailPromises = users.map((user) =>

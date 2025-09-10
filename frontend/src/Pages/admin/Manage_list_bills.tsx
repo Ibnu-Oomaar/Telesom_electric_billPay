@@ -174,6 +174,14 @@ function Manage_list_bills() {
       }
     }, [formik.values.id])
 
+    const getPages = () => {
+    if (page <= 3) {
+      return [1, 2, 3];
+    } else {
+      return [page, page + 1, page + 2];
+    }
+  };
+
   return (
     <div className="manage bill bg-white dark:bg-gray-900">
       <div className="form">
@@ -184,6 +192,12 @@ function Manage_list_bills() {
         </div>
       </form>
         <div className="side flex gap-4">
+          <div className="flex justify-center gap-2">
+        {Bills.length ? getPages().map((num) => (
+          <div key={num} className={`px-3 flex justify-center items-center rounded select-none ${
+              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+        )): ""}
+      </div>
           <Select>
       <SelectTrigger className="border-2 h-9">
         more...

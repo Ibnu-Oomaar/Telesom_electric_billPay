@@ -42,9 +42,18 @@ model Users {
   comment Comments[]
   awakening Awakening[]
   balance Balance?
+  setting Settings?
   verificationCode VerificationCode?
   houses House[]      
   payments Payment[]
+}
+
+model Settings {
+  id String @id @default(uuid())
+  emailNotification Boolean @default(true)
+  phone_numberNotification Boolean @default(false)
+  user_id String @unique
+  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model Balance {
@@ -88,7 +97,7 @@ model House {
   houseNumber  String?
   floors       Int?
   status       HouseAction   @default(Active)
-  owner        Users?   @relation(fields: [ownerId], references: [id])
+  owner        Users?   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   ownerId      String
   bills        Bill[]
   createdAt    DateTime @default(now())
@@ -112,7 +121,7 @@ model Payment {
   id            String    @id @default(uuid())
   bill          Bill      @relation(fields: [billId], references: [id], onDelete: Cascade)
   billId        String
-  user          Users     @relation(fields: [userId], references: [id])
+  user          Users     @relation(fields: [userId], references: [id], onDelete: Cascade)
   userId        String
   amount        Float
   method        String  

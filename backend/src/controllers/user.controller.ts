@@ -87,6 +87,12 @@ export const register_user = async (req: Request, res: Response) => {
             }
         });
 
+        await prisma.settings.create({
+            data: {
+                user_id: user.id
+            }
+        });
+
         const stripeCustomer = await stripe.customers.create({
             email: data.email,
             name: `${data.first_name} ${data.last_name}`,
@@ -112,7 +118,7 @@ export const register_user = async (req: Request, res: Response) => {
             maxAge: 7 * 24 * 60 * 60 * 1000 
          });
 
-        const {password, ...rest} = user
+        const {password, ...rest} = user;
 
         res.status(201).json({
             isSuccess: true,
