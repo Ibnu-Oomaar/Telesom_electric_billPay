@@ -59,6 +59,8 @@ import { IoMdEyeOff } from "react-icons/io";
 import { FaEye } from "react-icons/fa";
 import { cloud_name, upload_preset } from "@/Helpers/cloudinary";
 import { TiTick } from "react-icons/ti";
+import { emailNotificationFn, resetEmailNotification } from "@/redux/slice/emailNotification.slice";
+import { phone_numberNotificationFn, resetPhone_numberNotification } from "@/redux/slice/phone_numberNotification.slice";
 
 
 function Settings() {
@@ -71,6 +73,8 @@ function Settings() {
   const deleteUserState = useSelector((state: RootState) => state.delete_user_slice);
   const updateProfileState = useSelector((state: RootState) => state.updateProfileSlice);
   const updateUserDetailState = useSelector((state: RootState) => state.update_user_details_slice);
+  const emailNotificationState = useSelector((state: RootState) => state.emailNotificationSlice);
+  const phone_numberNotificationState = useSelector((state: RootState) => state.phone_numberNotificationSlice);
   const localImg = localStorage.getItem("profileImg");
   const user_details = localStorage.getItem("update_user_details");
   const details = user_details ? JSON.parse(user_details) : { user: {} };
@@ -181,19 +185,64 @@ function Settings() {
     }
   }, [changePasswordState])
 
+  useEffect(() => {
+    if(emailNotificationState.data.isSuccess) {
+      toast.success(emailNotificationState.data.Message);
+      dispatch(resetEmailNotification());
+    }
+    if(emailNotificationState.error) {
+      toast.error(emailNotificationState.error);
+    }
+  }, [emailNotificationState])
+
+  useEffect(() => {
+    if(phone_numberNotificationState.data.isSuccess) {
+      toast.success(phone_numberNotificationState.data.Message);
+      dispatch(resetPhone_numberNotification());
+    }
+    if(phone_numberNotificationState.error) {
+      toast.error(phone_numberNotificationState.error);
+    }
+  }, [phone_numberNotificationState])
+
   const [hint, setHint] = useState(false);
 
-  const [showAwakening, setShowAwakening] = useState(true);
-  useEffect(() => {
-    const saved = localStorage.getItem("showAwakening");
-    if(saved !== null) {
-      setShowAwakening(saved === "true");
-    }
-  }, [])
-  const handleShowAwakening = (checked: boolean) => {
-    setShowAwakening(checked)
-    localStorage.setItem("showAwakening", checked.toString());
+  const [showEmailNotification, setShowEmailNotification] = useState(true);
+  const [showPhoneNumberNotification, setShowPhoneNumberNotification] = useState(false);
+
+  const emailNotification = (checked: boolean) => {
+    setShowEmailNotification(checked);
+    localStorage.setItem("localEmailNotification", JSON.stringify(checked));
+    dispatch(emailNotificationFn({
+      position: checked,
+      token: loginState.data.token || registerState.data.token
+    }));
   }
+
+  useEffect(() => {
+  const savedValue = localStorage.getItem("localEmailNotification");
+  if (savedValue !== null) {
+    setShowEmailNotification(JSON.parse(savedValue));
+  }
+}, []);
+
+
+  const phone_numberNotification = (checked: boolean) => {
+    setShowPhoneNumberNotification(checked);
+    localStorage.setItem("localPhone_numberNotification", JSON.stringify(checked));
+    dispatch(phone_numberNotificationFn({
+      position: checked,
+      token: loginState.data.token || registerState.data.token
+    }));
+  }
+
+  useEffect(() => {
+  const savedValue = localStorage.getItem("localPhone_numberNotification");
+  if (savedValue !== null) {
+    setShowPhoneNumberNotification(JSON.parse(savedValue));
+  }
+}, []);
+
 
   const [showEmail, setShowEmail] = useState(false);
 
@@ -265,7 +314,10 @@ function Settings() {
           <div className="account">
             <h1>Payment information:</h1>
             <div className="flex justify-between">
-              Notifications icon <Switch checked={showAwakening} onCheckedChange={handleShowAwakening} />
+              Email Notifications <Switch checked={showEmailNotification} onCheckedChange={emailNotification} />
+            </div>
+            <div className="flex justify-between">
+              Phone Number Notifications <Switch checked={showPhoneNumberNotification} onCheckedChange={phone_numberNotification} />
             </div>
           </div>
           <div className="account">

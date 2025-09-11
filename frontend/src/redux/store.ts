@@ -50,6 +50,8 @@ import { myAllStatisticsBillsSlice } from './slice/myAllStatisticsBills.slice'
 import { billPDFSlice } from './slice/bill.pdf.slice'
 import { list_comment_Slice } from './slice/admin/manage_list_comments.slice'
 import { commentActionSlice } from './slice/admin/manage_action.comments.slice'
+import { emailNotificationSlice } from './slice/emailNotification.slice'
+import { phone_numberNotificationSlice } from './slice/phone_numberNotification.slice'
 
 export const store = configureStore({
   reducer: {
@@ -104,6 +106,8 @@ export const store = configureStore({
     billPDFSlice: billPDFSlice.reducer,
     list_comment_Slice: list_comment_Slice.reducer,
     commentActionSlice: commentActionSlice.reducer,
+    emailNotificationSlice: emailNotificationSlice.reducer,
+    phone_numberNotificationSlice: phone_numberNotificationSlice.reducer,
   },
 })
 

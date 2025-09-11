@@ -10,6 +10,7 @@ import cookieParser from "cookie-parser";
 import adminRouter from "./routers/admin.router";
 import stripeRouter from "./routers/stripe.router";
 import stripeWebhook from "./helpers/stripe.webhook";
+import setting from "./routers/setting.router";
 dotenv.config();
 const app = express();
 const port = process.env.PORT
@@ -28,5 +29,6 @@ app.use("/api/manage", adminRouter);
 app.use("/api/code", code);
 app.use("/api/bill", pay);
 app.use("/api/stripe", stripeRouter);
+app.use("/api/setting", setting);
 
 app.listen(port, () => console.log(`Server is listening on port ${port}`))

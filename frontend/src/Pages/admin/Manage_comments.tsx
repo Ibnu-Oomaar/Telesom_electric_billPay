@@ -100,7 +100,7 @@ function Manage_comments() {
 
   return (
     <div className="manage bg-white dark:bg-gray-900 p-6 rounded-xl">
-      <div className="flex justify-end">
+      <div className="flex justify-end gap-2">
         <div className="flex justify-center gap-2">
         {comments.data?.comment?.length ? getPages().map((num) => (
           <div key={num} className={`px-3 flex justify-center items-center rounded select-none ${
@@ -126,7 +126,7 @@ function Manage_comments() {
       <TableBody>
         {comments.data?.comment?.map((c) => (
           <TableRow key={c.id}>
-            <TableCell className="font-medium">{c.user?.profile ? <img className="w-10 h-10 rounded-full object-cover" src={`${c.user.profile}`} />: <div className="bg-gray-400 flex justify-center items-center w-10 h-10 rounded-full text-gray-50"><h2 className="text-lg font-bold">{c.user.first_name?.[0]?.toUpperCase() || ""}</h2></div>}</TableCell>
+            <TableCell className="font-medium">{c.user?.profile ? <img className="w-10 h-10 rounded-full object-cover select-none" src={`${c.user.profile}`} />: <div className="bg-gray-400 flex justify-center items-center w-10 h-10 rounded-full text-gray-50"><h2 className="text-lg font-bold">{c.user.first_name?.[0]?.toUpperCase() || ""}</h2></div>}</TableCell>
             <TableCell>{c.user.first_name} {c.user.last_name}</TableCell>
             <TableCell>{c.text}</TableCell>
             <TableCell className="text-right">

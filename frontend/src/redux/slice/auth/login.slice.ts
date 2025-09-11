@@ -43,6 +43,8 @@ export const loginSlice = createSlice({
           localStorage.removeItem("registerData");
           localStorage.removeItem("profileImg");
           localStorage.removeItem("update_user_details");
+          localStorage.removeItem("localEmailNotification");
+          localStorage.removeItem("localPhone_numberNotification");
         }
     },
     extraReducers(builder) {
@@ -55,7 +57,7 @@ export const loginSlice = createSlice({
             state.loading = false;
             state.data = action.payload as ILogin_user_response;
             state.error = "";
-            localStorage.setItem("loginData", JSON.stringify(action.payload))
+            localStorage.setItem("loginData", JSON.stringify(action.payload));
         });
         builder.addCase(loginFn.rejected, (state, action) => {
             state.loading = false;

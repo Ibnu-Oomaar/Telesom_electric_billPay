@@ -180,7 +180,7 @@ function Manage_list_users() {
       <TableBody>
         {users?.map((u) => (
           <TableRow key={u.id}>
-            <TableCell className="font-medium">{u.profile ? <img className="w-10 h-10 rounded-full object-cover" src={`${u.profile}`} />: <div className="bg-gray-400 flex justify-center items-center w-10 h-10 rounded-full text-gray-50"><h2 className="text-lg font-bold">{u.first_name?.[0]?.toUpperCase() || ""}</h2></div>}</TableCell>
+            <TableCell className="font-medium">{u.profile ? <img className="w-10 h-10 rounded-full object-cover select-none" src={`${u.profile}`} />: <div className="bg-gray-400 flex justify-center items-center w-10 h-10 rounded-full text-gray-50"><h2 className="text-lg font-bold">{u.first_name?.[0]?.toUpperCase() || ""}</h2></div>}</TableCell>
             <TableCell>{u.first_name} {u.last_name}</TableCell>
             <TableCell>{u.phone_number}</TableCell>
             <TableCell className="text-right">
