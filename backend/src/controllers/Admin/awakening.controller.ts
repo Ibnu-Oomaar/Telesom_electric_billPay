@@ -4,6 +4,7 @@ import nodemailer from "nodemailer";
 import { authrequest } from "../../types/request";
 import { ICreateMessageAwakening } from "../../types/awakening.type";
 const prisma = new PrismaClient();
+import { getIO } from "../../helpers/socket";
 
 
 const transporter = nodemailer.createTransport({
@@ -25,6 +26,9 @@ export const createMessage = async(req: authrequest, res: Response) => {
         user_id: req.user_id!,
       },
     });
+
+    const io = getIO();
+    io.emit("newMessage", message);
 
     const users = await prisma.users.findMany({
       where: { 

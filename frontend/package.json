@@ -48,6 +48,8 @@
     "react-router-dom": "^7.3.0",
     "recharts": "^2.15.4",
     "sass": "^1.85.1",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
     "sonner": "^2.0.1",
     "tailwind-merge": "^3.0.2",
     "tailwindcss-animate": "^1.0.7",

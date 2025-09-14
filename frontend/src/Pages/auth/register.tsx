@@ -117,7 +117,7 @@ function Register() {
       <form className="frame" onSubmit={formik.handleSubmit}>
         <div className="generate_profile" style={{border: img ? "": "1px solid #bbb"}}>
             {loading ? <Spinner />: img ? <img src={img} />: formik.values?.first_name ? <h2 className="text-[4rem] font-bold">{formik.values.first_name[0].toUpperCase()}</h2>: <h2 className="text-center text-md">Upload your <br /> Profile</h2>}
-            <input onChange={upload} ref={fileInput} type="file" style={{display: "none"}} />
+            <input onChange={upload} ref={fileInput} accept="image/*" type="file" style={{display: "none"}} />
             <button onClick={() => fileInput.current?.click()} type="button"><FaPlus /></button>
         </div>
         <div className="head">
@@ -147,7 +147,7 @@ function Register() {
                 </SelectTrigger>
                     <SelectContent className="font-bold">
                         <SelectGroup>
-                            <SelectLabel className="flex font-thin gap-4">Select on of these states <TbBuildingEstate /></SelectLabel>
+                            <SelectLabel className="flex font-thin gap-4">Select one of these states <TbBuildingEstate /></SelectLabel>
                             <SelectItem value="marodijeh">Marodijeh</SelectItem>
                             <SelectItem value="sool">Sool</SelectItem>
                             <SelectItem value="sanaag">Sanaag</SelectItem>

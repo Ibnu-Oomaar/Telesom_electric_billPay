@@ -11,9 +11,14 @@ import adminRouter from "./routers/admin.router";
 import stripeRouter from "./routers/stripe.router";
 import stripeWebhook from "./helpers/stripe.webhook";
 import setting from "./routers/setting.router";
+import http from "http"
+import { initSocket } from "./helpers/socket";
 dotenv.config();
 const app = express();
-const port = process.env.PORT
+const port = process.env.PORT;
+const server = http.createServer(app);
+
+initSocket(server);
 
 app.use(cors({
     origin: "http://localhost:2030",

@@ -73,7 +73,7 @@ function Comments() {
     ))}
     </div>
     <div className="comment_animation_right">
-    {list_comment_state.data?.comment?.slice(0, 8)?.map((u, index) => (
+    {list_comment_state.data?.comment?.slice(8, 16)?.map((u, index) => (
     <div className={`box item${index + 1} bg-gray-100 dark:bg-gray-800`} key={u.id}>
         <div className="profile" style={{border: u.user?.profile ? "": "2px solid gray"}}>
             {u.user?.profile ? <img src={`${u.user?.profile}`} />: <h2 className="text-gray-800 dark:text-gray-100">{u.user?.first_name?.[0].toUpperCase()}</h2>}
@@ -83,7 +83,7 @@ function Comments() {
     ))}
     </div>
     <div className="comment_animation_left">
-    {list_comment_state.data?.comment?.slice(0, 8)?.map((u, index) => (
+    {list_comment_state.data?.comment?.slice(16, 24)?.map((u, index) => (
     <div className={`box item${index + 1} bg-gray-100 dark:bg-gray-800`} key={u.id}>
         <div className="profile" style={{border: u.user?.profile ? "": "2px solid gray"}}>
             {u.user?.profile ? <img src={`${u.user?.profile}`} />: <h2 className="text-gray-800 dark:text-gray-100">{u.user?.first_name?.[0].toUpperCase()}</h2>}
