@@ -36,4 +36,4 @@ app.use("/api/bill", pay);
 app.use("/api/stripe", stripeRouter);
 app.use("/api/setting", setting);
 
-app.listen(port, () => console.log(`Server is listening on port ${port}`))
+server.listen(port, () => console.log(`Server is listening on port ${port}`))

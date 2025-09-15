@@ -5,7 +5,7 @@ let io: Server;
 
 export function initSocket(server: http.Server) {
   io = new Server(server, {
-    cors: { origin: "*" },
+    cors: { origin: "http://localhost:2030" },
   });
 
   io.on("connection", (socket) => {

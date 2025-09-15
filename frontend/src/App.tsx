@@ -22,7 +22,9 @@ if (registerData) {
   }
 }
 
-const socket = io("http://localhost:2110");
+const socket = io("http://localhost:2110", {
+  transports: ["websocket"]
+});
 
 const stripePromise = loadStripe("pk_test_51RsiqOG7Qkojj5UMg2oHvvU9ck72B2Inp3rGCHbgH4K3ZL4mGeJ7FTvbLsrahl3sjsTFAJf8sKZTnwgMnXm7Pa8O00rtO2AICb");
 
@@ -30,7 +32,7 @@ function App() {
 
   useEffect(() => {
     socket.on("newMessage", () => {
-      toast("Awakening bill reminder message");
+      toast("New awakening bill reminder message");
     });
     
     return () => {
