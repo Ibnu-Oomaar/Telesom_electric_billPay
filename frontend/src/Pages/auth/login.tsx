@@ -11,16 +11,19 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { FaEye } from "react-icons/fa";
 import { IoMdEyeOff } from "react-icons/io";
+import { GoogleLogin } from "@react-oauth/google";
+import { googleFn } from "@/redux/slice/auth/google_callback.slice";
 
 function Login() {
 
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
+  const googleState = useSelector((state: RootState) => state.googleSlice);
 
   const [eye, setEye] = useState(false);
   const visibleEye = () => {
-    setEye((prev) => !prev)
+    setEye((prev) => !prev);
   }
 
   const formik = useFormik({
@@ -51,6 +54,17 @@ function Login() {
        }
   }, [loginState]);
 
+  useEffect(() => {
+       if(googleState.data.isSuccess) {
+          toast.success(googleState.data.Message);
+          navigate("/");
+          window.location.reload();
+       }
+       if(googleState.error) {
+           toast.error(googleState.error);
+       }
+  }, [googleState]);
+
   return (
     <div className="login bg-white dark:bg-[#040D12]">
       <form className="frame" onSubmit={formik.handleSubmit}>
@@ -76,7 +90,20 @@ function Login() {
         <div className="forgot-password">
           <Link to="/auth/forgot_password">Forgot password</Link>
         </div>
-        <Button className="h-[40px] text-[1rem] bg-black dark:bg-white text-white dark:text-black" type="submit">{loginState.loading ? "Loading...": "Sign in"}</Button>
+        <div className="grid gap-4">
+          <Button className="text-[1rem] bg-black dark:bg-white text-white dark:text-black" type="submit">{loginState.loading ? "Loading...": "Sign in"}</Button>
+        <GoogleLogin
+  onSuccess={(credentialResponse) => {
+    if (credentialResponse.credential) {
+      dispatch(googleFn(credentialResponse.credential));
+    } else {
+      toast.error("No credential returned from Google");
+    }
+  }}
+  onError={() => toast.error("Login failed")}
+/>
+
+        </div>
         <div className="form_footer">
           <p>Don't have an account?</p>
           <Link to="/auth/sign_up">Sign up</Link>

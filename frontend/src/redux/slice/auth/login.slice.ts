@@ -12,7 +12,7 @@ const initialState = {
     error: ""
 }
 
-export const loginFn = createAsyncThunk("login", async (data: ILogin_user_body, {rejectWithValue}) => {
+export const loginFn = createAsyncThunk("login", async (data: ILogin_user_body, { rejectWithValue }) => {
     try {
 
         const res = await axiosInstance.post(`${BASE_API_URL}/users/login`, data);
@@ -67,4 +67,4 @@ export const loginSlice = createSlice({
     }
 });
 
-export const {logout} = loginSlice.actions
+export const { logout } = loginSlice.actions;

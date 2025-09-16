@@ -5,10 +5,16 @@ import argon2 from "argon2"
 import { authrequest } from "../types/request";
 import { generate_access_token, generate_refresh_token } from "../helpers/jwt";
 import jwt from "jsonwebtoken"
+import Stripe from "stripe";
+import { OAuth2Client } from "google-auth-library";
 const prisma = new PrismaClient();
 const refresh_key = process.env.JWT_REFRESH_SECRET_KEY as string;
-import Stripe from "stripe";
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+const client = new OAuth2Client({
+  clientId: process.env.GOOGLE_CLIENT_ID!,
+  clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
+  redirectUri: "http://localhost:5000/api/auth/google/callback",
+});
 
 
 export const register_user = async (req: Request, res: Response) => {
@@ -203,13 +209,95 @@ export const login_user = async (req: Request, res: Response) => {
     }
 }
 
+export const googleCallBack = async (req: Request, res: Response) => {
+  try {
+    
+    const { credential } = req.body;
+
+    if (!credential) {
+        res.status(400).json({
+        isSuccess: false,
+        Message: "Missing credential",
+      });
+
+      return;
+    }
+
+    const ticket = await client.verifyIdToken({
+      idToken: credential,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+
+    const payload = ticket.getPayload();
+    if (!payload) {
+        res.status(400).json({ 
+            isSuccess: false, 
+            Message: "Google login failed" 
+        });
+
+        return;
+    }
+
+    const email = payload.email!;
+    const name = payload.name || "";
+    const picture = payload.picture || "";
+
+    let user = await prisma.users.findUnique({
+      where: { email: email.toLowerCase() },
+    });
+
+    if (!user) {
+       await prisma.users.create({
+        data: {
+          email,
+          first_name: name.split(" ")[0],
+          last_name: name.split(" ")[1] || "",
+          profile: picture,
+          password: "",
+          phone_number: "",
+          state: "",
+        },
+      });
+
+      return;
+    }
+
+    const access_token = generate_access_token(user.id);
+    const refresh_token = generate_refresh_token(user.id);
+    const {password, ...rest} = user;
+
+    res.cookie("refreshToken", refresh_token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "strict",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    res.status(200).json({
+      isSuccess: true,
+      Message: "Login successful",
+      user: rest,
+      token: access_token,
+    });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({
+      isSuccess: false,
+      Message: "Opps! Something went wrong with the server!",
+    });
+  }
+};
+
 export const refreshToken =  async(req: Request, res: Response) => {
     
     const token = req.cookies.refreshToken;
     if (!token) {
         res.status(401).json({
-            isSuccess: false
+            isSuccess: false,
+            Message: "Validation error (no refresh token)"
         });
+
         return;
     };
 
@@ -218,8 +306,9 @@ export const refreshToken =  async(req: Request, res: Response) => {
    if (!result) {
         res.status(403).json({
             isSuccess: false,
-            Message: "validation error (you must login)"
+            Message: "validation error (refresh token expired you must login)"
         });
+
         return;
     };
 

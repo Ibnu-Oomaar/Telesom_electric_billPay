@@ -52,11 +52,13 @@ import { list_comment_Slice } from './slice/admin/manage_list_comments.slice'
 import { commentActionSlice } from './slice/admin/manage_action.comments.slice'
 import { emailNotificationSlice } from './slice/emailNotification.slice'
 import { phone_numberNotificationSlice } from './slice/phone_numberNotification.slice'
+import { googleSlice } from './slice/auth/google_callback.slice'
 
 export const store = configureStore({
   reducer: {
     registerSlice: registerSlice.reducer,
     loginSlice: loginSlice.reducer,
+    googleSlice: googleSlice.reducer,
     change_password_slice: change_password_slice.reducer,
     delete_user_slice: delete_user_slice.reducer,
     updateProfileSlice: updateProfileSlice.reducer,

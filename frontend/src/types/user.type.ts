@@ -67,6 +67,23 @@ export interface ILogin_user_body {
     password: string;
 }
 
+export interface ILogin_with_google_response {
+  isSuccess: boolean;
+  Message: string;
+  user: Oauth;
+  token: string;
+}
+
+export interface Oauth {
+  id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  profile: string | null;
+  phone_number?: string | null;
+  state?: string | null;
+}
+
 export interface IChange_password_response {
       isSuccess: boolean;
     Message:   string;

@@ -44,7 +44,7 @@ export const registerSlice = createSlice({
             localStorage.removeItem("profileImg");
             localStorage.removeItem("update_user_details");
             localStorage.removeItem("localEmailNotification");
-          localStorage.removeItem("localPhone_numberNotification");
+            localStorage.removeItem("localPhone_numberNotification");
         }
     },
     extraReducers(builder) {
