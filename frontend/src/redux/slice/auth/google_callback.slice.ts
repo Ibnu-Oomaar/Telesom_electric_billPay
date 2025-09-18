@@ -4,20 +4,16 @@ import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
 
-const DAFAULT_USER_DATA = localStorage.getItem("loginData") ? JSON.parse(localStorage.getItem("loginData")!) : {};
-
 const initialState = {
     loading: false,
-    data: (DAFAULT_USER_DATA as ILogin_with_google_response) || ({} as ILogin_with_google_response),
+    data: {} as ILogin_with_google_response,
     error: ""
 }
 
-export const googleFn = createAsyncThunk("google oauth login", async (credential: string, {rejectWithValue}) => {
+export const googleFn = createAsyncThunk("google oauth login", async (credential: string, { rejectWithValue }) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/auth/google/callback`, {
-            credential,
-      });
+        const res = await axiosInstance.post(`${BASE_API_URL}/auth/google/callback`, { credential });
 
         axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${res.data.token}`;
 
@@ -40,6 +36,8 @@ export const googleSlice = createSlice({
             builder.loading = false;
             builder.data = {} as ILogin_with_google_response;
             builder.error = "";
+
+            localStorage.clear();
         }
     },
     extraReducers(builder) {

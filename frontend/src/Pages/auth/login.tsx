@@ -92,17 +92,14 @@ function Login() {
         </div>
         <div className="grid gap-4">
           <Button className="text-[1rem] bg-black dark:bg-white text-white dark:text-black" type="submit">{loginState.loading ? "Loading...": "Sign in"}</Button>
-        <GoogleLogin
-  onSuccess={(credentialResponse) => {
-    if (credentialResponse.credential) {
-      dispatch(googleFn(credentialResponse.credential));
-    } else {
-      toast.error("No credential returned from Google");
-    }
-  }}
-  onError={() => toast.error("Login failed")}
-/>
-
+        <GoogleLogin onSuccess={(credentialResponse) => {
+          if (credentialResponse.credential) {
+            dispatch(googleFn(credentialResponse.credential));
+          } else {
+            toast.error("No credential returned from Google");
+          }
+          }}
+        onError={() => toast.error("Login failed")}/>
         </div>
         <div className="form_footer">
           <p>Don't have an account?</p>

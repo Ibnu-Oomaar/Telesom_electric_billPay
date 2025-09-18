@@ -39,12 +39,7 @@ export const registerSlice = createSlice({
             state.data = {} as IRegister_user_response; 
             state.error = ""; 
             
-            localStorage.removeItem("loginData");
-            localStorage.removeItem("registerData");
-            localStorage.removeItem("profileImg");
-            localStorage.removeItem("update_user_details");
-            localStorage.removeItem("localEmailNotification");
-            localStorage.removeItem("localPhone_numberNotification");
+            localStorage.clear();
         }
     },
     extraReducers(builder) {
