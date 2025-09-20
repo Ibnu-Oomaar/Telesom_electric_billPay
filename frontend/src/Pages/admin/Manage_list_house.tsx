@@ -194,7 +194,7 @@ function Manage_list_houses() {
           <div className="flex justify-center gap-2">
         {houses.length ? getPages().map((num) => (
           <div key={num} className={`px-3 flex justify-center items-center cursor-pointer rounded select-none ${
-              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+              num === page ? "bg-blue-500 text-white" : "text-black dark:text-white"}`}>{num}</div>
         )): ""}
       </div>
           <Button className="text-white bg-green-500 hover:bg-green-600" onClick={() => navigate("/dash_board/add_new_house")}>Add new house</Button>

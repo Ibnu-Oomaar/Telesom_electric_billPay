@@ -195,7 +195,7 @@ function Manage_list_bills() {
           <div className="flex justify-center gap-2">
         {Bills.length ? getPages().map((num) => (
           <div key={num} className={`px-3 flex justify-center items-center rounded select-none ${
-              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+              num === page ? "bg-blue-500 text-white" : "text-black dark:text-white"}`}>{num}</div>
         )): ""}
       </div>
           <Select>

@@ -157,7 +157,7 @@ function Manage_list_users() {
         <div className="flex justify-center gap-2">
         {users.length ? getPages().map((num) => (
           <div key={num} className={`px-3 py-2 flex justify-center items-center cursor-pointer rounded select-none ${
-              num === page ? "bg-blue-500 text-white" : "text-white"}`}>{num}</div>
+              num === page ? "bg-blue-500 text-white" : "text-black dark:text-white"}`}>{num}</div>
         )): ""}
       </div>
       <Button onClick={() => {
