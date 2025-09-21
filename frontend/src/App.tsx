@@ -1,26 +1,10 @@
 import { RouterProvider } from "react-router-dom"
 import router from "./router"
-import axiosInstance from "./constant/referesh_token";
 import { loadStripe } from "@stripe/stripe-js";
 import { Elements } from "@stripe/react-stripe-js";
 import { io } from "socket.io-client";
 import { useEffect } from "react";
 import { toast } from "sonner";
-
-const loginData = localStorage.getItem("loginData");
-const registerData = localStorage.getItem("registerData");
-if (loginData) {
-  const logintoken = JSON.parse(loginData).token;
-  if (logintoken) {
-    axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${logintoken}`;
-  }
-}
-if (registerData) {
-  const registertoken = JSON.parse(registerData).token;
-  if (registertoken) {
-    axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${registertoken}`;
-  }
-}
 
 const socket = io("http://localhost:2110", {
   transports: ["websocket"]
@@ -43,7 +27,7 @@ function App() {
 
   return (
     <Elements stripe={stripePromise}>
-    <RouterProvider router={router} />
+        <RouterProvider router={router} />
     </Elements>
   )
 }
