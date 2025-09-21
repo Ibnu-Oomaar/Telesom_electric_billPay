@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
@@ -14,11 +14,7 @@ const initialState = {
 export const managePayBillByCashFn = createAsyncThunk("manage pay bill by cash", async(data: IPay_bill_by_cash_body, { rejectWithValue }) => {
     try {
 
-        const res = await axiosInstance.put(`${BASE_API_URL}/manage/payBillByCash`, data, {
-            headers: {
-                Authorization: `Bearer  ${data.token}`
-            }
-        });
+        const res = await axiosInstance.put("/manage/payBillByCash", data);
         
         return res.data;
         

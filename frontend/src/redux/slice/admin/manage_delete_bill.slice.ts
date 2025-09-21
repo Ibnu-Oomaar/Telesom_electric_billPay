@@ -1,8 +1,8 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
-import { IManageDeleteBillBody, IManageDeleteBillResponse } from "@/types/admin/manage_house.type";
+import { IManageDeleteBillResponse } from "@/types/admin/manage_house.type";
 
 
 const initialState = {
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const manageDeleteBillFn = createAsyncThunk("manage delete house", async(data: IManageDeleteBillBody, {rejectWithValue}) => {
+export const manageDeleteBillFn = createAsyncThunk("manage delete house", async(id: string, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.delete(`${BASE_API_URL}/manage/deleteBill/${data.id}`, {
-            headers: {
-                Authorization: `Bearer  ${data.token}`
-            }
-        });
+        const res = await axiosInstance.delete(`/manage/deleteBill/${id}`);
         
         return res.data;
         

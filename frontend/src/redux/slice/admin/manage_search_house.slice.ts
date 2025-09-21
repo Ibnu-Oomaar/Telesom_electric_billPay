@@ -1,8 +1,8 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
-import { IManageSearchHouseBody, IManageSearchHouseResponse } from "@/types/admin/manage_house.type";
+import { IManageSearchHouseResponse } from "@/types/admin/manage_house.type";
 
 
 const initialState = {
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const manageSearchHouseFn = createAsyncThunk("manage searching house", async(data: IManageSearchHouseBody,{rejectWithValue}) => {
+export const manageSearchHouseFn = createAsyncThunk("manage searching house", async(materNumber: string,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/manage/searchHouse`, data, {
-            headers: {
-                Authorization: ` Bearer  ${data.token}`
-            }
-        });
+        const res = await axiosInstance.post("/manage/searchHouse", {materNumber});
         
         return res.data;
         

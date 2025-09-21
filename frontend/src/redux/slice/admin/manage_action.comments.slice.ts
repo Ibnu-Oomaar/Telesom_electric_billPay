@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IUpdateCommentActionResponse } from "@/types/comments.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const commentActionFn = createAsyncThunk("list comments", async({id, action, token}: {id: string, action: boolean, token: string}, {rejectWithValue}) => {
+export const commentActionFn = createAsyncThunk("list comments", async({id, action}: {id: string, action: boolean}, {rejectWithValue}) => {
     try {
         
-        const res = await axiosInstance.put(`${BASE_API_URL}/manage/comment`, {id, action},{
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+        const res = await axiosInstance.put("manage/comment", {id, action});
 
         return res.data;
         

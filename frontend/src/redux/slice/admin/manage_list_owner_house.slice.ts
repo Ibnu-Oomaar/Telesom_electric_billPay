@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
@@ -14,11 +14,7 @@ const initialState = {
 export const manageOwnerHouseFn = createAsyncThunk("manage owner houses", async(data: IManageOwnerHouseBody,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/manage/ownerHouse/?page=${data.page}&size=10`, data, {
-            headers: {
-                Authorization: ` Bearer  ${data.token}`
-            }
-        });
+        const res = await axiosInstance.post(`/manage/ownerHouse/?page=${data.page}&size=10`, data);
         
         return res.data;
         

@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const phone_numberNotificationFn = createAsyncThunk("update phone_numberNotification", async({token, position}: {token: string, position: boolean}, {rejectWithValue}) => {
+export const phone_numberNotificationFn = createAsyncThunk("update phone_numberNotification", async(position: boolean, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.put(`${BASE_API_URL}/setting/phone_numberNotification`, {position}, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+        const res = await axiosInstance.put("/setting/phone_numberNotification", {position});
 
         return res.data;
         

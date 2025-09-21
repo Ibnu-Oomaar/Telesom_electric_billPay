@@ -1,8 +1,8 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
-import { IManageList_bill_response, IManageSearchBill } from "@/types/admin/manage_bills.type";
+import { IManageList_bill_response } from "@/types/admin/manage_bills.type";
 
 
 const initialState = {
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const manageSearchBillsFn = createAsyncThunk("manage searching bill", async(data: IManageSearchBill, { rejectWithValue }) => {
+export const manageSearchBillsFn = createAsyncThunk("manage searching bill", async(id: string, { rejectWithValue }) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/manage/searchBill/`, data, {
-            headers: {
-                Authorization: ` Bearer  ${data.token}`
-            }
-        });
+        const res = await axiosInstance.post("/manage/searchBill/", {id});
         
         return res.data;
         

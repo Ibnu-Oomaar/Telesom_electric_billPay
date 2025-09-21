@@ -46,24 +46,19 @@ function Manage_list_users() {
     const dispatch = useDispatch<AppDispatch>();
     const allUsers = useSelector((state: RootState) => state.managelistAllUsersSlice);
     const deleteUser = useSelector((state: RootState) => state.manageDeleteUserSlice);
-    const loginState = useSelector((state: RootState) => state.loginSlice);
-    const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchUserSlice);
-
-    const token = loginState.data.token || registerState.data.token;
 
     const users = searchState.data.data ? searchState.data?.data : allUsers.data?.data || [];
 
     const formik = useFormik({
       initialValues: {
-        phone_number: "",
-        token: token
+        phone_number: ""
       },
       onSubmit(value) {
         const data = {
           ...value
         }
-        dispatch(manageSearchUserFn(data));
+        dispatch(manageSearchUserFn(data.phone_number));
       },
       validationSchema: yup.object({
         phone_number: yup.string().matches(/^\d+$/, "Phone number must be a valid digit").length(10, "Phone number must be 10 characters").required("Phone number is required!")
@@ -75,37 +70,25 @@ function Manage_list_users() {
     const HandleMorePages  = () => {
       const newPage = page + 1;
       setPage(newPage);
-      dispatch(managelistAllUsersFn({
-        page: newPage,
-        token: token
-      }));
+      dispatch(managelistAllUsersFn(newPage));
 
     }
 
     const HandlePrevPages  = () => {
       const prev = page - 1;
       setPage(prev);
-      dispatch(managelistAllUsersFn({
-        page: prev,
-        token: token
-      }));
+      dispatch(managelistAllUsersFn(prev));
 
     }
 
     useEffect(() => {
-      dispatch(managelistAllUsersFn({
-        page: page,
-        token: token
-      }));
+      dispatch(managelistAllUsersFn(page));
     }, [])
 
     useEffect(() => {
       if(deleteUser.data.isSuccess) {
         toast.success(deleteUser.data.Message);
-        dispatch(managelistAllUsersFn({
-          page: page,
-          token: token
-        }));
+        dispatch(managelistAllUsersFn(page));
 
         dispatch(resetManageDeleteUser());
       }
@@ -130,10 +113,7 @@ function Manage_list_users() {
       if(formik.values.phone_number === "") {
         dispatch(resetManageSearchUser());
         setPage(1);
-        dispatch(managelistAllUsersFn({ 
-          page: 1,
-          token 
-        }));
+        dispatch(managelistAllUsersFn(1));
       }
     }, [formik.values.phone_number])
 
@@ -162,7 +142,7 @@ function Manage_list_users() {
       </div>
       <Button onClick={() => {
         setPage(1),
-        dispatch(managelistAllUsersFn({page: 1, token: token}))
+        dispatch(managelistAllUsersFn(1))
         }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
       </Button>
       </div>
@@ -202,10 +182,7 @@ function Manage_list_users() {
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                               <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction onClick={() => dispatch(manageDeleteUserFn({
-                                id: u.id,
-                                token: token
-                              }))} className="bg-red-500 hover:bg-red-600 text-white">
+                              <AlertDialogAction onClick={() => dispatch(manageDeleteUserFn(u.id))} className="bg-red-500 hover:bg-red-600 text-white">
                                 Delete
                               </AlertDialogAction>
                             </AlertDialogFooter>

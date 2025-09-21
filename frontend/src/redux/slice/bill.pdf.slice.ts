@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import axiosInstance from "@/constant/referesh_token";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { AxiosError } from "axios";
@@ -15,12 +15,9 @@ const initialState: BillPDFState = {
   error: "",
 };
 
-export const downloadBillPDF_fn = createAsyncThunk("bills/downloadPDF", async ({ billId, token }: { billId: string; token: string }, { rejectWithValue }) => {
+export const downloadBillPDF_fn = createAsyncThunk("bills/downloadPDF", async (billId: string, { rejectWithValue }) => {
     try {
-      const res = await axiosInstance.get(`${BASE_API_URL}/bill/pdf/${billId}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+      const res = await axiosInstance.get(`/bill/pdf/${billId}`, {
         responseType: "blob"
       });
 

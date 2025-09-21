@@ -18,15 +18,11 @@ function Manage_pay_by_cash() {
   const { id } = useParams<{id: string}>();
   const dispatch = useDispatch<AppDispatch>();
   const cash = useSelector((state: RootState) => state.managePayBillByCashSlice);
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
-  const token = loginState.data.token || registerState.data.token;
 
   const formik = useFormik({
         initialValues: {
           billId: id!,
-          amount: "",
-          token: token
+          amount: ""
         },
         onSubmit(value) {
           const data = {

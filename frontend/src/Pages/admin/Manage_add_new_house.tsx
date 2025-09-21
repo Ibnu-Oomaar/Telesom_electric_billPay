@@ -22,9 +22,6 @@ function Manage_add_new_house() {
 
   const dispatch = useDispatch<AppDispatch>();
   const houseState = useSelector((state: RootState) => state.manageAddHouseSlice);
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
-  const token = loginState.data.token || registerState.data.token;
 
   const formik = useFormik({
     initialValues: {
@@ -33,8 +30,7 @@ function Manage_add_new_house() {
       houseNumber: "",
       floors: "",
       status: "",
-      address: "",
-      token: token
+      address: ""
     },
     onSubmit: (values) => {
       const data = {

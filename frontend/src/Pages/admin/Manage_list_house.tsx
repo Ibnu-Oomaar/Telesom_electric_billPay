@@ -61,27 +61,22 @@ function Manage_list_houses() {
     const AllHouses = useSelector((state: RootState) => state.managelistAllHousesSlice);
     const deleteHouse = useSelector((state: RootState) => state.manageDeleteHouseSlice);
     const dispatch = useDispatch<AppDispatch>();
-    const loginState = useSelector((state: RootState) => state.loginSlice);
-    const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchHouseSlice);
     const ownerHouse = useSelector((state: RootState) => state.manageOwnerHouseSlice);
 
     const [selected, setSelected] = useState("");
 
-    const token = loginState.data.token || registerState.data.token;
-
     const houses = searchState.data.data ? searchState.data?.data : ownerHouse.data.data ? ownerHouse.data?.data : AllHouses.data?.data || [];
 
     const formik = useFormik({
       initialValues: {
-        materNumber: "",
-        token: token
+        materNumber: ""
       },
       onSubmit(value) {
         const data = {
           ...value
         }
-        dispatch(manageSearchHouseFn(data));
+        dispatch(manageSearchHouseFn(data.materNumber));
       },
       validationSchema: yup.object({
         materNumber: yup.string().length(8, "Mater numbermater number must be 8 characters").required("Mater number is required!")
@@ -95,8 +90,7 @@ function Manage_list_houses() {
       setPage(newPage);
       dispatch(managelistAllHousesFn({
         status: selected || "Active",
-        page: newPage,
-        token: token
+        page: newPage
       }));
 
     }
@@ -106,8 +100,7 @@ function Manage_list_houses() {
       setPage(prev);
       dispatch(managelistAllHousesFn({
         status: selected || "Active",
-        page: prev,
-        token: token
+        page: prev
       }));
 
     }
@@ -116,30 +109,27 @@ function Manage_list_houses() {
       if(!id) {
           dispatch(managelistAllHousesFn({
           status: selected || "Active",
-          page: page,
-          token: token
+          page: page
         }));
       }
-    }, [selected, page, id, token])
+    }, [selected, page, id])
 
     useEffect(() => {
         if(id) {
           dispatch(manageOwnerHouseFn({
           status: selected || "Active",
           id: id,
-          page: page,
-          token: token
+          page: page
         }));
       }
-    }, [id, selected, page, token])
+    }, [id, selected, page])
 
     useEffect(() => {
       if(deleteHouse.data.isSuccess) {
         toast.success(deleteHouse.data.Message);
         dispatch(managelistAllHousesFn({
-            status: selected || "Active",
-          page: page,
-          token: token
+          status: selected || "Active",
+          page: page
         }));
 
         dispatch(resetManageDeleteHouse());
@@ -167,8 +157,7 @@ function Manage_list_houses() {
         setPage(1);
         dispatch(managelistAllHousesFn({
           status: selected || "Active", 
-          page: 1,
-          token 
+          page: 1
         }));
       }
     }, [formik.values.materNumber])
@@ -214,7 +203,7 @@ function Manage_list_houses() {
     </Select>
     <Button onClick={() => {
       setPage(1),
-      dispatch(managelistAllHousesFn({status: selected || "Active", page: 1, token: token}))
+      dispatch(managelistAllHousesFn({status: selected || "Active", page: 1}))
       }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
     </Button>
         </div>
@@ -254,10 +243,7 @@ function Manage_list_houses() {
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                               <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction onClick={() => dispatch(manageDeleteHouseFn({
-                                id: u.id,
-                                token: token
-                              }))} className="bg-red-500 hover:bg-red-600 text-white">
+                              <AlertDialogAction onClick={() => dispatch(manageDeleteHouseFn(u.id))} className="bg-red-500 hover:bg-red-600 text-white">
                                 Delete
                               </AlertDialogAction>
                             </AlertDialogFooter>

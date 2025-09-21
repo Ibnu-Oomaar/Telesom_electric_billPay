@@ -19,29 +19,14 @@ export interface Datum {
     role:         string;
 }
 
-export interface IManageSearchUserBody {
-    phone_number: string;
-    token: string;
-}
-
 export interface IManageSearchUserResponse {
     isSuccess: boolean;
     Message:   string;
     data:      Datum[];
 }
 
-export interface IManageListAllUsersBody {
-    page: number;
-    token: string;
-}
-
 
 export interface IManageDeleteUserResponse {
     isSuccess: boolean;
     Message: string;
-}
-
-export interface IManageDeleteUserBody {
-    id: string;
-    token: string;
 }

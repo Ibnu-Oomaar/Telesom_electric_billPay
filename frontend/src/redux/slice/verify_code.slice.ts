@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IVerify_code_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -13,7 +13,7 @@ const initialState = {
 export const verify_code_fn = createAsyncThunk("verify code", async (code: string, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/code/verify-code`, { code });
+        const res = await axiosInstance.post("/code/verify-code", { code });
 
         return res.data;
         

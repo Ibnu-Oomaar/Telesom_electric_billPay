@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { ICreate_Awakening_Body, ICreate_Awakening_Response } from "@/types/awakening.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -14,12 +14,7 @@ const initialState = {
 export const create_awakeningFn = createAsyncThunk("create Awakening", async(data: ICreate_Awakening_Body,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/message/create`, data, {
-            headers: {
-                Authorization: `Bearer ${data.token}`
-                
-            }
-        });
+        const res = await axiosInstance.post("/message/create", data);
         
         return res.data;
         

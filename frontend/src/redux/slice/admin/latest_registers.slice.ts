@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const latestRegistersFn = createAsyncThunk("latestRegisters", async(token: string, { rejectWithValue }) => {
+export const latestRegistersFn = createAsyncThunk("latestRegisters", async(_, { rejectWithValue }) => {
     try {
 
-        const res = await axiosInstance.get(`${BASE_API_URL}/manage/latestRegisters`, {
-            headers: {
-                Authorization: ` Bearer  ${token}`
-            }
-        });
+        const res = await axiosInstance.get("manage/latestRegisters");
         
         return res.data;
         

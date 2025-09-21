@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { Sim_body } from "@/types/balance.type";
 import { IPay_bill_response } from "@/types/my_billls.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
@@ -15,12 +15,7 @@ const initialState = {
 export const pay_bill_by_edahabFn = createAsyncThunk("pay by edahab", async(data: Sim_body, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/bill/pay-bill`, data, {
-            headers: {
-                Authorization: `Bearer ${data.token}`
-                
-            }
-        });
+        const res = await axiosInstance.post("/bill/pay-bill", data);
         
         return res.data;
         

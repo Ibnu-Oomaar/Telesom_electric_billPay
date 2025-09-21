@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IList_all_users_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const list_user_by_email_Fn = createAsyncThunk("list users by email", async(data: {email: string, token: string},{rejectWithValue}) => {
+export const list_user_by_email_Fn = createAsyncThunk("list users by email", async(email: string,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/users/list-by-email`, data, {
-            headers: {
-                Authorization: `Bearer ${data.token}`
-            }
-        });
+        const res = await axiosInstance.post("/users/list-by-email", {email});
         
         return res.data;
         

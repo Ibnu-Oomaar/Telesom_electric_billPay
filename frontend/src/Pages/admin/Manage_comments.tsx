@@ -31,36 +31,24 @@ function Manage_comments() {
     const comments = useSelector((state: RootState) => state.list_comment_Slice);
     const deleteComment = useSelector((state: RootState) => state.delete_comment_slice);
     const action = useSelector((state: RootState) => state.commentActionSlice);
-    const loginState = useSelector((state: RootState) => state.loginSlice);
-    const registerState = useSelector((state: RootState) => state.registerSlice);
-    const token = loginState.data.token || registerState.data.token;
 
     const [page, setPage] = useState(1);
 
       const HandleMorePages = () => {
           const newComments = page + 1;
           setPage(newComments);
-          dispatch(list_comment_Fn({
-              page: newComments,
-              token: token,
-          }))
-      }
+          dispatch(list_comment_Fn(newComments))
+        }
 
       const HandlePrevPages = () => {
 
           const prev = page - 1;
           setPage(prev);
-          dispatch(list_comment_Fn({
-              page: prev,
-              token: token,
-          }))
+          dispatch(list_comment_Fn(prev))
       }
  
     useEffect(() => {
-        dispatch(list_comment_Fn({
-            page: page,
-            token: token
-        }))
+        dispatch(list_comment_Fn(page))
     }, []);
     
     useEffect(() => {
@@ -68,7 +56,7 @@ function Manage_comments() {
             toast.success(action.data.Message);
             dispatch(resetCommeAction());
 
-            dispatch(list_comment_Fn({page: page,token: token,}));
+            dispatch(list_comment_Fn(page));
         }
         if(action.error) {
             toast.success(action.error);
@@ -80,10 +68,7 @@ function Manage_comments() {
             toast.success(deleteComment.data.Message);
             dispatch(resetDeleteComment());
 
-            dispatch(list_comment_Fn({
-              page: page,
-              token: token
-            }));
+            dispatch(list_comment_Fn(page));
         }
         if(deleteComment.error) {
             toast.success(deleteComment.error);
@@ -109,7 +94,7 @@ function Manage_comments() {
       </div>
         <Button onClick={() => {
           setPage(1),
-          dispatch(list_comment_Fn({page: 1, token: token}))
+          dispatch(list_comment_Fn(1))
         }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
         </Button>
       </div>
@@ -136,20 +121,15 @@ function Manage_comments() {
                   <PopoverContent>
                     <div className="grid gap-2">
                       <div className="buttons flex gap-2 justify-end items-center">
-                  <MdDelete onClick={() => dispatch(delete_commentFn({
-                    ID: c.id,
-                    token: token
-                  }))} className="text-red-500 text-2xl cursor-pointer" />
+                  <MdDelete onClick={() => dispatch(delete_commentFn(c.id))} className="text-red-500 text-2xl cursor-pointer" />
                 {c.accepted === true ?   
                 <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
                     id: c.id,
-                    action: false,
-                    token: token
+                    action: false
                 }))} className="text-white bg-red-500 hover:bg-red-600">{action.loading ? "Rejecting...": "Reject"}</Button> :
                 <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
                     id: c.id,
-                    action: true,
-                    token: token
+                    action: true
                 }))} className="text-white bg-green-500 hover:bg-green-600">{action.loading ? "Accepting...": "Accept"}</Button>
               }
               </div>
@@ -159,20 +139,15 @@ function Manage_comments() {
               </div>
                 <div className="not_reach">
                   <div className="buttons flex gap-2 justify-end items-center">
-                  <MdDelete onClick={() => dispatch(delete_commentFn({
-                    ID: c.id,
-                    token: token
-                  }))} className="text-red-500 text-2xl cursor-pointer" />
+                  <MdDelete onClick={() => dispatch(delete_commentFn(c.id))} className="text-red-500 text-2xl cursor-pointer" />
                 {c.accepted === true ?   
                 <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
                     id: c.id,
-                    action: false,
-                    token: token
+                    action: false
                 }))} className="text-white bg-red-500 hover:bg-red-600">{action.loading ? "Rejecting...": "Reject"}</Button> :
                 <Button disabled={action.loading} onClick={() => dispatch(commentActionFn({
                     id: c.id,
-                    action: true,
-                    token: token
+                    action: true
                 }))} className="text-white bg-green-500 hover:bg-green-600">{action.loading ? "Accepting...": "Accept"}</Button>
               }
               </div>

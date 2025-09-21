@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { ITransfer_money_body, ITransfer_money_response } from "@/types/balance.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -14,11 +14,7 @@ const initialState = {
 export const transfer_by_zaadFn = createAsyncThunk("transfer_by_zaad", async(data: ITransfer_money_body,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/users/send-money-by-zaad`, data, {
-            headers: {
-                Authorization: `Bearer ${data.token}`
-            }
-        });
+        const res = await axiosInstance.post("/users/send-money-by-zaad", data);
         
         return res.data;
         

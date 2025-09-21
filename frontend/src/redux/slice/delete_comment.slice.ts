@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IDelete_comments_response } from "@/types/comments.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -10,14 +10,10 @@ const initialState = {
     error: ""
 }
 
-export const delete_commentFn = createAsyncThunk("delete comment", async({ID, token}: {ID: string, token: string}, {rejectWithValue}) => {
+export const delete_commentFn = createAsyncThunk("delete comment", async(ID: string, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.delete(`${BASE_API_URL}/comment/delete/${ID}`, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+        const res = await axiosInstance.delete(`/comment/delete/${ID}`);
 
         return res.data
         

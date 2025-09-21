@@ -20,15 +20,11 @@ function Manage_add_new_bill() {
   const dispatch = useDispatch<AppDispatch>();
   const createBill = useSelector((state: RootState) => state.manageCreateBillsSlice);
   const createBillForOwner = useSelector((state: RootState) => state.manageCreateBillForOwnerSlice);
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
-  const token = loginState.data.token || registerState.data.token;
 
   const BillForm = useFormik({
         initialValues: {
           dueDate: "",
-          amount: "",
-          token: token
+          amount: ""
         },
         onSubmit(value) {
           const data = {
@@ -47,8 +43,7 @@ function Manage_add_new_bill() {
         initialValues: {
           houseId: id!,
           dueDate: "",
-          amount: "",
-          token: token
+          amount: ""
         },
         onSubmit(value) {
           const data = {

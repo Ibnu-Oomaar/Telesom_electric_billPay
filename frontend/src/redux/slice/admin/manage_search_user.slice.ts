@@ -1,8 +1,8 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
-import { IManageSearchUserBody, IManageSearchUserResponse } from "@/types/admin/manage_user.type";
+import { IManageSearchUserResponse } from "@/types/admin/manage_user.type";
 
 
 const initialState = {
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const manageSearchUserFn = createAsyncThunk("manage searching user", async(data: IManageSearchUserBody,{rejectWithValue}) => {
+export const manageSearchUserFn = createAsyncThunk("manage searching user", async(phone_number: string,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.post(`${BASE_API_URL}/manage/searchUser/`, data, {
-            headers: {
-                Authorization: ` Bearer  ${data.token}`
-            }
-        });
+        const res = await axiosInstance.post("/manage/searchUser/", {phone_number});
         
         return res.data;
         

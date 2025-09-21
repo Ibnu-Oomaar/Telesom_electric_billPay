@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IList_my_balance_response } from "@/types/balance.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -11,14 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const get_my_edahan_balanceFn = createAsyncThunk("list my edahan balance", async(token: string,{rejectWithValue}) => {
+export const get_my_edahan_balanceFn = createAsyncThunk("list my edahan balance", async(_,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.get(`${BASE_API_URL}/users/list-my-edahab-balance`, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+        const res = await axiosInstance.get("/users/list-my-edahab-balance");
         
         return res.data;
         

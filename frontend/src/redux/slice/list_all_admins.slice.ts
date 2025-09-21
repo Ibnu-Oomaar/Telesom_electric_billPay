@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import { IList_admins_response } from "@/types/user.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
@@ -14,7 +14,7 @@ const initialState = {
 export const adminsFn = createAsyncThunk("list ADMINS", async(_,{rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.get(`${BASE_API_URL}/users/list-admins`);
+        const res = await axiosInstance.get("/users/list-admins");
         
         return res.data;
         

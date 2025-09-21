@@ -19,14 +19,12 @@ export interface Datum {
 export interface IManageListHousesBody {
     page: number;
     status: string;
-    token: string;
 }
 
 export interface IManageOwnerHouseBody {
     page: number;
     id: string;
     status: string;
-    token: string;
 }
 
 export interface IManageDeleteHouseResponse {
@@ -34,19 +32,9 @@ export interface IManageDeleteHouseResponse {
     Message: string;
 }
 
-export interface IManageDeleteHouseBody {
-    id: string;
-    token: string;
-}
-
 export interface IManageDeleteBillResponse {
     isSuccess: boolean;
     Message: string;
-}
-
-export interface IManageDeleteBillBody {
-    id: string;
-    token: string;
 }
 
 export interface IManageUpdateHouseResponse {
@@ -60,18 +48,12 @@ export interface IManageAddHouseBody {
   address: string;
   houseNumber?: string;  
   floors?: number;       
-  status: string;        
-  token: string;      
+  status: string;            
 }
 
 export interface IManageAddHouseResponse {
   isSuccess: boolean;
   Message: string;    
-}
-
-export interface IManageSearchHouseBody {
-    materNumber: string;
-    token: string;
 }
 
 export interface IManageSearchHouseResponse {

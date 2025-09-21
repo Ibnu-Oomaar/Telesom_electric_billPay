@@ -1,4 +1,4 @@
-import { BASE_API_URL, DEFAULT_ERROR_MESSAGE } from "@/constant";
+import { DEFAULT_ERROR_MESSAGE } from "@/constant";
 import axiosInstance from "@/constant/referesh_token";
 import { myAllStatisticsBillsResponse } from "@/types/my_billls.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
@@ -11,14 +11,10 @@ const initialState = {
 }
 
 
-export const myAllStatisticsBillsFn = createAsyncThunk("myAllStatisticsBills", async(token: string, { rejectWithValue }) => {
+export const myAllStatisticsBillsFn = createAsyncThunk("myAllStatisticsBills", async(_, { rejectWithValue }) => {
     try {
 
-        const res = await axiosInstance.get(`${BASE_API_URL}/bill/myAllStatisticsBills`, {
-            headers: {
-                Authorization: `Bearer ${token}`
-            }
-        });
+        const res = await axiosInstance.get("/bill/myAllStatisticsBills");
 
         return res.data
         

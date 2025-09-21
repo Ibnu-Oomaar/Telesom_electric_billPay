@@ -63,27 +63,23 @@ function Manage_list_bills() {
     const AllBills = useSelector((state: RootState) => state.manageListAllBillsSlice);
     const deleteBill = useSelector((state: RootState) => state.manageDeleteBillSlice);
     const dispatch = useDispatch<AppDispatch>();
-    const loginState = useSelector((state: RootState) => state.loginSlice);
-    const registerState = useSelector((state: RootState) => state.registerSlice);
     const searchState = useSelector((state: RootState) => state.manageSearchBillsSlice);
     const ownerBill = useSelector((state: RootState) => state.manageOwnerBillSlice);
     const pdf = useSelector((state: RootState) => state.billPDFSlice);
-    const token = loginState.data.token || registerState.data.token;
     const Bills = searchState.data.bill ? searchState.data?.bill : ownerBill.data.bill ? ownerBill.data?.bill : AllBills.data?.bill || [];
 
     const [selected, setSelected] = useState("");
 
     const formik = useFormik({
       initialValues: {
-        id: "",
-        token: token
+        id: ""
       },
       onSubmit(value) {
         const data = {
           ...value,
         }
 
-        dispatch(manageSearchBillsFn(data));
+        dispatch(manageSearchBillsFn(data.id));
       },
       validationSchema: yup.object({
         id: yup.string().required("Bill id is required!")
@@ -97,8 +93,7 @@ function Manage_list_bills() {
       setPage(newPage);
       dispatch(manageListAllBillsFn({
         status: selected || "Paid",
-        page: newPage,
-        token: token
+        page: newPage
       }));
     }
 
@@ -107,8 +102,7 @@ function Manage_list_bills() {
       setPage(prev);
       dispatch(manageListAllBillsFn({
         status: selected || "Paid",
-        page: prev,
-        token: token
+        page: prev
       }));
     
     }
@@ -117,8 +111,7 @@ function Manage_list_bills() {
       if(!id) {
           dispatch(manageListAllBillsFn({
           status: selected || "Paid",
-          page: page,
-          token: token
+          page: page
         }));
       }
     }, [selected, page, id])
@@ -128,8 +121,7 @@ function Manage_list_bills() {
           dispatch(manageOwnerBillFn({
           status: selected || "Paid",
           id: id,
-          page: page,
-          token: token
+          page: page
         }));
       }
     }, [id, selected, page])
@@ -139,8 +131,7 @@ function Manage_list_bills() {
         toast.success(deleteBill.data.Message);
         dispatch(manageListAllBillsFn({
           status: selected || "Paid",
-          page: page,
-          token: token
+          page: page
         }));
 
         dispatch(resetManageDeleteBill());
@@ -168,8 +159,7 @@ function Manage_list_bills() {
         setPage(1);
         dispatch(manageListAllBillsFn({
           status: selected || "Paid", 
-          page: 1,
-          token 
+          page: 1
         }));
       }
     }, [formik.values.id])
@@ -225,7 +215,7 @@ function Manage_list_bills() {
     </Select>
     <Button onClick={() => {
       setPage(1),
-      dispatch(manageListAllBillsFn({status: selected || "Paid", page: 1, token: token}))
+      dispatch(manageListAllBillsFn({status: selected || "Paid", page: 1}))
       }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
     </Button>
         </div>
@@ -254,7 +244,7 @@ function Manage_list_bills() {
                           toast.success("Copied")
                         }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer  select-none">Bill id:</label> 
                         {u.id}</div>
-                        <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn({billId: u.id, token: token}))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
+                        <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn(u.id))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
                     </PopoverContent>
                   </Popover>
             </TableCell>
@@ -279,10 +269,7 @@ function Manage_list_bills() {
                             </AlertDialogHeader>
                             <AlertDialogFooter>
                               <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction onClick={() => dispatch(manageDeleteBillFn({
-                                id: u.id,
-                                token: token
-                              }))} className="bg-red-500 hover:bg-red-600 text-white">
+                              <AlertDialogAction onClick={() => dispatch(manageDeleteBillFn(u.id))} className="bg-red-500 hover:bg-red-600 text-white">
                                 Delete
                               </AlertDialogAction>
                             </AlertDialogFooter>
