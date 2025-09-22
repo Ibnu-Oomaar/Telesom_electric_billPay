@@ -32,15 +32,15 @@ function VerifyCode() {
     });
     
     useEffect(() => {
-      if(verifyCodeState.error) {
-        toast.error(verifyCodeState.error);
-      }
       if(verifyCodeState.data.isSuccess) {
         toast.success(verifyCodeState.data.Message);
         formik.resetForm();
         dispatch(resetVerifyCode());
         navigate("/auth/reset_password");
-    }
+      }
+      if(verifyCodeState.error) {
+        toast.error(verifyCodeState.error);
+      }
   }, [verifyCodeState])
 
   return (

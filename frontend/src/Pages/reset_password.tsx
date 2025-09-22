@@ -48,16 +48,16 @@ function ResetPassword() {
     });
 
     useEffect(() => {
-        if(resetPasswordState.error) {
-          toast.error(resetPasswordState.error);
-        }
-        if(resetPasswordState.data.isSuccess) {
-          toast.success(resetPasswordState.data.Message);
-          formik.resetForm();
-          localStorage.removeItem("verify");
-          dispatch(resetResetPassword());
-          navigate("/auth/sign_in");
-        }
+      if(resetPasswordState.data.isSuccess) {
+        toast.success(resetPasswordState.data.Message);
+        formik.resetForm();
+        localStorage.removeItem("verify");
+        dispatch(resetResetPassword());
+        navigate("/auth/sign_in");
+      }
+      if(resetPasswordState.error) {
+        toast.error(resetPasswordState.error);
+      }
       }, [resetPasswordState])
 
 

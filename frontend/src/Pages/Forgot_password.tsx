@@ -29,14 +29,14 @@ function Forgot_password() {
     });
 
     useEffect(() => {
-        if(forgotPasswordState.error) {
-            toast.error(forgotPasswordState.error);
-        }
         if(forgotPasswordState.data.isSuccess) {
             toast.success(forgotPasswordState.data.Message);
             formik.resetForm();
             dispatch(resetForgotPassword());
             navigate("/auth/verify_code");
+        }
+        if(forgotPasswordState.error) {
+            toast.error(forgotPasswordState.error);
         }
     }, [forgotPasswordState])
 
