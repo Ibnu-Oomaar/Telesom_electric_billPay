@@ -94,10 +94,7 @@ function Settings() {
   
               if(res.data.secure_url) {
                   setLoading(false);
-                  dispatch(updateProfileFn({
-                    profile: res.data.secure_url,
-                    token: loginState.data.token || registerState.data.token
-                  }));
+                  dispatch(updateProfileFn(res.data.secure_url));
               }
           }
           
@@ -114,8 +111,7 @@ function Settings() {
               state: "",
               phone_number: "",
               email: "",
-              bio: "",
-              token: loginState.data.token || registerState.data.token
+              bio: ""
           },
           onSubmit(values) {
               const data = {
@@ -136,8 +132,7 @@ function Settings() {
   const changePassword = useFormik({
           initialValues: {
               CurrentPassword: "",
-              NewPassword: "",
-              token: loginState.data.token || registerState.data.token
+              NewPassword: ""
           },
           onSubmit(values) {
               const data = {
@@ -213,10 +208,7 @@ function Settings() {
   const emailNotification = (checked: boolean) => {
     setShowEmailNotification(checked);
     localStorage.setItem("localEmailNotification", JSON.stringify(checked));
-    dispatch(emailNotificationFn({
-      position: checked,
-      token: loginState.data.token || registerState.data.token
-    }));
+    dispatch(emailNotificationFn(checked));
   }
 
   useEffect(() => {
@@ -230,10 +222,7 @@ function Settings() {
   const phone_numberNotification = (checked: boolean) => {
     setShowPhoneNumberNotification(checked);
     localStorage.setItem("localPhone_numberNotification", JSON.stringify(checked));
-    dispatch(phone_numberNotificationFn({
-      position: checked,
-      token: loginState.data.token || registerState.data.token
-    }));
+    dispatch(phone_numberNotificationFn(checked));
   }
 
   useEffect(() => {
@@ -336,7 +325,7 @@ function Settings() {
               <AlertDialogFooter>
                 <AlertDialogCancel>Cancel</AlertDialogCancel>
                 <AlertDialogAction onClick={() => {
-                  dispatch(delete_userFn(loginState.data.token || registerState.data.token)),
+                  dispatch(delete_userFn()),
                   dispatch(deleteUser());
                   navigate("/");
                   window.location.reload();

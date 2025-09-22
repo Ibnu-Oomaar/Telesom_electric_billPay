@@ -14,10 +14,7 @@ function PayBillByCredit() {
   const elements = useElements();
   const dispatch = useDispatch<AppDispatch>();
 
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillState = useSelector((state: RootState) => state.pay_bill_by_stripeSlice);
-  const token = loginState.data?.token || registerState.data?.token || "";
 
   const isDarkMode = document.documentElement.classList.contains("dark");
 
@@ -40,8 +37,7 @@ function PayBillByCredit() {
   const formik = useFormik({
     initialValues: ({
       amount: "",
-      billId: "",
-      token: token
+      billId: ""
     }),
     onSubmit(value) {
       const data = {

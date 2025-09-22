@@ -4,11 +4,6 @@ export interface ICreate_comments_response {
     comment:   Comment;
 }
 
-export interface ICreate_comments_body {
-    text: string;
-    token: string;
-}
-
 export interface IList_comments_response {
     isSuccess: boolean;
     comment:   Comment[];

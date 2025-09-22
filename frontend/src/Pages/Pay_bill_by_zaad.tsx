@@ -11,8 +11,6 @@ import { toast } from "sonner"
 function Pay_bill_by_zaad() {
 
   const dispatch = useDispatch<AppDispatch>();
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillByZaad = useSelector((state: RootState) => state.pay_bill_by_zaad_slice);
 
   const handleAddNumber = (num: string) => {
@@ -32,8 +30,7 @@ function Pay_bill_by_zaad() {
       amount: "",
       secret_key: "",
       billId: "",
-      method: "Zaad",
-      token: loginState.data.token || registerState.data.token
+      method: "Zaad"
     },
     onSubmit(values) {
       const data = {

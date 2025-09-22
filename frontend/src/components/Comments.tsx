@@ -30,14 +30,13 @@ function Comments() {
 
     const formik = useFormik({
         initialValues: {
-            text: "",
-            token: loginState.data.token || registerState.data.token
+            text: ""
         },
         onSubmit(value) {
             const data = {
                 ...value
             }
-            dispatch(create_comment_Fn(data));
+            dispatch(create_comment_Fn(data.text));
         },
         validationSchema: yup.object({
             text: yup.string().max(20, "Your comment must at most 20 characters").required("Comment is required!")

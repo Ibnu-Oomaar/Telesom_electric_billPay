@@ -14,16 +14,14 @@ dayjs.extend(relativeTime);
 function Awakening() {
 
   const dispatch = useDispatch<AppDispatch>();
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
   const get_all_awakening_state = useSelector((state: RootState) => state.get_all_awakening_slice);
   const createAwakeningState = useSelector((state: RootState) => state.create_awakening_slice);
 
   useEffect(() => {
     if(createAwakeningState.data.isSuccess) {
-      dispatch(get_all_awakeningFn(loginState.data.token || registerState.data.token));
+      dispatch(get_all_awakeningFn());
     }
-    dispatch(get_all_awakeningFn(loginState.data.token || registerState.data.token));
+    dispatch(get_all_awakeningFn());
   }, [dispatch, createAwakeningState.data.isSuccess])
 
   return (

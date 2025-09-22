@@ -35,5 +35,4 @@ export interface Content {
 export interface ICreate_Awakening_Body {
     text: string;
     link: string;
-    token: string;
 }

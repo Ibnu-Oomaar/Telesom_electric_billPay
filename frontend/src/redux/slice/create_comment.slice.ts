@@ -1,5 +1,5 @@
 import { DEFAULT_ERROR_MESSAGE } from "@/constant";
-import { ICreate_comments_body, ICreate_comments_response } from "@/types/comments.type";
+import { ICreate_comments_response } from "@/types/comments.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
@@ -11,10 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const create_comment_Fn = createAsyncThunk("create comment", async(data: ICreate_comments_body, {rejectWithValue}) => {
+export const create_comment_Fn = createAsyncThunk("create comment", async(text: string, {rejectWithValue}) => {
     try {
         
-        const res = await axiosInstance.post("/comment/create", data);
+        const res = await axiosInstance.post("/comment/create", {text});
 
         return res.data;
         

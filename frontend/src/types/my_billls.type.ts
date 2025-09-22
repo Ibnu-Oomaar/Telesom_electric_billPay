@@ -20,7 +20,6 @@ export interface Bill {
 export interface IList_myBills_body_response {
     page: number;
     status: string;
-    token: string;
 }
 
 export interface Payment {
@@ -38,7 +37,6 @@ export interface IPay_bill_body {
     amount: string;
     method: string;
     reference?: string;
-    token: string;
 }
 
 export interface myAllStatisticsBillsResponse {

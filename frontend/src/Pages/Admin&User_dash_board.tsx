@@ -53,7 +53,6 @@ function Dashboard_user_detail() {
   const creditBlance = useSelector((state: RootState) => state.get_my_credit_balance_slice);
   const zaadBlance = useSelector((state: RootState) => state.get_my_zaad_balance_slice);
   const edahabBlance = useSelector((state: RootState) => state.get_my_edahan_balance_slice);
-  const token = loginState.data.token || registerState.data.token;
   const statisticsState = useSelector((state: RootState) => state.statisticsSlice);
   const latestBillsState = useSelector((state: RootState) => state.latestBillsSlice);
   const latestRegisterState = useSelector((state: RootState) => state.latestRegistersSlice);
@@ -61,25 +60,24 @@ function Dashboard_user_detail() {
   
   useEffect(() => {
   if (loginState.data?.user?.role === "USER" || registerState.data?.user?.role === "USER") {
-    dispatch(get_my_credit_balanceFn(token));
-    dispatch(get_my_zaad_balanceFn(token));
-    dispatch(get_my_edahan_balanceFn(token));
-    dispatch(myAllStatisticsBillsFn(token))
+    dispatch(get_my_credit_balanceFn());
+    dispatch(get_my_zaad_balanceFn());
+    dispatch(get_my_edahan_balanceFn());
+    dispatch(myAllStatisticsBillsFn())
     dispatch(get_all_my_bills_fn({
       status: "Paid",
-      page: 1,
-      token: token
+      page: 1
     }));
   }
 }, [loginState.data?.user?.role, registerState.data?.user?.role]);
 
   useEffect(() => {
   if (loginState.data?.user?.role === "ADMIN" || registerState.data?.user?.role === "ADMIN") {
-    dispatch(statisticsFn(token));
-    dispatch(paymentStatisticsFn(token));
-    dispatch(billStatisticsFn(token));
-    dispatch(latestRegistersFn(token));
-    dispatch(latestBillsFn(token));
+    dispatch(statisticsFn());
+    dispatch(paymentStatisticsFn());
+    dispatch(billStatisticsFn());
+    dispatch(latestRegistersFn());
+    dispatch(latestBillsFn());
   }
 }, [loginState.data?.user?.role, registerState.data?.user?.role]);
 
@@ -140,7 +138,7 @@ function Dashboard_user_detail() {
                           toast.success("Copied")
                         }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer  select-none">Bill id:</label> 
                         {invoice.id}</div>
-                        <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn({billId: invoice.id, token: token}))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
+                        <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn(invoice.id))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
                     </PopoverContent>
                 </Popover>
             </TableCell>

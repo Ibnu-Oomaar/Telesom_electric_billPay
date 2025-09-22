@@ -68,8 +68,7 @@ function About_user() {
     const formik = useFormik({
       initialValues: {
         email: "",
-        role: "",
-        token: loginState.data.token || registerState.data.token
+        role: ""
       },
       onSubmit(value) {
         const data = {
@@ -86,8 +85,7 @@ function About_user() {
     const Awakening = useFormik({
       initialValues: {
         text: "",
-        link: "",
-        token: loginState.data.token || registerState.data.token
+        link: ""
       },
       onSubmit(value) {
         const data = {
@@ -166,7 +164,7 @@ function About_user() {
                   <div className="grid gap-2">
                   <div className="flex w-full max-w-sm items-center space-x-2">
                     <Input onBlur={formik.handleBlur} onChange={formik.handleChange} value={formik.values.email} name="email" type="email" placeholder="Email" />
-                    <Button disabled={getAllUsersState.loading} onClick={() => dispatch(list_user_by_email_Fn({ email: formik.values.email, token: formik.values.token }))} className="bg-green-600 hover:bg-green-700 text-white" type="button">{getAllUsersState.loading ? "Inventing...": "Invite"}</Button>
+                    <Button disabled={getAllUsersState.loading} onClick={() => dispatch(list_user_by_email_Fn(formik.values.email))} className="bg-green-600 hover:bg-green-700 text-white" type="button">{getAllUsersState.loading ? "Inventing...": "Invite"}</Button>
                   </div>
                   <p className="text-red-500 font-bold">{formik.touched.email && formik.errors.email}</p>
                   <Select onValueChange={(value) => formik.setFieldValue("role", value)}>

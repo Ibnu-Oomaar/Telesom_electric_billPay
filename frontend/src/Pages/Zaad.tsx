@@ -13,8 +13,6 @@ import { list_user_by_phoneNumberFn, resetListUserByPhoneNumber } from "@/redux/
 function Zaad() {
 
   const dispatch = useDispatch<AppDispatch>();
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
   const zaadState = useSelector((state: RootState) => state.transfer_by_zaad_slice);
   const list_user_by_phone_number = useSelector((state: RootState) => state.list_user_by_phoneNumber_Slice);
   const user = list_user_by_phone_number.data?.user;
@@ -34,8 +32,7 @@ function Zaad() {
     initialValues: {
       phone_number: "",
       amount: "",
-      secret_key: "",
-      token: loginState.data.token || registerState.data.token
+      secret_key: ""
     },
     onSubmit(values) {
       const data = {
@@ -83,10 +80,7 @@ function Zaad() {
               <Button disabled={list_user_by_phone_number.loading} onClick={() => {
                 formik.setFieldTouched("phone_number", true, true)
                 if(!formik.errors.phone_number && formik.values.phone_number) {
-                  dispatch(list_user_by_phoneNumberFn({
-                    phone_number: formik.values.phone_number,
-                    token: loginState.data.token || registerState.data.token
-                  }))
+                  dispatch(list_user_by_phoneNumberFn(formik.values.phone_number))
                 }
               }} type="button">{list_user_by_phone_number.loading ? "Searching...": "Search"}</Button>
             </div>

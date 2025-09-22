@@ -22,7 +22,6 @@ export interface ITransfer_money_body {
     phone_number: string;
     amount: string;
     secret_key: string;
-    token: string;
 }
 
 export interface Sim_body {
@@ -32,5 +31,4 @@ export interface Sim_body {
     billId: string;
     method: string;
     reference?: string;
-    token: string;
 }

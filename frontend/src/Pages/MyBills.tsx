@@ -41,9 +41,6 @@ function MyBills() {
 
   const dispatch = useDispatch<AppDispatch>();
   const get_all_my_bill_state = useSelector((state: RootState) => state.get_all_my_bill_slice);
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
-  const token = loginState.data.token || registerState.data.token;
   const [select, setSelected] = useState("");
   const [page, setPage] = useState(1);
   const pdf = useSelector((state: RootState) => state.billPDFSlice);
@@ -53,8 +50,7 @@ function MyBills() {
   useEffect(() => {
     dispatch(get_all_my_bills_fn({
       page: 1,
-      status: select || "Paid",
-      token: token,
+      status: select || "Paid"
     }));
   }, [select])
   
@@ -63,8 +59,7 @@ function MyBills() {
         setPage(newPage);
         dispatch(get_all_my_bills_fn({
           status: select || "Paid",
-          page: newPage,
-          token: token
+          page: newPage
         }));
   }
 
@@ -73,8 +68,7 @@ function MyBills() {
         setPage(prev);
         dispatch(get_all_my_bills_fn({
           status: select || "Paid",
-          page: prev,
-          token: token
+          page: prev
     }));
   }
 
@@ -110,7 +104,7 @@ function MyBills() {
     </Select>
     <Button onClick={() => {
           setPage(1),
-          dispatch(get_all_my_bills_fn({status: select || "Paid", page: 1, token: token}))
+          dispatch(get_all_my_bills_fn({status: select || "Paid", page: 1}))
           }} className="w-8 h-8 rounded-lg flex justify-center items-center cursor-pointer"><TfiReload />
     </Button>
       </div>
@@ -138,7 +132,7 @@ function MyBills() {
                           toast.success("Copied")
                         }} className="px-4 py-2 rounded-full bg-gray-200 dark:bg-gray-800 cursor-pointer select-none">Bill id:</label> 
                         {u.id}</div>
-                      <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn({billId: u.id, token: token}))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
+                      <Button disabled={pdf.loading} onClick={() => dispatch(downloadBillPDF_fn(u.id))} className="text-white dark:text-black">{pdf.loading ? "Loading...": "Download PDF"}</Button>
                     </PopoverContent>
                   </Popover>
             </TableCell>

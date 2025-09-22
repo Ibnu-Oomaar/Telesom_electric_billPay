@@ -11,8 +11,6 @@ import { pay_bill_by_edahabFn, resetPayBillByEdahab } from "@/redux/slice/pay_bi
 function Pay_bill_by_edahab() {
 
   const dispatch = useDispatch<AppDispatch>();
-  const loginState = useSelector((state: RootState) => state.loginSlice);
-  const registerState = useSelector((state: RootState) => state.registerSlice);
   const payBillByEdahab = useSelector((state: RootState) => state.pay_bill_by_edahab_slice);
 
   const handleAddNumber = (num: string) => {
@@ -32,8 +30,7 @@ function Pay_bill_by_edahab() {
       amount: "",
       secret_key: "",
       billId: "",
-      method: "Edahab",
-      token: loginState.data.token || registerState.data.token
+      method: "Edahab"
     },
     onSubmit(values) {
       const data = {

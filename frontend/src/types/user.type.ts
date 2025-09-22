@@ -29,7 +29,6 @@ export interface IUpdate_user_details_body {
     phone_number: string;
     email:        string;
     bio?: string;
-    token: string;
 }
 
 export interface User_details {
@@ -71,7 +70,6 @@ export interface ILogin_with_google_response {
   isSuccess: boolean;
   Message: string;
   user: Oauth;
-  token: string;
 }
 
 export interface Oauth {
@@ -92,7 +90,6 @@ export interface IChange_password_response {
 export interface IChange_password_body {
     CurrentPassword: string;
     NewPassword: string;
-    token: string;
 }
 
 export interface IDelete_user_response {
@@ -152,7 +149,6 @@ export interface IUpdate_role_response {
 export interface IUpdate_role_body {
     email: string;
     role: string;
-    token: string;
 }
 
 export interface IList_all_users_response {
