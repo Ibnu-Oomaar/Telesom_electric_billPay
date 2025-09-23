@@ -243,7 +243,9 @@ export const googleCallBack = async (req: Request, res: Response) => {
     const picture = payload.picture || "";
 
     let user = await prisma.users.findUnique({
-      where: { email: email.toLowerCase() },
+        where: { 
+            email: email.toLowerCase() 
+        },
     });
 
     if (!user) {
@@ -275,7 +277,7 @@ export const googleCallBack = async (req: Request, res: Response) => {
 
     res.status(200).json({
       isSuccess: true,
-      Message: "Login successful",
+      Message: "User login successfully",
       user: rest,
       token: access_token,
     });
