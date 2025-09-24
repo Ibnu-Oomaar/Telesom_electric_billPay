@@ -7,8 +7,7 @@ import { Provider } from 'react-redux'
 import { store } from './redux/store.ts'
 import { ThemeProvider } from './components/theme-provider.tsx'
 import { GoogleOAuthProvider } from "@react-oauth/google"
-
-const CLIENT_ID = "491083608919-gs96l33a4rup4l3usjp3rvknic4bhk0b.apps.googleusercontent.com";
+import { CLIENT_ID } from './constant/index.ts'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

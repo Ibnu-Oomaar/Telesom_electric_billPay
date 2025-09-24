@@ -295,6 +295,7 @@ export const refreshToken =  async(req: Request, res: Response) => {
     try {
         
     const token = req.cookies.refreshToken;
+    
     if (!token) {
         res.status(401).json({
             isSuccess: false,
@@ -309,7 +310,7 @@ export const refreshToken =  async(req: Request, res: Response) => {
    if (!result) {
         res.status(403).json({
             isSuccess: false,
-            Message: "validation error (no refresh token result)"
+            Message: "Refresh token expired, you must login"
         });
 
         return;
@@ -318,11 +319,12 @@ export const refreshToken =  async(req: Request, res: Response) => {
     const user_id = result.user_id;
     const new_access_token = generate_access_token(user_id);
     res.json({ accessToken: new_access_token });
+
     } catch (error) {
         console.log(error);
         res.status(403).json({
             isSuccess: false,
-            Message: "Refresh token expired, you must login",
+            Message: "Opps! Something went wrong with the server!",
         });
     }
 };

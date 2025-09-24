@@ -18,19 +18,29 @@ axiosInstance.interceptors.response.use( response => response, async (error) => 
         const response = await axiosInstance.post("/users/refresh-token");
         const newToken = response.data.accessToken;
 
-        const loginData = JSON.parse(localStorage.getItem("loginData") || "{}");
-        const registerData = JSON.parse(localStorage.getItem("registerData") || "{}");
-        loginData.token = newToken;
-        registerData.token = newToken;
-        localStorage.setItem("loginData", JSON.stringify(loginData));
-        localStorage.setItem("registerData", JSON.stringify(registerData));
+        let loginData = JSON.parse(localStorage.getItem("loginData") || "null");
+        let registerData = JSON.parse(localStorage.getItem("registerData") || "null");
+
+        if (loginData) {
+          loginData.token = newToken;
+          localStorage.setItem("loginData", JSON.stringify(loginData));
+        }
+
+        if (registerData) {
+          registerData.token = newToken;
+          localStorage.setItem("registerData", JSON.stringify(registerData));
+        }
 
         axiosInstance.defaults.headers.common["Authorization"] = `Bearer ${newToken}`;
         originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
 
         return axiosInstance(originalRequest);
-      } catch (refreshError) {
-        console.error("Refresh token failed:", refreshError);
+      } catch (refreshError: any) {
+        if (refreshError.response?.status === 403) {
+          localStorage.clear();
+          delete axiosInstance.defaults.headers.common["Authorization"];
+          window.location.href = "/auth/sign_in";
+        }
         return Promise.reject(refreshError);
       }
     }

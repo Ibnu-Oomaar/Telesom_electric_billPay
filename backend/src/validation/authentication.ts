@@ -7,7 +7,7 @@ const key = process.env.JWT_SECRET_KEY
 export const authentication = async (req: authrequest, res: Response, next: NextFunction) => {
     try {
 
-        const auth_header = req.headers.authorization
+        const auth_header = req.headers.authorization;
 
         if(!auth_header) {
             res.status(401).json({
@@ -18,7 +18,7 @@ export const authentication = async (req: authrequest, res: Response, next: Next
             return;
         }
 
-        const token = auth_header.split(" ")[1]
+        const token = auth_header.split(" ")[1];
 
         if(!token) {
             res.status(401).json({
