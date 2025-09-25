@@ -13,7 +13,6 @@ import stripeWebhook from "./helpers/stripe.webhook";
 import setting from "./routers/setting.router";
 import http from "http"
 import { initSocket } from "./helpers/socket";
-import googleRouter from "./routers/google.oauth";
 dotenv.config();
 const app = express();
 const port = process.env.PORT;
@@ -29,7 +28,6 @@ app.use("/stripe", stripeWebhook);
 app.use(express.json());
 app.use(cookieParser());
 app.use("/api/users", user_router);
-app.use("/api/auth", googleRouter);
 app.use("/api/comment", comment_router);
 app.use("/api/message", awakening_router);
 app.use("/api/manage", adminRouter);

@@ -10,13 +10,12 @@ function Home() {
   const navigate = useNavigate();
   const loginState = useSelector((state: RootState) => state.loginSlice);
   const registerState = useSelector((state: RootState) => state.registerSlice);
-  const googleState = useSelector((state: RootState) => state.googleSlice);
 
   useEffect(() => {
-    if(loginState.data.isSuccess || registerState.data.isSuccess || googleState.data.isSuccess) {
+    if(loginState.data.isSuccess || registerState.data.isSuccess) {
       navigate("/");
     }
-  }, [loginState, registerState, googleState]);
+  }, [loginState, registerState]);
 
   return (
     <div className="home">

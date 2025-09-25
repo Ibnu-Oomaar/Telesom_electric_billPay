@@ -12,14 +12,12 @@ import { toast } from "sonner";
 import { FaEye } from "react-icons/fa";
 import { IoMdEyeOff } from "react-icons/io";
 import { GoogleLogin } from "@react-oauth/google";
-import { googleFn } from "@/redux/slice/auth/google_callback.slice";
 
 function Login() {
 
   const navigate = useNavigate();
   const dispatch = useDispatch<AppDispatch>();
   const loginState = useSelector((state: RootState) => state.loginSlice);
-  const googleState = useSelector((state: RootState) => state.googleSlice);
 
   const [eye, setEye] = useState(false);
   const visibleEye = () => {
@@ -54,17 +52,6 @@ function Login() {
        }
   }, [loginState]);
 
-  useEffect(() => {
-       if(googleState.data.isSuccess) {
-          toast.success(googleState.data.Message);
-          navigate("/");
-          window.location.reload();
-       }
-       if(googleState.error) {
-           toast.error(googleState.error);
-       }
-  }, [googleState]);
-
   return (
     <div className="login bg-white dark:bg-[#040D12]">
       <form className="frame" onSubmit={formik.handleSubmit}>
@@ -94,7 +81,7 @@ function Login() {
           <Button className="text-[1rem] bg-black dark:bg-white text-white dark:text-black" type="submit">{loginState.loading ? "Loading...": "Sign in"}</Button>
         <GoogleLogin onSuccess={(credentialResponse) => {
           if (credentialResponse.credential) {
-            dispatch(googleFn(credentialResponse.credential));
+            dispatch(loginFn({ credential: credentialResponse.credential }));
           } else {
             toast.error("No credential returned from Google");
           }

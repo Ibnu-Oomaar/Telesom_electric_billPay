@@ -62,8 +62,9 @@ export interface User {
 }
 
 export interface ILogin_user_body {
-    email: string;
-    password: string;
+    email?: string;
+    password?: string;
+    credential?: string;
 }
 
 export interface ILogin_with_google_response {

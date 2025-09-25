@@ -11,8 +11,9 @@ export const register_schema = ([
 ]);
 
 export const login_schema = ([
-    body("email").isEmail().withMessage("email is required!"),
-    body("password").isString().isLength({min: 8, max: 100}).withMessage("password is required and must be between 8  and 100 characters"),
+    body("credential").optional().isString().withMessage("Credential is required!"),
+    body("email").if(body("credential").not().exists()).isEmail().withMessage("email is required!"),
+    body("password").if(body("credential").not().exists()).isString().isLength({min: 8, max: 100}).withMessage("password is required and must be between 8  and 100 characters"),
 ]);
 
 export const changePasswordSchema = ([

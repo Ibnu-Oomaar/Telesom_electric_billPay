@@ -145,60 +145,101 @@ export const register_user = async (req: Request, res: Response) => {
 export const login_user = async (req: Request, res: Response) => {
     try {
 
-        const data: ILogin_user_pyload = req.body;
-
-        const find_user = await prisma.users.findUnique({
-            where: {
-                email: data.email.toLowerCase()
-            },
-            include: {
-                balance: {
-                    select: {
-                        credit_balance: true,
-                        zaad_balance: true,
-                        edahab_balance: true
-                    }
-                }
-            }
+    let user;
+    if (req.body.credential) {
+        const credential = req.body.credential as string;
+        const ticket = await client.verifyIdToken({
+        idToken: credential,
+        audience: process.env.GOOGLE_CLIENT_ID,
+      });
+      const payload = ticket.getPayload();
+      if (!payload) {
+        res.status(400).json({ 
+            isSuccess: false, 
+            Message: "Google login failed" 
         });
 
-        if(!find_user) {
-            res.status(400).json({
-                isSuccess: false,
-                Message: "Incorrect email or password"
-            });
+        return;
+      }
 
-            return;
-        }
-
-        const check_password = await argon2.verify(find_user.password, data.password);
-
-        if(!check_password) {
-            res.status(400).json({
-                isSuccess: false,
-                Message: "Incorrect email or password"
-            });
-
-            return;
-        }
-
-        const {password, created_At, ...rest} = find_user;
-        const token = generate_access_token(find_user.id);
-        const refresh_token = generate_refresh_token(find_user.id);
-
-        res.cookie("refreshToken", refresh_token, {
-            httpOnly: true,
-            secure: true,
-            sameSite: "strict",
-            maxAge: 7 * 24 * 60 * 60 * 1000 
-         });
-
-        res.status(200).json({
-            isSuccess: true,
-            Message: "User login successfully",
-            user: rest,
-            token: token
+      const email = payload.email!.toLowerCase();
+      user = await prisma.users.findUnique({ 
+            where: { 
+                email: email.toLocaleLowerCase()
+            } 
         });
+
+      if (!user) {
+        user = await prisma.users.create({
+          data: {
+            email: email.toLocaleLowerCase(),
+            first_name: payload.name?.split(" ")[0] || "",
+            last_name: payload.name?.split(" ")[1] || "",
+            profile: payload.picture || "",
+            password: "",
+            phone_number: "",
+            state: "",
+          },
+        });
+      }
+    } else if (req.body.email && req.body.password) {
+
+      const data: ILogin_user_pyload = req.body;
+
+      const findUser = await prisma.users.findUnique({ 
+        where: { 
+            email: data.email.toLowerCase() 
+            } 
+        });
+
+      if (!findUser) {
+        res.status(400).json({ 
+            isSuccess: false, 
+            Message: "Incorrect email or password"
+        });
+
+        return;
+      }
+    
+      const verifyPass = await argon2.verify(findUser.password, data.password);
+
+      if(!verifyPass) {
+        res.status(400).json({ 
+            isSuccess: false, 
+            Message: "Incorrect email or password"
+        });
+
+        return;
+      }
+
+      user = findUser;
+
+    } else {
+        res.status(400).json({ 
+            isSuccess: false, 
+            Message: "Missing login data" 
+        });
+
+        return;
+    }
+
+    const access_token = generate_access_token(user.id);
+    const refresh_token = generate_refresh_token(user.id);
+
+    res.cookie("refreshToken", refresh_token, {
+      httpOnly: true,
+      secure: true,
+      sameSite: "strict",
+      maxAge: 7 * 24 * 60 * 60 * 1000,
+    });
+
+    const { password, ...rest } = user;
+    res.status(200).json({
+      isSuccess: true,
+      Message: "User login successfully",
+      user: rest,
+      token: access_token,
+    });
         
     } catch (error) {
         console.log(error)
@@ -208,88 +249,6 @@ export const login_user = async (req: Request, res: Response) => {
         });
     }
 }
-
-export const googleCallBack = async (req: Request, res: Response) => {
-  try {
-    
-    const { credential } = req.body;
-
-    if (!credential) {
-        res.status(400).json({
-        isSuccess: false,
-        Message: "Missing credential",
-      });
-
-      return;
-    }
-
-    const ticket = await client.verifyIdToken({
-      idToken: credential,
-      audience: process.env.GOOGLE_CLIENT_ID,
-    });
-
-    const payload = ticket.getPayload();
-    if (!payload) {
-        res.status(400).json({ 
-            isSuccess: false, 
-            Message: "Google login failed" 
-        });
-
-        return;
-    }
-
-    const email = payload.email!;
-    const name = payload.name || "";
-    const picture = payload.picture || "";
-
-    let user = await prisma.users.findUnique({
-        where: { 
-            email: email.toLowerCase() 
-        },
-    });
-
-    if (!user) {
-       await prisma.users.create({
-        data: {
-          email: email.toLowerCase(),
-          first_name: name.split(" ")[0],
-          last_name: name.split(" ")[1] || "",
-          profile: picture,
-          password: "",
-          phone_number: "",
-          state: "",
-        },
-      });
-
-      return;
-    }
-
-    const access_token = generate_access_token(user.id);
-    const refresh_token = generate_refresh_token(user.id);
-    const {password, ...rest} = user;
-
-    res.cookie("refreshToken", refresh_token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-
-    res.status(200).json({
-      isSuccess: true,
-      Message: "User login successfully",
-      user: rest,
-      token: access_token,
-    });
-
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({
-      isSuccess: false,
-      Message: "Opps! Something went wrong with the server!",
-    });
-  }
-};
 
 export const refreshToken =  async(req: Request, res: Response) => {
     try {
