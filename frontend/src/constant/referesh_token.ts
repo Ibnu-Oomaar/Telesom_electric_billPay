@@ -36,7 +36,7 @@ axiosInstance.interceptors.response.use( response => response, async (error) => 
 
         return axiosInstance(originalRequest);
       } catch (refreshError: any) {
-        if (refreshError.response?.status === 403) {
+        if (refreshError.response?.status === 403 || refreshError.response?.status === 500) {
           localStorage.clear();
           delete axiosInstance.defaults.headers.common["Authorization"];
           window.location.href = "/auth/sign_in";

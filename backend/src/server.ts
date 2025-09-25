@@ -13,6 +13,7 @@ import stripeWebhook from "./helpers/stripe.webhook";
 import setting from "./routers/setting.router";
 import http from "http"
 import { initSocket } from "./helpers/socket";
+import helmet from "helmet";
 dotenv.config();
 const app = express();
 const port = process.env.PORT;
@@ -20,6 +21,7 @@ const server = http.createServer(app);
 
 initSocket(server);
 
+app.use(helmet());
 app.use(cors({
     origin: "http://localhost:2030",
     credentials: true

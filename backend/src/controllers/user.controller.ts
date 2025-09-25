@@ -256,7 +256,7 @@ export const refreshToken =  async(req: Request, res: Response) => {
     const token = req.cookies.refreshToken;
     
     if (!token) {
-        res.status(401).json({
+        res.status(403).json({
             isSuccess: false,
             Message: "Validation error (no refresh token)"
         });
@@ -281,7 +281,7 @@ export const refreshToken =  async(req: Request, res: Response) => {
 
     } catch (error) {
         console.log(error);
-        res.status(403).json({
+        res.status(500).json({
             isSuccess: false,
             Message: "Opps! Something went wrong with the server!",
         });
@@ -506,24 +506,6 @@ export const get_user_by_email = async (req: authrequest, res: Response) => {
             isSuccess: true,
             Message: "User recieved successfully",
             user: rest
-        });
-        
-    } catch (error) {
-        console.log(error)
-        res.status(500).json({
-            isSuccess: false,
-            Message: "Opps! Something went wrong with the server!"
-        });
-    }
-}
-
-export const whoami = async (req: authrequest, res: Response) => {
-    try {
-
-        res.status(200).json({
-            isSuccess: true,
-            Message: "Success",
-            user_id: req.user_id
         });
         
     } catch (error) {
