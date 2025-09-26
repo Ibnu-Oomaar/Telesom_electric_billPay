@@ -16,6 +16,15 @@ const client = new OAuth2Client({
   redirectUri: "http://localhost:5000/api/auth/google/callback",
 });
 
+const imActive = (res: Response, refresh_token: string) => {
+        res.cookie("refreshToken", refresh_token, {
+            httpOnly: true,
+            secure: true,
+            sameSite: "strict",
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        });
+    }
+
 
 export const register_user = async (req: Request, res: Response) => {
     try {
@@ -117,12 +126,7 @@ export const register_user = async (req: Request, res: Response) => {
         const access_token = generate_access_token(user.id);
         const refresh_token = generate_refresh_token(user.id);
 
-        res.cookie("refreshToken", refresh_token, {
-            httpOnly: true,
-            secure: true,
-            sameSite: "strict",
-            maxAge: 7 * 24 * 60 * 60 * 1000 
-         });
+        imActive(res, refresh_token);
 
         const {password, ...rest} = user;
 
@@ -226,19 +230,14 @@ export const login_user = async (req: Request, res: Response) => {
     const access_token = generate_access_token(user.id);
     const refresh_token = generate_refresh_token(user.id);
 
-    res.cookie("refreshToken", refresh_token, {
-      httpOnly: true,
-      secure: true,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
+    imActive(res, refresh_token);
 
     const { password, ...rest } = user;
     res.status(200).json({
       isSuccess: true,
       Message: "User login successfully",
       user: rest,
-      token: access_token,
+      token: access_token
     });
         
     } catch (error) {
@@ -275,9 +274,13 @@ export const refreshToken =  async(req: Request, res: Response) => {
         return;
     };
 
+    imActive(res, token);
+
     const user_id = result.user_id;
     const new_access_token = generate_access_token(user_id);
-    res.json({ accessToken: new_access_token });
+    res.status(200).json({
+        accessToken: new_access_token 
+    });
 
     } catch (error) {
         console.log(error);
@@ -298,7 +301,7 @@ export const logout = (req: Request, res: Response) => {
         secure: process.env.NODE_ENV === "production",
     });
 
-    res.json({ 
+    res.status(200).json({ 
         isSuccess: true,
         Message: "User logout successfully"
     });

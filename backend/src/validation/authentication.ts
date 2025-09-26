@@ -34,18 +34,18 @@ export const authentication = async (req: authrequest, res: Response, next: Next
         if(!result) {
             res.status(401).json({
                 isSuccess: false,
-                Message: "validation error (no result)"
+                Message: "validation error (invalid or expired token!)"
             });
 
             return;
         }
 
-        req.user_id = result.user_id
+        req.user_id = result.user_id;
 
         next();
         
     } catch (error) {
-        console.log(error)
+        console.log(error);
         res.status(401).json({
             isSuccess: false,
             Message: "validation error"
