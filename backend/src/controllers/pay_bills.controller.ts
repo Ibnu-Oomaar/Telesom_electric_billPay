@@ -232,34 +232,37 @@ export const myAllStatisticsBills = async (req: authrequest, res: Response) => {
     const now = new Date();
     const userId = req.user_id;
 
-    const rows = await prisma.$queryRaw<
-      { month: Date; total: number }[]
-    >`
-      SELECT
-        date_trunc('month', "paymentDate") AS month,
-        COALESCE(SUM(amount), 0) AS total
-      FROM "Payment"
-      WHERE "userId" = ${userId}
-        AND "paymentDate" >= date_trunc('month', CURRENT_DATE) - INTERVAL '5 months'
-        AND "paymentDate" <  date_trunc('month', CURRENT_DATE) + INTERVAL '1 month'
-      GROUP BY 1
-      ORDER BY 1 ASC;
-    `;
+    const payments = await prisma.payment.findMany({
+      where: {
+        userId: userId,
+        paymentDate: {
+          gte: new Date(now.getFullYear(), now.getMonth() - 5, 1),
+          lt: new Date(now.getFullYear(), now.getMonth() + 1, 1)
+        },
+      },
+      select: {
+        paymentDate: true,
+        amount: true
+      },
+      orderBy: {
+        paymentDate: "asc"
+      },
+    });
 
     const buckets: { month: string; amount: number }[] = [];
     for (let i = -5; i <= 0; i++) {
       const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+      const monthKey = d.toISOString().slice(0, 7);
       const monthName = d.toLocaleString("en-US", { month: "long" });
 
-      const row = rows.find(r =>
-        r.month.toISOString().slice(0, 7) === d.toISOString().slice(0, 7)
-      );
+      const amount = payments.filter(p => p.paymentDate.toISOString().slice(0, 7) === monthKey).reduce((sum, p) => sum + p.amount, 0);
 
       buckets.push({
         month: monthName,
-        amount: row?.total ?? 0
+        amount: amount
       });
     }
+
 
     res.status(200).json({
       isSuccess: true,
