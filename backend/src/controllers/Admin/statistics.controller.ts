@@ -130,7 +130,7 @@ export const getMonthlyPayments = async (req: authrequest, res: Response) => {
         paymentDate: {
           gte: new Date(now.getFullYear(), now.getMonth() - 5, 1),
           lt: new Date(now.getFullYear(), now.getMonth() + 1, 1)
-        },
+        }
       },
       select: {
         paymentDate: true,
