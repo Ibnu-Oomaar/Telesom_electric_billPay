@@ -100,11 +100,6 @@ function Window() {
 
   const adminOptions: Option[] = [
   {
-    path: "/",
-    icon: <FaHome />,
-    title: "Home Page",
-  },
-  {
     path: "/dash_board",
     icon: <MdSpaceDashboard />,
     title: "Dashboard",
@@ -156,6 +151,8 @@ const options = loginState.data?.user?.role === "ADMIN" || registerState.data?.u
           <h2 className="font-bold"><small>{loginState.data?.user?.role === "ADMIN" ? "Member": "Customer"}</small></h2>
         </div>
       </div>
+
+      <Button className="rounded-full" onClick={() => navigate("/")}><FaHome /></Button>
 
       <motion.div variants={listVariants} initial="hidden" animate="visible" className="options">
         {options.map((opt, idx) => {
