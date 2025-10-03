@@ -34,6 +34,7 @@ function Register() {
     const navigate = useNavigate();
     const dispatch = useDispatch<AppDispatch>();
     const registerState = useSelector((state: RootState) => state.registerSlice);
+    const loginState = useSelector((state: RootState) => state.loginSlice);
 
     const [eye, setEye] = useState(false);
     const visibleEye = () => {
@@ -104,12 +105,21 @@ function Register() {
         if(registerState.data.isSuccess) {
             toast.success(registerState.data.Message);
             formik.resetForm();
-            navigate("/");
+            navigate("/dash_board");
         }
         if(registerState.error) {
             toast.error(registerState.error);
         }
     }, [registerState]);
+
+    useEffect(() => {
+        if(loginState.data.isSuccess) {
+            navigate("/dash_board");
+        }
+        if(loginState.error) {
+            toast.error(loginState.error);
+        }
+    }, [loginState]);
 
 
     return (
