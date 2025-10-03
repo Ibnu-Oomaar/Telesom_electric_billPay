@@ -179,9 +179,14 @@ export const getBillsStatusDistribution = async (req: authrequest, res: Response
     const grouped = await prisma.bill.groupBy({
       by: ["status"],
       where: {
-        period: { gte, lte: lt },
+        period: { 
+          gte: gte, 
+          lte: lt 
+        },
       },
-      _count: { _all: true },
+      _count: { 
+        _all: true 
+      },
     });
 
     const allStatuses: BillAction[] = ["Paid", "Unpaid", "PartiallyPaid"];
