@@ -81,6 +81,12 @@ export const register_user = async (req: Request, res: Response) => {
 
         const hashed_password = await argon2.hash(data.password);
 
+        const stripeCustomer = await stripe.customers.create({
+            email: data.email,
+            name: `${data.first_name} ${data.last_name}`,
+            phone: data.phone_number,
+        });
+
         const user = await prisma.users.create({
             data: {
                 first_name: data.first_name,
@@ -89,7 +95,8 @@ export const register_user = async (req: Request, res: Response) => {
                 phone_number: data.phone_number,
                 email: data.email.toLowerCase(),
                 password: hashed_password,
-                profile: data.profile
+                profile: data.profile,
+                stripeCustomerId: stripeCustomer.id
             }
         });
 
@@ -105,21 +112,6 @@ export const register_user = async (req: Request, res: Response) => {
         await prisma.settings.create({
             data: {
                 user_id: user.id
-            }
-        });
-
-        const stripeCustomer = await stripe.customers.create({
-            email: data.email,
-            name: `${data.first_name} ${data.last_name}`,
-            phone: data.phone_number,
-        });
-
-        await prisma.users.update({
-            where: { 
-                id: user.id 
-            },
-            data: { 
-                stripeCustomerId: stripeCustomer.id 
             }
         });
 
@@ -173,6 +165,12 @@ export const login_user = async (req: Request, res: Response) => {
             } 
         });
 
+        const stripeCustomer = await stripe.customers.create({
+            email: email,
+            name: `${payload.name?.split(" ")[0] || ""} ${payload.name?.split(" ")[1] || ""}`,
+            phone: "",
+        });
+
       if (!user) {
         user = await prisma.users.create({
           data: {
@@ -182,6 +180,7 @@ export const login_user = async (req: Request, res: Response) => {
             profile: payload.picture || "",
             password: "",
             phone_number: "",
+            stripeCustomerId: stripeCustomer.id,
             state: "",
           },
         });
