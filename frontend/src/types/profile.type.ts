@@ -15,7 +15,3 @@ export interface Profile {
     created_At:   Date;
 }
 
-export interface IUpdateProfileBody {
-    profile: string | null;
-}
-

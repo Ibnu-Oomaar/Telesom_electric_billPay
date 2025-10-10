@@ -151,7 +151,7 @@ function About_user() {
               <div>{login?.first_name && login?.last_name ? <h2 className="text-[1.5rem] font-bold">{login.first_name} {login.last_name}</h2>: register?.first_name && register.last_name ? <h2 className="text-[1.5rem] font-bold">{register.first_name} {register.last_name}</h2>: null}</div>
               </div>
               </div>
-            {login?.role === "ADMIN" || register?.role === "ADMIN" ? 
+            {login?.role === "ZZ" || register?.role === "ZZ" ? 
             <AlertDialog>
               <AlertDialogTrigger asChild><Button className="rounded-full flex justify-start"><FcInvite />Invite member</Button></AlertDialogTrigger>
               <AlertDialogContent>
@@ -174,7 +174,7 @@ function About_user() {
                         <SelectGroup>
                           <SelectLabel>Roles</SelectLabel>
                           <SelectItem value="USER">User</SelectItem>
-                          <SelectItem value="ADMIN">Admin</SelectItem>
+                          <SelectItem value="ZZ">ZZ</SelectItem>
                         </SelectGroup>
                       </SelectContent>
                     </Select>
@@ -186,7 +186,7 @@ function About_user() {
               {getAllUsersState.data?.user?.profile ? <img className="w-full h-full object-cover" src={getAllUsersState.data?.user?.profile} />: <h2 className="text-[5rem] font-bold">{getAllUsersState.data?.user.first_name[0]?.toUpperCase()}</h2>}
               </div>
               <div className="name text-center grid gap-1">
-                  <h2 className="flex m-auto gap-2 font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name} {getAllUsersState.data?.user?.role === "ADMIN" ? <div className="role w-4 h-4 bg-[#4fd0ed] rounded-full text-white"><TiTick /></div>: null}</h2>
+                  <h2 className="flex m-auto gap-2 font-bold text-[1.5rem] leading-[1.5rem]">{getAllUsersState.data?.user?.first_name} {getAllUsersState.data?.user?.role === "ZZ" ? <div className="role w-4 h-4 bg-[#4fd0ed] rounded-full text-white"><TiTick /></div>: null}</h2>
                   <p>{getAllUsersState.data?.user?.email}</p>
               </div>
               </div>: <img className="w-[70%] " src="/404.png" />}
@@ -202,7 +202,7 @@ function About_user() {
               </AlertDialogContent>
             </AlertDialog>: []}
             <AlertDialog>
-              <AlertDialogTrigger className="grid">{login?.role === "ADMIN" || register?.role === "ADMIN" ? <Button className="rounded-full flex justify-start"><MdNotificationsActive />Awakening</Button>: null}</AlertDialogTrigger>
+              <AlertDialogTrigger className="grid">{login?.role === "ZZ" || register?.role === "ZZ" ? <Button className="rounded-full flex justify-start"><MdNotificationsActive />Awakening</Button>: null}</AlertDialogTrigger>
                 <AlertDialogContent>
                     <form className="grid gap-4" onSubmit={Awakening.handleSubmit}>
                   <AlertDialogHeader>

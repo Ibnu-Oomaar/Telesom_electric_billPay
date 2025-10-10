@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { useState } from "react";
 import { toast } from "sonner";
 import Spinner from "@/components/Spinner";
+import axios from "axios";
 
 function Contact() {
 
@@ -15,12 +16,9 @@ function Contact() {
     setLoading(true);
     formData.append("access_key", "3a790ea3-f586-4f36-a5c7-d4c21e945ac6");
 
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      body: formData
-    });
+    const response = await axios.post("https://api.web3forms.com/submit");
 
-    const data = await response.json();
+    const data = await response.data;
 
     if (data.success) {
       event.target.reset();

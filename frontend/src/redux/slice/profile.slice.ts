@@ -1,5 +1,5 @@
 import { DEFAULT_ERROR_MESSAGE } from "@/constant";
-import { IUpdateProfileBody, IUpdateProfileResponce } from "@/types/profile.type";
+import { IUpdateProfileResponce } from "@/types/profile.type";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit"
 import { AxiosError } from "axios";
 import axiosInstance from "@/constant/referesh_token";
@@ -11,10 +11,10 @@ const initialState = {
     error: ""
 }
 
-export const updateProfileFn = createAsyncThunk("update profile", async (data: IUpdateProfileBody, {rejectWithValue}) => {
+export const updateProfileFn = createAsyncThunk("update profile", async (profile: string, {rejectWithValue}) => {
     try {
 
-        const res = await axiosInstance.put("/users/update-profile", data);
+        const res = await axiosInstance.put("/users/update-profile", {profile});
 
         return res.data;
         
