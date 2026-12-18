@@ -1,4 +1,4 @@
-import { BillAction } from "@prisma/client";
+import { BillAction } from "../../generated/prisma/enums";
 
 export interface ICreate_bill_payload {
     amount: number;

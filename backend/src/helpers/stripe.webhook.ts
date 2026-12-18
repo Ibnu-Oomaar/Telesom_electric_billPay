@@ -1,7 +1,6 @@
 import express, { Request, Response, Router } from "express";
 import Stripe from "stripe";
-import { PrismaClient } from "@prisma/client";
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
 

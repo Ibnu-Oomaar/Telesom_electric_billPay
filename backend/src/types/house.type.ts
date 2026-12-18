@@ -1,4 +1,4 @@
-import { HouseAction } from "@prisma/client";
+import { HouseAction } from "../../generated/prisma/enums";
 
 export interface ICreate_house_payload {
     phone_number: string;

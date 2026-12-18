@@ -1,8 +1,7 @@
-import { PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 import { Response } from "express";
 import { ISend_money_payload } from "../types/transfer.type";
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
 
 export const get_user_by_phone_number = async (req: authrequest, res: Response) => {
     try {

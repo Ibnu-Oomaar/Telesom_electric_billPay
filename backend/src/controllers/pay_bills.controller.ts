@@ -1,10 +1,9 @@
-import { BillAction, PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 import { Response } from "express";
 import { IPay_bill_payload } from "../types/pay_bill.type";
 import PDFDocument from "pdfkit";
-
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
+import { BillAction } from "../../generated/prisma/enums";
 
 export const payBill = async (req: authrequest, res: Response) => {
   try {

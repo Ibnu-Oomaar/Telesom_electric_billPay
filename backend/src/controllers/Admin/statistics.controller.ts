@@ -1,8 +1,8 @@
-import { BillAction, PrismaClient } from "@prisma/client";
 import { authrequest } from "../../types/request";
 import { Response } from "express";
 import { startOfMonth, endOfMonth, format } from "date-fns";
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
+import { BillAction } from "../../../generated/prisma/enums";
 
 export const statistics = async (req: authrequest, res: Response) => {
     try {

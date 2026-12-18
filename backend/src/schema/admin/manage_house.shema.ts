@@ -1,5 +1,5 @@
 import { body } from "express-validator";
-import { HouseAction } from "@prisma/client";
+import { HouseAction } from "../../../generated/prisma/enums";
 
 export const createHouseValidation = [
   body("phone_number").isString().isLength({min: 10, max: 10}).withMessage("phone_number is required and must be 10 characters"),

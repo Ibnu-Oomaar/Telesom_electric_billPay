@@ -1,5 +1,7 @@
-import express from "express"
 import dotenv from "dotenv"
+dotenv.config();
+
+import express from "express"
 import cors from "cors"
 import user_router from "./routers/user.router";
 import comment_router from "./routers/comments.router";
@@ -14,7 +16,6 @@ import setting from "./routers/setting.router";
 import http from "http"
 import { initSocket } from "./helpers/socket";
 import helmet from "helmet";
-dotenv.config();
 const app = express();
 const port = process.env.PORT;
 const server = http.createServer(app);

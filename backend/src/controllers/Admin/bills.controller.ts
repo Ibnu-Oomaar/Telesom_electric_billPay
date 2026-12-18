@@ -1,9 +1,8 @@
-import { BillAction, PrismaClient } from "@prisma/client";
 import { authrequest } from "../../types/request";
 import { Response } from "express";
 import { ICreate_bill_cash_payload, ICreate_bill_for_owner_payload, ICreate_bill_payload, ICreate_bill_payload_push, IUpdate_bill_payload } from "../../types/bills.type";
-
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
+import { BillAction } from "../../../generated/prisma/enums";
 
 export const createBill = async (req: authrequest, res: Response) => {
     try {

@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import { stripePromise } from "./constant";
 
-const socket = io("http://localhost:2110", {
+const socket = io("http://localhost:3030", {
   transports: ["websocket"]
 });
 

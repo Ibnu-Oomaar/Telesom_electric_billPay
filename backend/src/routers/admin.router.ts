@@ -3,13 +3,13 @@ import { addHouse, deleteHouse, getAllHouses, getOwnerHouse, searchHouse } from 
 import { createBill, payBillByCash, createBillForOwner, deleteBill, getAllBills, getOwnerBill, searchBill } from "../controllers/Admin/bills.controller";
 import { authentication } from "../validation/authentication";
 import { autherize } from "../validation/autherize";
-import { ROLE } from "@prisma/client";
 import { createHouseValidation } from "../schema/admin/manage_house.shema";
 import { validation_middle_ware } from "../validation/validation.middleware";
 import { adminDeleteUser, adminGetAllUsers, searchUser } from "../controllers/Admin/user.controller";
 import { getBillsStatusDistribution, getMonthlyPayments, latestBills, latestRegisters, statistics } from "../controllers/Admin/statistics.controller";
 import { accept_or_reject_comment, get_all_comments } from "../controllers/Admin/comment.controller";
 import { apiLimiter } from "../validation/rate.limit";
+import { ROLE } from "../../generated/prisma/enums";
 
 const adminRouter = Router();
 

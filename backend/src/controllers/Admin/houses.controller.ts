@@ -1,9 +1,8 @@
-import { HouseAction, PrismaClient } from "@prisma/client";
 import { Response } from "express";
 import { ICreate_house_payload, IUpdate_house_payload } from "../../types/house.type";
 import { authrequest } from "../../types/request";
-
-const prisma = new PrismaClient();
+import { prisma } from "../../lib/prisma";
+import { HouseAction } from "../../../generated/prisma/enums";
 
 export const addHouse = async (req: authrequest, res: Response) => {
     try {

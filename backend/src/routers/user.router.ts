@@ -6,10 +6,10 @@ import { authentication } from "../validation/authentication";
 import { updateProfileSchema } from "../schema/profile.schema";
 import { update_profile } from "../controllers/profile.controller";
 import { autherize } from "../validation/autherize";
-import { ROLE } from "@prisma/client";
 import { get_user_by_phone_number, send_money_by_edahab, send_money_by_zaad } from "../controllers/transfer.controller";
 import { get_my_credit_balance, get_my_edahab_balance, get_my_zaad_balance } from "../controllers/my_balance.controller";
 import { apiLimiter, loginLimiter } from "../validation/rate.limit";
+import { ROLE } from "../../generated/prisma/enums";
 const user_router = Router();
 
 user_router.post("/register", register_schema, validation_middle_ware, register_user);

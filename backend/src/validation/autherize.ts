@@ -1,7 +1,6 @@
 import { NextFunction, Response } from "express"
 import { authrequest } from "../types/request"
-import { PrismaClient } from "@prisma/client"
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma"
 
 export const autherize = (role: string[]) => {
     return async (req: authrequest, res: Response, nex: NextFunction) => {

@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
-import { PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
 
 export const create_comment  = async (req: authrequest, res: Response) => {
     try {

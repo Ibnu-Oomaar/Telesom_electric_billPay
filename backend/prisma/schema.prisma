@@ -1,10 +1,16 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum ROLE {
@@ -26,105 +32,105 @@ enum HouseAction {
 }
 
 model Users {
-  id String @id @default(uuid())
-  first_name String
-  last_name String
-  state String
-  phone_number String @unique
-  email String @unique
-  password String
-  profile String?
-  bio String?
-  haveHouse Boolean @default(false)
-  created_At DateTime @default(now())
-  role ROLE @default(USER)
-  stripeCustomerId String? @unique
-  comment Comments[]
-  awakening Awakening[]
-  balance Balance?
-  setting Settings?
+  id               String            @id @default(uuid())
+  first_name       String
+  last_name        String
+  state            String
+  phone_number     String            @unique
+  email            String            @unique
+  password         String
+  profile          String?
+  bio              String?
+  haveHouse        Boolean           @default(false)
+  created_At       DateTime          @default(now())
+  role             ROLE              @default(USER)
+  stripeCustomerId String?           @unique
+  comment          Comments[]
+  awakening        Awakening[]
+  balance          Balance?
+  setting          Settings?
   verificationCode VerificationCode?
-  houses House[]      
-  payments Payment[]
+  houses           House[]
+  payments         Payment[]
 }
 
 model Settings {
-  id String @id @default(uuid())
-  emailNotification Boolean @default(true)
+  id                       String  @id @default(uuid())
+  emailNotification        Boolean @default(true)
   phone_numberNotification Boolean @default(false)
-  user_id String @unique
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user_id                  String  @unique
+  user                     Users   @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model Balance {
-  id String @id @default(uuid())
-  credit_balance Float @default(0)
-  zaad_balance Float @default(0)
-  edahab_balance Float @default(0)
-  user_id String @unique
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  id             String @id @default(uuid())
+  credit_balance Float  @default(0)
+  zaad_balance   Float  @default(0)
+  edahab_balance Float  @default(0)
+  user_id        String @unique
+  user           Users  @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model VerificationCode {
-  user_id String @id
-  code String
+  user_id   String   @id
+  code      String
   expiresAt DateTime
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user      Users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model Comments {
-  id String @id @default(uuid())
-  text String
-  accepted Boolean @default(false)
-  user_id String
+  id         String   @id @default(uuid())
+  text       String
+  accepted   Boolean  @default(false)
+  user_id    String
   created_At DateTime @default(now())
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user       Users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model Awakening {
-  id String @id @default(uuid())
-  message String
-  link String?
-  user_id String
+  id         String   @id @default(uuid())
+  message    String
+  link       String?
+  user_id    String
   created_At DateTime @default(now())
-  user Users @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  user       Users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }
 
 model House {
-  id           String   @id @default(uuid())
-  meterNumber  String   @unique
-  address      String
-  houseNumber  String?
-  floors       Int?
-  status       HouseAction   @default(Active)
-  owner        Users?   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  ownerId      String
-  bills        Bill[]
-  createdAt    DateTime @default(now())
+  id          String      @id @default(uuid())
+  meterNumber String      @unique
+  address     String
+  houseNumber String?
+  floors      Int?
+  status      HouseAction @default(Active)
+  owner       Users?      @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  ownerId     String
+  bills       Bill[]
+  createdAt   DateTime    @default(now())
 }
 
 model Bill {
-  id             String    @id @default(nanoid())
-  house          House     @relation(fields: [houseId], references: [id], onDelete: Cascade)
-  houseId        String
-  period         DateTime
-  amount         Float
-  status         BillAction @default(Unpaid)
-  isDebt         Boolean   @default(false)
-  dueDate        DateTime
-  paidDate       DateTime?
-  payments       Payment[]
-  createdAt      DateTime  @default(now())
+  id        String     @id @default(cuid())
+  house     House      @relation(fields: [houseId], references: [id], onDelete: Cascade)
+  houseId   String
+  period    DateTime
+  amount    Float
+  status    BillAction @default(Unpaid)
+  isDebt    Boolean    @default(false)
+  dueDate   DateTime
+  paidDate  DateTime?
+  payments  Payment[]
+  createdAt DateTime   @default(now())
 }
 
 model Payment {
-  id            String    @id @default(uuid())
-  bill          Bill      @relation(fields: [billId], references: [id], onDelete: Cascade)
-  billId        String
-  user          Users     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  userId        String
-  amount        Float
-  method        String  
-  paymentDate   DateTime  @default(now())
-  reference     String?
+  id          String   @id @default(uuid())
+  bill        Bill     @relation(fields: [billId], references: [id], onDelete: Cascade)
+  billId      String
+  user        Users    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId      String
+  amount      Float
+  method      String
+  paymentDate DateTime @default(now())
+  reference   String?
 }

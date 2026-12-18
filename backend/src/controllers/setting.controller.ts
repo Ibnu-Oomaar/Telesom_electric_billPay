@@ -1,7 +1,6 @@
-import { PrismaClient } from "@prisma/client";
 import { authrequest } from "../types/request";
 import { Response } from "express";
-const prisma = new PrismaClient();
+import { prisma } from "../lib/prisma";
 
 
 export const emailNotification = async (req: authrequest, res: Response) => {

@@ -1,26 +1,28 @@
-import { PrismaClient } from "@prisma/client";
 import { Request, Response } from "express";
 import { IChange_password_pyload, ILogin_user_pyload, IRegister_user_pyload, IUpdate_user_details_pyload, Role } from "../types/user.type";
 import argon2 from "argon2"
 import { authrequest } from "../types/request";
 import { generate_access_token, generate_refresh_token } from "../helpers/jwt";
 import jwt from "jsonwebtoken"
-import Stripe from "stripe";
+import Stripe from 'stripe';
 import { OAuth2Client } from "google-auth-library";
-const prisma = new PrismaClient();
-const refresh_key = process.env.JWT_REFRESH_SECRET_KEY as string;
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
-const client = new OAuth2Client({
+import { prisma } from "../lib/prisma";
+const refresh_key = () => process.env.JWT_REFRESH_SECRET_KEY as string;
+const getStripe = () => new Stripe(process.env.STRIPE_SECRET_KEY!);
+const getOAuthClient = () => new OAuth2Client({
   clientId: process.env.GOOGLE_CLIENT_ID!,
   clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
   redirectUri: "http://localhost:5000/api/auth/google/callback",
 });
 
+const stripe = getStripe();
+const client = getOAuthClient();
+
 const imActive = (res: Response, refresh_token: string) => {
         res.cookie("refreshToken", refresh_token, {
             httpOnly: true,
-            secure: true,
-            sameSite: "strict",
+            secure: process.env.NODE_ENV === "production",
+            sameSite: process.env.NODE_ENV === "production" ? "strict" : "lax",
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
     }
@@ -262,7 +264,7 @@ export const refreshToken =  async(req: Request, res: Response) => {
         return;
     };
 
-   const result =  jwt.verify(token, refresh_key) as {user_id: string};
+    const result =  jwt.verify(token, refresh_key()) as {user_id: string};
 
    if (!result) {
         res.status(403).json({
@@ -399,7 +401,7 @@ export const update_user_details = async (req: authrequest, res: Response) => {
 
         const data: IUpdate_user_details_pyload = req.body;
         
-        const email = await prisma.users.findUnique({
+        const email = await prisma.users.findFirst({
             where: {
                 email: data.email.toLowerCase(),
                 NOT: {
@@ -408,7 +410,7 @@ export const update_user_details = async (req: authrequest, res: Response) => {
             }
         });
 
-        const phone_number = await prisma.users.findUnique({
+        const phone_number = await prisma.users.findFirst({
             where: {
                 phone_number: data.phone_number,
                 NOT: {
